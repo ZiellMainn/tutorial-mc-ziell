@@ -1,0 +1,21 @@
+FOLDER GAMBAR (tangkapan skrin)
+
+Halaman tutorial akan menampilkan gambar di langkah yang sesuai KALAU file-nya ada di folder ini.
+Kalau file tidak ada, gambarnya otomatis tidak ditampilkan (halaman tetap rapi).
+
+Nama file yang dikenali (format .png):
+
+  cf-pilih-minecraft.png   Skrin utama CurseForge, bulatkan ikon Minecraft
+  cf-import.png            Tombol Import (halaman Create Custom Profile)
+  cf-open-folder.png       Ikon tiga titik di sebelah Play, dan menu Open Folder
+  cf-ram.png               Settings > Minecraft > Allocated Memory
+  mc-add-server.png        Menu Multiplayer > Add Server (Java)
+  fabric-installer.png     Fabric Installer, tab Client (cara manual)
+  folder-mods-manual.png   Folder mods berisi file .jar (cara manual)
+  bedrock-add-server.png   Skrin Add Server di Minecraft Bedrock
+
+Cara membuat gambar bertanda:
+  1. Tekan Win + Shift + S, tangkap bagian layar yang perlu.
+  2. Buka hasilnya (Snipping Tool), pakai pena merah, bulatkan tombol/ikon yang harus ditekan.
+  3. Simpan dengan nama di atas, taruh di folder img ini, lalu upload ke GitHub.
+  Tips: lebar gambar 900-1200 px sudah cukup, supaya halaman tetap ringan.

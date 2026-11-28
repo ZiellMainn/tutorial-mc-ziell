@@ -1,0 +1,11 @@
+Folder ini berisi file yang bisa diunduh dari halaman tutorial.
+
+Yang sudah ada:
+  fabric-lite.zip   (modpack untuk CurseForge)
+
+Yang harus kamu tambahkan sendiri:
+  ziellskills.jar   (hasil build terbaru: build/libs/ziellskills-1.0.0.jar,
+                     ganti namanya jadi ziellskills.jar)
+
+Mau pakai nama lain? Ubah "url" di daftar FILES di bagian atas <script> pada index.html.
+Boleh hapus file teks ini setelah selesai.

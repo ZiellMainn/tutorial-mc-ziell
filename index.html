@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Masuk Server Minecraft</title>
+<meta name="description" content="Tutorial masuk server Minecraft kami: Java melalui CurseForge atau manual, dan Bedrock untuk telefon.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cara Masuk Server Minecraft">
+<meta property="og:description" content="Java (CurseForge atau manual) dan Bedrock. Alamat: sgp-3.zknesia.app">
+<meta name="theme-color" content="#2f5d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GANTI LINK DOWNLOAD DI BAGIAN "FILE YANG DIPERLUKAN" (cari: href="files/...") ===== */
+:root{
+  --bg:#e3edf0; --panel:#ffffff; --ink:#1d2a2e; --muted:#51656b;
+  --pine:#2f5d3a; --amber:#d9892b; --amber-soft:#fbe7c6; --line:#1d2a2e; --note:#eaf3ea;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14201f; --panel:#1d2c2b; --ink:#e8f0ee; --muted:#9db3ae; --pine:#7fc28f;
+        --amber:#f0a84a; --amber-soft:#3a2d17; --line:#8aa39d; --note:#1a2e24; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Nunito",system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3{font-family:"Pixelify Sans","Courier New",monospace;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,6vw,44px);letter-spacing:.01em}
+h2{font-size:26px;margin:40px 0 14px}
+h3{font-size:20px}
+p{margin:.5em 0}
+a{color:var(--pine);font-weight:800}
+.lead{color:var(--muted);margin:10px 0 22px}
+.box{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:16px 18px}
+.addr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:620px){.addr{grid-template-columns:1fr}}
+.addr small{display:block;color:var(--muted);font-weight:600}
+.copyrow{display:flex;gap:8px;align-items:stretch;margin-top:6px;flex-wrap:wrap}
+code,.val{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;background:var(--bg);border:2px solid var(--line);padding:5px 9px;word-break:break-all}
+.val{flex:1;min-width:0}
+button{font:800 15px "Nunito",sans-serif;cursor:pointer;color:#1d2a2e;background:var(--amber);border:3px solid var(--line);padding:5px 14px;box-shadow:3px 3px 0 var(--line)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+button:focus-visible,a:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tabs{display:flex;gap:10px;margin:34px 0 18px;flex-wrap:wrap}
+[role=tab]{font:700 20px "Pixelify Sans",monospace;background:var(--panel);color:var(--ink);padding:9px 20px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+[role=tab][aria-selected=true]{background:var(--pine);color:#fff}
+@media(prefers-color-scheme:dark){[role=tab][aria-selected=true]{color:#10201a}}
+.panel[hidden],.sub[hidden]{display:none}
+.subtabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+[role=tab].s{font:800 16px "Nunito",sans-serif;padding:7px 16px;box-shadow:3px 3px 0 var(--line)}
+.badge{display:inline-block;background:var(--amber);color:#1d2a2e;border:2px solid var(--line);font:800 12px "Nunito",sans-serif;padding:0 7px;margin-left:6px;vertical-align:middle}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:16px}
+ol.steps>li{counter-increment:s;position:relative;padding:16px 18px 16px 64px;background:var(--panel);border:3px solid var(--line)}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;display:grid;place-items:center;
+  font:700 20px "Pixelify Sans",monospace;background:var(--amber);color:#1d2a2e;border:3px solid var(--line)}
+ol.steps h3{margin-bottom:4px}
+ul{padding-left:1.2em;margin:.5em 0}
+.note{background:var(--note);border-left:6px solid var(--pine);padding:10px 14px;margin:12px 0}
+.warn{background:var(--amber-soft);border-left:6px solid var(--amber);padding:10px 14px;margin:12px 0}
+kbd{font:700 14px ui-monospace,Consolas,monospace;border:2px solid var(--line);border-bottom-width:4px;padding:1px 7px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);vertical-align:top}
+th{font-family:"Pixelify Sans",monospace;font-size:17px}
+tr:last-child td{border-bottom:0}
+.dl{display:inline-block;text-decoration:none;background:var(--amber);color:#1d2a2e;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:4px 14px;font-weight:800;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.shot{margin:12px 0;padding:0}
+.shot img{display:block;max-width:100%;height:auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.cl{margin:12px 0}
+.cl h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cl .tag{font:800 12px "Nunito",sans-serif;border:2px solid var(--line);padding:0 7px;background:var(--amber);color:#1d2a2e}
+.cl .tag.srv{background:var(--pine);color:#fff}
+.cl time{color:var(--muted);font-size:14px}
+details{background:var(--panel);border:3px solid var(--line);margin:10px 0;padding:10px 16px}
+summary{cursor:pointer;font-weight:800}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Cara masuk server kami</h1>
+<p class="lead">Ikut langkah satu demi satu. Pilih tab <b>Java</b> kalau main di PC, atau <b>Bedrock</b> kalau main di telefon. Untuk Java, cara paling mudah ialah melalui <b>CurseForge</b>; cara manual pun ada.</p>
+
+<div class="box addr" aria-label="Alamat server">
+  <div>
+    <b>Java (PC)</b>
+    <small>Server Address</small>
+    <div class="copyrow"><span class="val" id="a1" translate="no">sgp-3.zknesia.app:19156</span><button type="button" data-copy="a1">Salin</button></div>
+  </div>
+  <div>
+    <b>Bedrock (telefon)</b>
+    <small>Address dan Port diisi berasingan</small>
+    <div class="copyrow"><span class="val" id="a2" translate="no">sgp-3.zknesia.app</span><button type="button" data-copy="a2">Salin</button></div>
+    <div class="copyrow"><span class="val" id="a3" translate="no">19449</span><button type="button" data-copy="a3">Salin</button></div>
+  </div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Pilih peranti">
+  <button role="tab" id="t-java" aria-selected="true" aria-controls="p-java" type="button">Java (PC)</button>
+  <button role="tab" id="t-bed" aria-selected="false" aria-controls="p-bed" type="button" tabindex="-1">Bedrock (telefon)</button>
+</div>
+
+<!-- ===================== JAVA ===================== -->
+<section class="panel" id="p-java" role="tabpanel" aria-labelledby="t-java">
+<div class="subtabs" role="tablist" aria-label="Pilih cara pemasangan">
+  <button role="tab" class="s" id="s-cf" aria-selected="true" aria-controls="m-cf" type="button">Cara mudah: CurseForge<span class="badge">disyorkan</span></button>
+  <button role="tab" class="s" id="s-man" aria-selected="false" aria-controls="m-man" type="button" tabindex="-1">Cara manual</button>
+</div>
+<div class="sub" id="m-cf" role="tabpanel" aria-labelledby="s-cf">
+<ol class="steps">
+
+<li>
+  <h3>Sediakan akaun Minecraft Java</h3>
+  <p>Anda perlukan <b>Minecraft Java Edition yang asli</b> (akaun Microsoft). Kalau belum ada, beli di <a href="https://www.minecraft.net" target="_blank" rel="noopener">minecraft.net</a>. Server ini guna versi <b>26.3</b> dengan <b>Fabric</b>.</p>
+</li>
+
+<li>
+  <h3>Muat turun dan pasang aplikasi CurseForge</h3>
+  <p>Buka <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>, klik butang muat turun untuk Windows, kemudian jalankan fail itu dan ikut pemasangan sehingga selesai.</p>
+  <p>Buka CurseForge, kemudian pilih permainan <b>Minecraft</b> dalam senarai.</p>
+  <figure class="shot"><img src="img/cf-pilih-minecraft.png" alt="Skrin utama CurseForge, pilih permainan Minecraft" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Pilih <b>Minecraft</b> pada skrin utama CurseForge.</figcaption></figure>
+</li>
+
+<li>
+  <h3>Muat turun fail modpack dari laman ini</h3>
+  <p>Di bahagian <a href="#files">Fail yang diperlukan</a> di bawah, muat turun <b>modpack (.zip)</b>. Jangan nyahzip. Biarkan sebagai fail .zip.</p>
+</li>
+
+<li>
+  <h3>Import modpack ke CurseForge</h3>
+  <ul>
+    <li>Di CurseForge (halaman Minecraft), klik <b>Create Custom Profile</b>.</li>
+    <li>Cari dan klik butang <b>Import</b>, kemudian pilih fail modpack .zip tadi.</li>
+    <li>Tunggu sehingga semua mod siap dimuat turun. Kali pertama mungkin ambil beberapa minit.</li>
+  </ul>
+  <figure class="shot"><img src="img/cf-import.png" alt="Butang Import dalam CurseForge" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Butang <b>Import</b> (bulatan merah) untuk memilih fail modpack .zip.</figcaption></figure>
+  <div class="note">Nama butang mungkin sedikit berbeza mengikut versi aplikasi. Kalau tidak jumpa, cari perkataan “Import” atau ikon tambah (+) di halaman Minecraft.</div>
+</li>
+
+<li>
+  <h3>Buka folder profil dan tukar fail Ziell Skills</h3>
+  <p>Modpack membawa Ziell Skills versi lama. Gantikan dengan versi terbaharu dari laman ini:</p>
+  <ol>
+    <li>Di CurseForge, buka profil yang baru dibuat (klik namanya).</li>
+    <li>Klik ikon <b>tiga titik (⋮)</b> di sebelah butang Play, kemudian pilih <b>Open Folder</b>.</li>
+    <li>Windows Explorer akan terbuka. Masuk ke folder <b>mods</b>.</li>
+    <li><b>Padam</b> fail yang namanya bermula dengan <code>ziellskills</code> (versi lama).</li>
+    <li>Muat turun fail Ziell Skills terbaharu dari bahagian <a href="#files">Fail yang diperlukan</a>, kemudian <b>seret dan lepas</b> (atau salin dan tampal) ke folder <b>mods</b> tadi.</li>
+  </ol>
+  <figure class="shot"><img src="img/cf-open-folder.png" alt="Ikon tiga titik dan Open Folder dalam CurseForge" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Klik ikon <b>⋮</b> di sebelah Play, kemudian <b>Open Folder</b>.</figcaption></figure>
+  <div class="warn">Pastikan hanya ada <b>satu</b> fail <code>ziellskills</code> dalam folder mods. Dua versi serentak boleh menyebabkan permainan ralat.</div>
+</li>
+
+<li>
+  <h3>Tetapkan RAM (disyorkan)</h3>
+  <p>Di CurseForge, buka <b>Settings</b> → <b>Minecraft</b> → cari <b>Allocated Memory</b>. Tetapkan sekitar <b>4096 MB</b> (4 GB) atau lebih kalau komputer anda ada RAM yang besar.</p>
+  <figure class="shot"><img src="img/cf-ram.png" alt="Tetapan Allocated Memory dalam CurseForge" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>Settings → Minecraft → Allocated Memory</b>.</figcaption></figure>
+</li>
+
+<li>
+  <h3>Jalankan permainan dan masuk server</h3>
+  <ul>
+    <li>Klik <b>Play</b> pada profil anda. Log masuk dengan akaun Microsoft kalau diminta.</li>
+    <li>Di menu utama, klik <b>Multiplayer</b> → <b>Add Server</b>.</li>
+    <li>Isi <b>Server Name</b> sesuka hati, dan <b>Server Address</b>: <code translate="no">sgp-3.zknesia.app:19156</code></li>
+    <li>Klik <b>Done</b>, pilih server itu, kemudian <b>Join Server</b>.</li>
+  </ul>
+  <p>Kalau ada soalan tentang <b>resource pack</b> daripada server, pilih <b>Yes</b>.</p>
+  <figure class="shot"><img src="img/mc-add-server.png" alt="Menu Multiplayer dan butang Add Server" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>Multiplayer → Add Server</b>, kemudian isi alamat server.</figcaption></figure>
+</li>
+</ol>
+
+<h2>Cara menambah mod baharu</h2>
+<div class="box">
+  <ol>
+    <li>Muat turun mod berformat <b>.jar</b> (pastikan untuk <b>Minecraft 26.3</b> dan <b>Fabric</b>).</li>
+    <li>Di CurseForge, klik profil anda → ikon <b>⋮</b> → <b>Open Folder</b>.</li>
+    <li>Masuk folder <b>mods</b>, kemudian seret fail .jar tadi ke dalamnya.</li>
+    <li>Tutup permainan kalau sedang berjalan, kemudian <b>Play</b> semula.</li>
+  </ol>
+  <p class="note">Untuk membuang mod, padam sahaja fail .jar itu dari folder yang sama. Mod yang dipasang terus dalam CurseForge (butang Install) tidak perlu dimasukkan secara manual.</p>
+</div>
+</div>
+
+<!-- ---------- CARA MANUAL ---------- -->
+<div class="sub" id="m-man" role="tabpanel" aria-labelledby="s-man" hidden>
+<div class="warn">Cara manual ini hanya memasang mod yang paling penting (versi minimum), supaya boleh masuk server dan berbual suara. Mod tambahan (prestasi, animasi dan lain-lain) tidak dipasang. Kalau mahu rupa dan prestasi yang sama dengan modpack, guna <b>Cara mudah: CurseForge</b>.</div>
+<ol class="steps">
+<li>
+  <h3>Sediakan Minecraft Launcher dan akaun</h3>
+  <p>Pasang <b>Minecraft Launcher</b> dari <a href="https://www.minecraft.net/download" target="_blank" rel="noopener">minecraft.net</a>, log masuk dengan akaun Microsoft yang ada Java Edition. Jalankan versi <b>26.3</b> sekali sehingga ke menu utama, kemudian tutup.</p>
+</li>
+<li>
+  <h3>Pasang Fabric</h3>
+  <ul>
+    <li>Muat turun <b>Fabric Installer</b> dari <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">fabricmc.net/use/installer</a> kemudian jalankan.</li>
+    <li>Tab <b>Client</b>: isi <b>Minecraft Version</b> dengan <b>26.3</b>, biarkan Loader pada versi terbaharu.</li>
+    <li>Pastikan kotak <b>Create Profile</b> ditanda, kemudian klik <b>Install</b>.</li>
+  </ul>
+  <figure class="shot"><img src="img/fabric-installer.png" alt="Fabric Installer tab Client" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Fabric Installer: tab <b>Client</b>, versi <b>26.3</b>, <b>Create Profile</b> ditanda.</figcaption></figure>
+</li>
+<li>
+  <h3>Buka folder mods</h3>
+  <ol>
+    <li>Tekan <kbd>Win</kbd> + <kbd>R</kbd>, taip <code translate="no">%appdata%\.minecraft</code>, kemudian Enter.</li>
+    <li>Cari folder <b>mods</b>. Kalau belum ada, buat folder baharu bernama <code>mods</code>.</li>
+  </ol>
+  <figure class="shot"><img src="img/folder-mods-manual.png" alt="Folder mods yang mengandungi fail .jar" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Folder <b>mods</b> dengan fail .jar di dalamnya.</figcaption></figure>
+</li>
+<li>
+  <h3>Muat turun dan masukkan mod</h3>
+  <p>Masukkan ketiga-tiga fail .jar berikut (untuk <b>Minecraft 26.3</b> dan <b>Fabric</b>) ke dalam folder <b>mods</b>:</p>
+  <ul>
+    <li><b>Fabric API</b>: <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api" target="_blank" rel="noopener">curseforge.com/minecraft/mc-mods/fabric-api</a></li>
+    <li><b>Simple Voice Chat</b>: <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat" target="_blank" rel="noopener">curseforge.com/minecraft/mc-mods/simple-voice-chat</a></li>
+    <li><b>Ziell Skills</b>: <a data-file-link="ziellskills" href="files/ziellskills.jar" download>muat turun dari laman ini</a></li>
+  </ul>
+  <div class="note">Di halaman mod, buka tab <b>Files</b>, pilih versi untuk <b>26.3</b> + <b>Fabric</b>, kemudian klik Download.</div>
+</li>
+<li>
+  <h3>Main dan masuk server</h3>
+  <ul>
+    <li>Buka Minecraft Launcher, pilih profil <b>fabric-loader-26.3</b> di kiri bawah, kemudian <b>Play</b>.</li>
+    <li><b>Multiplayer</b> → <b>Add Server</b> → Server Address: <code translate="no">sgp-3.zknesia.app:19156</code></li>
+    <li>Klik <b>Done</b>, pilih server, <b>Join Server</b>. Kalau ada soalan resource pack, pilih <b>Yes</b>.</li>
+  </ul>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- ===================== BEDROCK ===================== -->
+<section class="panel" id="p-bed" role="tabpanel" aria-labelledby="t-bed" hidden>
+<ol class="steps">
+<li>
+  <h3>Buka Minecraft Bedrock</h3>
+  <p>Guna Minecraft Bedrock di telefon (Android/iOS). Tidak perlu CurseForge atau mod.</p>
+</li>
+<li>
+  <h3>Tambah server</h3>
+  <ul>
+    <li>Menu utama → <b>Play</b> → tab <b>Servers</b>.</li>
+    <li>Tatal ke bawah, klik <b>Add Server</b>.</li>
+  </ul>
+</li>
+<li>
+  <h3>Isi maklumat server</h3>
+  <ul>
+    <li><b>Server Name</b>: sesuka hati</li>
+    <li><b>Server Address</b>: <code translate="no">sgp-3.zknesia.app</code></li>
+    <li><b>Port</b>: <code translate="no">19449</code></li>
+  </ul>
+  <figure class="shot"><img src="img/bedrock-add-server.png" alt="Skrin Add Server dalam Minecraft Bedrock" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Isi <b>Server Address</b> dan <b>Port</b> pada skrin Add Server (Bedrock).</figcaption></figure>
+  <div class="warn">Jangan tulis <code>:19156</code> di sini. Itu port Java. Untuk Bedrock guna <b>19449</b>.</div>
+</li>
+<li>
+  <h3>Simpan dan masuk</h3>
+  <p>Klik <b>Save</b>, pilih server yang baru dibuat, kemudian klik untuk join.</p>
+  <p class="note">Nama anda di server mungkin muncul dengan awalan titik (contohnya <code>.NamaAnda</code>). Itu biasa bagi pemain Bedrock.</p>
+</li>
+</ol>
+<details>
+  <summary>Main di konsol (Xbox, PlayStation, Switch)?</summary>
+  <p>Konsol biasanya tiada butang Add Server. Anda perlukan cara tambahan (contohnya aplikasi pihak ketiga seperti BedrockConnect). Kalau perlukan bantuan, tanya admin server.</p>
+</details>
+</section>
+
+<!-- ===================== FILES ===================== -->
+<h2 id="files">Fail yang diperlukan</h2>
+<p class="lead">Lihat lajur <b>Untuk cara</b>: fail bertanda <b>CurseForge</b> atau <b>Kedua-duanya</b> dipakai dalam cara mudah, fail bertanda <b>Manual</b> atau <b>Kedua-duanya</b> dipakai dalam cara manual (ditambah Fabric API dan Simple Voice Chat dari pautan dalam langkah manual). Pemain Bedrock tidak perlu muat turun apa-apa.</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Fail</th><th>Fungsi</th><th>Untuk cara</th><th>Pautan</th></tr></thead>
+  <tbody id="filesBody"></tbody>
+</table>
+</div>
+<noscript><p class="warn">Hidupkan JavaScript untuk melihat senarai fail.</p></noscript>
+<div class="note">Mod seperti Simple Voice Chat (sembang suara) sudah termasuk dalam modpack, jadi tidak perlu dimuat turun berasingan.</div>
+
+<!-- ===================== KEMAS KINI ===================== -->
+<h2 id="kemaskini">Cara kemas kini Ziell Skills</h2>
+<p class="lead">Bila admin umumkan versi baharu (ada di bawah dan di Discord), ikut langkah ini.</p>
+<div class="box">
+  <ol>
+    <li>Baca <a href="#changelog">changelog</a> di bawah. Lihat sama ada kemas kini itu untuk <b>Klien</b> sahaja atau juga <b>Server</b>.</li>
+    <li><b>Tutup Minecraft</b> sepenuhnya.</li>
+    <li>Muat turun fail Ziell Skills terbaharu dari bahagian <a href="#files">Fail yang diperlukan</a>.</li>
+    <li>Buka folder mods: dalam CurseForge klik profil anda → ikon <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Cara manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate="no">%appdata%\.minecraft\mods</code>.)</li>
+    <li><b>Padam</b> fail <code>ziellskills</code> yang lama, kemudian masukkan fail yang baharu. Mesti tinggal <b>satu</b> sahaja.</li>
+    <li>Buka permainan. Semak versi di <b>Mod Menu</b> → Ziell Skills, ia mesti sama dengan versi dalam changelog.</li>
+  </ol>
+  <div class="note">Kalau changelog tulis <b>Klien sahaja</b>, server tidak perlu dikemas kini, jadi anda boleh terus main. Kalau tulis <b>Server + klien</b>, tunggu admin restart server dahulu.</div>
+  <div class="note">Kalau fail <b>modpack (.zip)</b> yang dikemas kini, import semula sebagai profil baharu di CurseForge. Data permainan anda disimpan di server, jadi tidak hilang.</div>
+</div>
+
+<h2 id="changelog">Changelog Ziell Skills</h2>
+<div id="clBody"></div>
+
+<h2>Kalau ada masalah</h2>
+<details>
+  <summary>Tidak boleh join / “Incompatible mod” / versi tidak sepadan</summary>
+  <p>Pastikan profil guna <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan hanya ada satu fail <code>ziellskills</code> dalam folder mods.</p>
+</details>
+<details>
+  <summary>Permainan tiba-tiba tutup atau crash</summary>
+  <p>Naikkan RAM (langkah 6). Kalau masih crash, hantar fail <code>logs/latest.log</code> dari folder profil anda kepada admin.</p>
+</details>
+<details>
+  <summary>“Can’t connect to server” di Bedrock</summary>
+  <p>Semak ejaan address (<code>sgp-3.zknesia.app</code>) dan port <code>19449</code>. Pastikan tiada ruang kosong dan telefon anda sedang dalam talian.</p>
+</details>
+<details>
+  <summary>Permainan lag atau FPS rendah</summary>
+  <p>Di Options → Video Settings, kurangkan <b>Render Distance</b> kepada 10–12 dan <b>Particles</b> kepada Decreased.</p>
+</details>
+
+</main>
+
+<script>
+/* =====================================================================
+   SENARAI FAIL (EDIT DI SINI SAHAJA)
+   - Tambah fail : salin satu blok { ... }, tampal di bawahnya, ubah isinya.
+   - Buang fail  : padam satu blok { ... } beserta koma di belakangnya.
+   - Kemas kini  : ubah "url" (dan "versi" kalau mahu), simpan, muat naik semula halaman ini.
+   Isi "untuk": "mudah" (CurseForge), "manual", atau "keduanya".
+   Pautan Ziell Skills dalam langkah manual turut berubah automatik (id: "ziellskills").
+   ===================================================================== */
+var FILES = [
+  {
+    id: "modpack",
+    nama: "Modpack (.zip)",
+    fungsi: "Senarai semua mod, Fabric dan tetapannya. Di-import ke CurseForge, jangan nyahzip.",
+    untuk: "mudah",
+    versi: "",
+    url: "files/fabric-lite.zip"
+  },
+  {
+    id: "ziellskills",
+    nama: "Ziell Skills (.jar)",
+    fungsi: "Mod server ini versi terbaharu. Letak dalam folder mods, gantikan yang lama.",
+    untuk: "keduanya",
+    versi: "1.0.52",
+    url: "files/ziellskills.jar"
+  }
+  // contoh tambahan (hapus tanda // di depan lalu isi):
+  // ,{ id: "shader", nama: "Shader pack (.zip)", fungsi: "Opsional, tampilan lebih bagus.", untuk: "keduanya", versi: "", url: "files/shader.zip" }
+];
+/* ===================== akhir senarai fail ===================== */
+
+/* =====================================================================
+   CHANGELOG (EDIT DI SINI SAHAJA)
+   - Versi baharu: salin satu blok { ... }, tampal di PALING ATAS senarai, ubah isinya.
+   - "jenis": "klien" (klien sahaja) atau "server" (server + klien).
+   - "tarikh" boleh dikosongkan. "perkara" ialah senarai ayat pendek.
+   ===================================================================== */
+var CHANGELOG = [
+  { versi: "1.0.52", tarikh: "2026-11-28", jenis: "klien",
+    perkara: ["Butang Side dibuang. Menu peti dan inventori tidak lagi kelihatan rosak (latar tertinggal di tengah)."] },
+  { versi: "1.0.51", tarikh: "2026-11-28", jenis: "klien",
+    perkara: ["Kekunci G untuk hidup/mati Auto pada Interact in world, walaupun menu disembunyikan.",
+              "Grid 3x3 mini di skrin untuk crafting table, sama susunan dengan item sebenar di atas meja."] },
+  { versi: "1.0.50", tarikh: "2026-11-28", jenis: "klien",
+    perkara: ["Klik kanan pada meja tidak lagi membuka semula menu vanilla semasa Interact in world aktif."] },
+  { versi: "1.0.49", tarikh: "", jenis: "server",
+    perkara: ["Ciri baharu: butang Interact in world pada crafting table, enchanting table, anvil dan smithing table."] }
+];
+/* ===================== akhir changelog ===================== */
+
+(function(){
+  // Tampilkan daftar file
+  var body=document.getElementById('filesBody');
+  var label={mudah:'CurseForge',manual:'Manual',keduanya:'Kedua-duanya'};
+  function cell(tr,text,bold){
+    var td=document.createElement('td');
+    if(bold){var b=document.createElement('b');b.textContent=text;td.appendChild(b);}else{td.textContent=text;}
+    tr.appendChild(td);return td;
+  }
+  if(body){
+    FILES.forEach(function(f){
+      var tr=document.createElement('tr');
+      cell(tr,f.nama+(f.versi?' v'+f.versi:''),true);
+      cell(tr,f.fungsi||'');
+      cell(tr,label[f.untuk]||f.untuk||'');
+      var td=document.createElement('td');
+      var a=document.createElement('a');
+      a.className='dl';a.href=f.url;a.setAttribute('download','');a.textContent='Muat turun';
+      td.appendChild(a);tr.appendChild(td);
+      body.appendChild(tr);
+    });
+  }
+  // Changelog
+  var cl=document.getElementById('clBody');
+  if(cl){
+    CHANGELOG.forEach(function(c){
+      var box=document.createElement('div');box.className='box cl';
+      var h=document.createElement('h3');h.textContent='v'+c.versi;
+      var tg=document.createElement('span');tg.className='tag'+(c.jenis==='server'?' srv':'');
+      tg.textContent=c.jenis==='server'?'Server + klien':'Klien sahaja';h.appendChild(tg);
+      if(c.tarikh){var t=document.createElement('time');t.textContent=c.tarikh;h.appendChild(t);}
+      box.appendChild(h);
+      var ul=document.createElement('ul');
+      (c.perkara||[]).forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+      box.appendChild(ul);cl.appendChild(box);
+    });
+  }
+  // Pautan lain yang guna id fail yang sama turut dikemas kini
+  document.querySelectorAll('[data-file-link]').forEach(function(a){
+    var id=a.getAttribute('data-file-link');
+    FILES.forEach(function(f){if(f.id===id)a.href=f.url;});
+  });
+  // Tab Java / Bedrock
+  var tabs=[document.getElementById('t-java'),document.getElementById('t-bed')];
+  var panels=[document.getElementById('p-java'),document.getElementById('p-bed')];
+  function show(i){
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;});
+    panels.forEach(function(p,k){p.hidden=k!==i;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+1)%2;show(n);tabs[n].focus();}
+    });
+  });
+  // Sub tab: cara mudah / manual
+  var st=[document.getElementById('s-cf'),document.getElementById('s-man')];
+  var sp=[document.getElementById('m-cf'),document.getElementById('m-man')];
+  function showSub(i){
+    st.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;});
+    sp.forEach(function(p,k){p.hidden=k!==i;});
+  }
+  st.forEach(function(t,i){
+    t.addEventListener('click',function(){showSub(i);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+1)%2;showSub(n);st[n].focus();}
+    });
+  });
+  // Tombol salin
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=document.getElementById(b.getAttribute('data-copy')).textContent.trim();
+      var done=function(){var o=b.textContent;b.textContent='Disalin!';setTimeout(function(){b.textContent=o;},1400);};
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){});}
+        else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+      }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
