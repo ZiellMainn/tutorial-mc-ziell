@@ -1,49 +1,21 @@
-# Tutorial masuk server
+# Tutorial masuk server Ziell SMP
 
-Halaman tutorial (Java lewat CurseForge atau manual, plus Bedrock) yang di-host gratis di GitHub Pages.
+Website tutorial (Bahasa Melayu / Indonesia / English) dengan ilustrasi animasi buatan sendiri,
+tanpa screenshot. Buka lewat GitHub Pages.
 
-```
-index.html          <- halamannya
-files/
-  fabric-lite.zip   <- modpack (sudah ada)
-  ziellskills.jar   <- TAMBAHKAN sendiri (hasil build)
-```
+## Upload file mod
+Taruh file di folder `files/` dengan nama persis:
+- `files/ziellskills.jar` — mod Ziell Skills terbaru
+- `files/fabric-lite.zip` — modpack untuk CurseForge
 
-## Cara upload ke GitHub (lewat browser, tanpa git)
+Di GitHub: buka folder `files` → **Add file** → **Upload files** → seret file → **Commit changes**.
+Selama file belum ada, tombolnya tampil "Belum tersedia"; setelah di-upload langsung aktif.
 
-1. Buka https://github.com dan login. Klik **New repository**.
-2. Isi nama, misalnya `tutorial-server`. Pilih **Public**. Klik **Create repository**.
-3. Klik tautan **uploading an existing file**.
-4. Seret **isi** folder ini ke halaman itu: `index.html` dan folder `files` (pastikan `ziellskills.jar` sudah ada di dalam `files`).
-5. Klik **Commit changes**.
+## Edit isi
+Semua yang sering diubah ada di bagian `<script>` dalam `index.html`:
+- `var FILES` — daftar file + versi yang ditampilkan
+- `var CHANGELOG` — catatan update (entri baru di paling atas)
+- `var T` — semua teks halaman per bahasa (`ms`, `id`, `en`)
 
-## Aktifkan GitHub Pages
-
-1. Di repository, buka **Settings** → **Pages**.
-2. Bagian **Build and deployment**: Source = **Deploy from a branch**.
-3. Branch = **main**, folder = **/ (root)**, klik **Save**.
-4. Tunggu 1-2 menit. Alamatnya akan tampil di halaman itu, bentuknya:
-   `https://NAMA-GITHUB-KAMU.github.io/tutorial-server/`
-5. Tempel link itu di Discord.
-
-## Cara memperbarui
-
-- **Ganti file** (misalnya jar baru): di repository, buka folder `files`, klik **Add file** → **Upload files**, upload file dengan **nama yang sama**, lalu **Commit changes**.
-- **Tambah, hapus, atau ganti versi di tabel**: klik `index.html` → ikon pensil (Edit) → ubah daftar `FILES` di bagian atas `<script>` (ada petunjuknya di situ) → **Commit changes**.
-- Perubahan tampil di web sekitar 1 menit setelah commit.
-
-## Catatan
-
-- Lewat browser, GitHub membatasi satu file **maksimal 25 MB**. Kalau file lebih besar, pakai **GitHub Desktop** atau **Releases**, lalu isi `url` di daftar `FILES` dengan link file tersebut.
-- Repository harus **Public** supaya halaman bisa dibuka semua orang (pada akun gratis).
-
-## Gambar petunjuk (opsional)
-
-Taruh tangkapan skrin di folder `img/` dengan nama yang tertulis di `img/BACA-SAYA.txt`
-(misalnya `cf-open-folder.png`). Gambar akan muncul otomatis di langkah yang sesuai.
-File yang tidak ada tidak ditampilkan, jadi boleh diisi bertahap.
-
-## Changelog dan senarai fail
-
-Di `index.html`, cari `SENARAI FAIL` dan `CHANGELOG` di bagian atas `<script>`.
-Tambah versi baru di paling atas senarai CHANGELOG, lalu commit.
+## GitHub Pages
+Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folder `/ (root)` → Save.

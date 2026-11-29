@@ -1,11 +1,10 @@
-Folder ini berisi file yang bisa diunduh dari halaman tutorial.
+Upload file mod ke folder ini (files/). Nama file HARUS persis seperti ini:
 
-Yang sudah ada:
-  fabric-lite.zip   (modpack untuk CurseForge)
+  ziellskills.jar   -> mod Ziell Skills versi terbaru
+  fabric-lite.zip   -> modpack untuk import ke CurseForge
 
-Yang harus kamu tambahkan sendiri:
-  ziellskills.jar   (hasil build terbaru: build/libs/ziellskills-1.0.0.jar,
-                     ganti namanya jadi ziellskills.jar)
+Selama file belum di-upload, website otomatis menampilkan "Belum tersedia".
+Begitu file ada, tombol Download langsung aktif (tidak perlu edit index.html).
 
-Mau pakai nama lain? Ubah "url" di daftar FILES di bagian atas <script> pada index.html.
-Boleh hapus file teks ini setelah selesai.
+Ganti versi yang tampil: buka index.html, cari "var FILES", ubah  versi: "1.0.53".
+Tambah catatan update: cari "var CHANGELOG", tambah entri baru di PALING ATAS.
