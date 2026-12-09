@@ -170,6 +170,42 @@ tr:last-child td{border-bottom:0}
 details{background:var(--panel);border:3px solid var(--line);margin:10px 0;padding:10px 16px}
 summary{cursor:pointer;font-weight:800}
 footer{color:var(--muted);font-size:14px;margin-top:40px}
+
+/* ===== Tema: clean modern ala menu Minecraft ===== */
+:root,:root[data-x]{--paper:#1b1b1c;--panel:#2b2b2d;--panel2:#313233;--ink:#f2f2f2;--muted:#a8a8ad;--line:#0f0f10;--edge:#48494a;
+  --leaf:#3c8527;--leaf-d:#2a641c;--sun:#3c8527;--tint:#23301f;--mock:#232324;--mock2:#313233;--mockline:#48494a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root{--paper:#1b1b1c;--panel:#2b2b2d;--ink:#f2f2f2;--muted:#a8a8ad;--line:#0f0f10;--tint:#23301f}}
+body{background:var(--paper);color:var(--ink)}
+.hero{background:linear-gradient(180deg,#121213 0%,#1b1b1c 100%)!important}
+.hero p{color:#c9c9cf}
+.card,.scr,details,table,ol.steps>li{border:2px solid var(--line);box-shadow:inset 0 2px 0 var(--edge),0 2px 0 var(--line);border-radius:0}
+.card,details,table,ol.steps>li{background:var(--panel)}
+ol.steps>li.done{background:#26301f}
+.btn,.dl,[role=tab],.tick,.replay,.badge,.cl .tag{border:2px solid var(--line);border-radius:0;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18);color:#fff;background:#48494a;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn,.dl,.badge,.cl .tag{background:var(--leaf)}
+.btn:hover,.dl:hover,[role=tab]:hover{filter:brightness(1.12)}
+.btn:active,.dl:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.dl.off{background:#2b2b2d;color:var(--muted);border-style:dashed;box-shadow:none}
+[role=tab]{background:#313233;padding:8px 18px}
+[role=tab][aria-selected=true]{background:var(--leaf);color:#fff}
+[role=tab]:focus-visible,.btn:focus-visible,.dl:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar{border:2px solid var(--line);background:#111112}
+.bar i{background:var(--leaf)}
+ol.steps>li::before{border:2px solid var(--line);background:#48494a;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+ol.steps>li.done::before{background:var(--leaf)}
+li.done .tick{background:var(--leaf)}
+th,td{border-bottom:1px solid #3a3a3c}
+th{background:#313233}
+.note{background:#23301f;border-left:4px solid var(--leaf);color:#dfe9da}
+.warn{background:#3a3220;border-left:4px solid #f2b33d;color:#f5e6c4}
+a{color:#7fd36a}
+.ring{border-color:#7fd36a}
+.hit{outline-color:#7fd36a}
+.ui.pri,.slider b{background:var(--leaf);border-color:var(--leaf)}
+footer{border-top:1px solid #3a3a3c;padding-top:16px}
+.top{background:#121213!important;border-bottom:2px solid #000!important;box-shadow:0 2px 0 #2b2b2d}
+.lang{border-color:#48494a!important}
 </style>
 </head>
 <body>
@@ -256,22 +292,21 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
   <h3 data-i="cf4h"></h3>
   <p data-i="cf4p"></p>
   <figure class="demo">
-    <div class="scr" data-seq="#cf4-create|#cf4-import|#cf4-zip">
+    <div class="scr" data-seq="#cf4-create|#cf4-load|#cf4-fab">
       <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge · Minecraft</div>
-      <div class="bd" style="min-height:200px">
+      <div class="bd" style="min-height:210px">
         <div class="row" style="justify-content:space-between"><b>My Modpacks</b><span class="ui pri" id="cf4-create">+ Create Custom Profile</span></div>
         <div class="pop" data-stage="1" hidden style="left:40px;top:44px;right:40px">
           <b>Create Custom Profile</b>
-          <div class="lbl">Profile name</div><div class="field"></div>
-          <div class="row" style="justify-content:space-between"><span class="lbl">Already have a profile .zip?</span><span class="ui" id="cf4-import">Import</span></div>
+          <div class="lbl">Profile name</div><div class="field">Evanthe</div>
+          <div class="lbl">Game Version</div><div class="field">26.3</div>
+          <div class="lbl">Modloader</div><div class="field" id="cf4-load">Fabric ▾</div>
         </div>
-        <div class="pop files" data-stage="2" hidden style="left:90px;top:70px;width:210px">
-          <div class="lbl">Downloads</div>
-          <div id="cf4-zip"><span class="ic"></span>fabric-lite.zip</div>
-          <div><span class="ic"></span>other-file.pdf</div>
+        <div class="pop" data-stage="2" hidden style="left:120px;top:150px;width:170px">
+          <div class="it">Forge</div><div class="it">NeoForge</div><div class="it" id="cf4-fab"><b>Fabric</b> (latest)</div>
         </div>
         <div data-stage="3" hidden style="position:absolute;left:12px;right:12px;bottom:12px">
-          <div class="lbl">Installing… </div><div class="slider"><b style="width:100%"></b></div>
+          <div class="lbl">Creating profile… </div><div class="slider"><b style="width:100%"></b></div>
         </div>
       </div>
     </div>
@@ -292,14 +327,14 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
   </ol>
   <figure class="demo">
     <div class="scr" data-seq="#cf5-dots|#cf5-open|#cf5-mods|#cf5-old">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge · fabric-lite</div>
+      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge · Evanthe</div>
       <div class="bd" style="min-height:220px">
-        <div class="row"><b style="flex:1">fabric-lite</b><span class="ui go">▶ Play</span><span class="ui" id="cf5-dots">⋮</span></div>
+        <div class="row"><b style="flex:1">Evanthe</b><span class="ui go">▶ Play</span><span class="ui" id="cf5-dots">⋮</span></div>
         <div class="pop" data-stage="1" hidden style="right:12px;top:44px;width:150px">
           <div class="it" id="cf5-open">Open Folder</div><div class="it">Export Profile</div><div class="it">Delete</div>
         </div>
         <div class="pop files" data-stage="2" hidden style="left:14px;top:50px;width:230px">
-          <div class="lbl">fabric-lite</div>
+          <div class="lbl">Evanthe</div>
           <div><span class="ic"></span>config</div><div id="cf5-mods"><span class="ic"></span>mods</div><div><span class="ic"></span>saves</div>
         </div>
         <div class="pop files" data-stage="3" hidden style="left:150px;top:90px;width:230px">
@@ -307,6 +342,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
           <div><span class="jar"></span>fabric-api.jar</div>
           <div id="cf5-old" data-done="gone"><span class="jar"></span>ziellskills-old.jar</div>
           <div data-stage="4" hidden><span class="jar"></span><b>ziellskills.jar</b> ✓</div>
+          <div data-stage="4" hidden><span class="jar"></span><b>farmersdelight.jar</b> ✓</div>
         </div>
       </div>
     </div>
@@ -435,6 +471,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
     <li><b>Fabric API</b>: <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">modrinth.com/mod/fabric-api</a></li>
     <li><b>Simple Voice Chat</b>: <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">modrinth.com/plugin/simple-voice-chat</a></li>
     <li><b>Ziell Skills</b>: <a data-file-link="ziellskills" href="files/ziellskills.jar" download data-i="fromHere"></a></li>
+    <li><b>Farmer's Delight</b>: <a data-file-link="farmersdelight" href="files/farmersdelight.jar" download data-i="fromHere"></a></li>
   </ul>
   <div class="note" data-i="m4n"></div>
 </li>
@@ -554,18 +591,6 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
    ===================================================================== */
 var FILES = [
   {
-    id: "modpack",
-    nama: "Modpack (.zip)",
-    fungsi: {
-      ms: "Semua mod, Fabric dan tetapannya. Import ke CurseForge, jangan nyahzip.",
-      id: "Semua mod, Fabric, dan pengaturannya. Di-import ke CurseForge, jangan di-extract.",
-      en: "All mods, Fabric and settings. Import it into CurseForge, don't unzip it."
-    },
-    untuk: "mudah",
-    versi: "",
-    url: "files/fabric-lite.zip"
-  },
-  {
     id: "ziellskills",
     nama: "Ziell Skills (.jar)",
     fungsi: {
@@ -574,8 +599,20 @@ var FILES = [
       en: "This server's mod, newest version. Put it in the mods folder and remove the old one."
     },
     untuk: "keduanya",
-    versi: "1.0.53",
+    versi: "1.0.95",
     url: "files/ziellskills.jar"
+  },
+  {
+    id: "farmersdelight",
+    nama: "Farmer's Delight (.jar)",
+    fungsi: {
+      ms: "Mod masakan dan ladang yang dipakai server. Wajib. Letak dalam folder mods.",
+      id: "Mod masak dan pertanian yang dipakai server. Wajib. Taruh di folder mods.",
+      en: "Cooking and farming mod the server uses. Required. Put it in the mods folder."
+    },
+    untuk: "keduanya",
+    versi: "26.3-3.6.30",
+    url: "files/farmersdelight.jar"
   }
   // contoh: ,{ id:"shader", nama:"Shader (.zip)", fungsi:"Opsional", untuk:"keduanya", versi:"", url:"files/shader.zip" }
 ];
@@ -644,21 +681,21 @@ ms: {
   cf2h:"Pasang aplikasi CurseForge",
   cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, muat turun untuk Windows, jalankan fail itu dan ikut pemasangan sehingga selesai. Kemudian buka CurseForge.",
   cf2c:"Pada skrin utama, klik <b>Minecraft</b>.",
-  cf3h:"Muat turun modpack dari laman ini",
-  cf3p:"Di bahagian <a href=\"#files\">Fail yang diperlukan</a>, muat turun <b>Modpack (.zip)</b>. <b>Jangan nyahzip</b>, biarkan sebagai .zip.",
-  cf4h:"Import modpack ke CurseForge",
-  cf4p:"Klik <b>Create Custom Profile</b>, kemudian <b>Import</b>, pilih fail <b>fabric-lite.zip</b> tadi dan tunggu sehingga semua mod siap dimuat turun.",
-  cf4c:"Create Custom Profile → Import → pilih fail .zip.",
-  cf4n:"Nama butang mungkin sedikit berbeza mengikut versi aplikasi. Kalau tidak jumpa, cari perkataan “Import” di halaman Minecraft.",
-  cf5h:"Tukar fail Ziell Skills kepada versi terbaharu",
-  cf5p:"Modpack mungkin membawa Ziell Skills versi lama. Gantikan dengan fail dari laman ini:",
+  cf3h:"Muat turun fail mod dari laman ini",
+  cf3p:"Di bahagian <a href=\"#files\">Fail yang diperlukan</a>, muat turun <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan sebagai .jar, jangan buka.",
+  cf4h:"Buat profil Fabric 26.3 di CurseForge",
+  cf4p:"Klik <b>Create Custom Profile</b>, beri nama (contoh: Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaharu), kemudian <b>Create</b>. Selepas itu buka profil, klik <b>Add Content</b>, cari dan pasang <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
+  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
+  cf4n:"Nama butang mungkin sedikit berbeza mengikut versi aplikasi. Farmer's Delight perlukan Fabric Loader <b>0.19.5</b> atau lebih baharu, jadi pilih versi Fabric terbaharu.",
+  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
+  cf5p:"Letak kedua-dua fail .jar tadi ke dalam folder mods profil:",
   cf5a:"Klik nama profil yang baru dibuat.",
   cf5b:"Klik ikon <b>⋮</b> di sebelah butang Play, pilih <b>Open Folder</b>.",
   cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"<b>Padam</b> fail yang namanya bermula dengan <code>ziellskills</code>.",
-  cf5e:"Seret fail Ziell Skills terbaharu (dari <a href=\"#files\">Fail yang diperlukan</a>) ke dalam folder <b>mods</b>.",
-  cf5cap:"⋮ → Open Folder → mods → buang yang lama, masukkan yang baharu.",
-  cf5w:"Pastikan hanya ada <b>satu</b> fail <code>ziellskills</code> dalam folder mods.",
+  cf5d:"Kalau ada fail <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>padam</b> dahulu.",
+  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke dalam folder <b>mods</b>.",
+  cf5cap:"⋮ → Open Folder → mods → masukkan kedua-dua fail.",
+  cf5w:"Pastikan hanya ada <b>satu</b> fail <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> dalam folder mods.",
   cf6h:"Tetapkan RAM (disyorkan)",
   cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Tetapkan sekitar <b>4096 MB</b> (4 GB), atau lebih kalau komputer anda ada RAM yang besar.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -675,7 +712,7 @@ ms: {
   addMod3:"Masuk folder <b>mods</b>, seret fail .jar ke dalamnya.",
   addMod4:"Tutup permainan kalau sedang berjalan, kemudian <b>Play</b> semula.",
   addModN:"Untuk membuang mod, padam fail .jar itu dari folder yang sama.",
-  manWarn:"Cara manual hanya memasang mod yang paling penting, cukup untuk masuk server dan sembang suara. Untuk rupa dan prestasi yang sama dengan modpack, guna <b>CurseForge</b>.",
+  manWarn:"Cara manual guna Minecraft Launcher biasa. Hasilnya sama dengan CurseForge, cuma langkahnya lebih banyak.",
   m1h:"Sediakan Minecraft Launcher",
   m1p:"Pasang <b>Minecraft Launcher</b> dari <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, log masuk, jalankan versi <b>26.3</b> sekali sehingga menu utama, kemudian tutup.",
   m2h:"Pasang Fabric",
@@ -688,7 +725,7 @@ ms: {
   m3b:"Buka folder <b>mods</b>. Kalau belum ada, buat folder baharu bernama <code>mods</code>.",
   m3cap:"Win + R → %appdata%\\.minecraft → mods.",
   m4h:"Masukkan mod",
-  m4p:"Masukkan ketiga-tiga fail .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke dalam folder <b>mods</b>:",
+  m4p:"Masukkan keempat-empat fail .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke dalam folder <b>mods</b>:",
   fromHere:"muat turun dari laman ini",
   m4n:"Di halaman mod, buka tab <b>Versions</b>, pilih versi untuk <b>26.3</b> + <b>Fabric</b>, kemudian Download.",
   m5h:"Main dan masuk server",
@@ -714,7 +751,7 @@ ms: {
   thFile:"Fail", thWhat:"Fungsi", thFor:"Untuk cara", thLink:"Pautan",
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Kedua-duanya",
   download:"Muat turun", notYet:"Belum tersedia",
-  filesNote:"Simple Voice Chat (sembang suara) sudah termasuk dalam modpack.",
+  filesNote:"Fabric API dan Simple Voice Chat dipasang melalui CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari laman ini.",
   updH:"Cara kemas kini Ziell Skills",
   updLead:"Bila admin umumkan versi baharu (di bawah dan di Discord), ikut langkah ini.",
   upd1:"Baca <a href=\"#changelog\">changelog</a>: kemas kini untuk <b>Klien</b> sahaja atau <b>Server + klien</b>.",
@@ -724,7 +761,7 @@ ms: {
   upd5:"<b>Padam</b> fail <code>ziellskills</code> lama, masukkan yang baharu. Mesti tinggal <b>satu</b> sahaja.",
   upd6:"Buka permainan. Semak versi di <b>Mod Menu</b> → Ziell Skills.",
   updN1:"<b>Klien sahaja</b>: server tidak perlu dikemas kini, terus main. <b>Server + klien</b>: tunggu admin restart server dahulu.",
-  updN2:"Kalau <b>modpack (.zip)</b> dikemas kini, import semula sebagai profil baharu. Data permainan disimpan di server, jadi tidak hilang.",
+  updN2:"Kalau <b>Farmer's Delight</b> dikemas kini, ganti failnya dengan cara yang sama.",
   clH:"Changelog Ziell Skills", clClient:"Klien sahaja", clServer:"Server + klien",
   helpH:"Kalau ada masalah",
   h1q:"Tidak boleh join / “Incompatible mod” / versi tidak sepadan",
@@ -753,21 +790,21 @@ id: {
   cf2h:"Pasang aplikasi CurseForge",
   cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download untuk Windows, jalankan file-nya dan ikuti instalasi sampai selesai. Lalu buka CurseForge.",
   cf2c:"Di layar utama, klik <b>Minecraft</b>.",
-  cf3h:"Download modpack dari halaman ini",
-  cf3p:"Di bagian <a href=\"#files\">File yang dibutuhkan</a>, download <b>Modpack (.zip)</b>. <b>Jangan di-extract</b>, biarkan tetap .zip.",
-  cf4h:"Import modpack ke CurseForge",
-  cf4p:"Klik <b>Create Custom Profile</b>, lalu <b>Import</b>, pilih file <b>fabric-lite.zip</b> tadi, dan tunggu sampai semua mod selesai di-download.",
-  cf4c:"Create Custom Profile → Import → pilih file .zip.",
-  cf4n:"Nama tombol bisa sedikit beda tergantung versi aplikasinya. Kalau nggak ketemu, cari tulisan “Import” di halaman Minecraft.",
-  cf5h:"Ganti file Ziell Skills ke versi terbaru",
-  cf5p:"Modpack mungkin membawa Ziell Skills versi lama. Ganti dengan file dari halaman ini:",
+  cf3h:"Download file mod dari halaman ini",
+  cf3p:"Di bagian <a href=\"#files\">File yang dibutuhkan</a>, download <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan tetap .jar, jangan dibuka.",
+  cf4h:"Buat profil Fabric 26.3 di CurseForge",
+  cf4p:"Klik <b>Create Custom Profile</b>, kasih nama (misalnya Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaru), lalu <b>Create</b>. Setelah itu buka profilnya, klik <b>Add Content</b>, cari dan install <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
+  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
+  cf4n:"Nama tombol bisa sedikit beda tergantung versi aplikasinya. Farmer's Delight butuh Fabric Loader <b>0.19.5</b> atau lebih baru, jadi pilih versi Fabric terbaru.",
+  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
+  cf5p:"Taruh kedua file .jar tadi ke folder mods profil:",
   cf5a:"Klik nama profil yang baru dibuat.",
   cf5b:"Klik ikon <b>⋮</b> di sebelah tombol Play, pilih <b>Open Folder</b>.",
   cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"<b>Hapus</b> file yang namanya diawali <code>ziellskills</code>.",
-  cf5e:"Seret file Ziell Skills terbaru (dari <a href=\"#files\">File yang dibutuhkan</a>) ke folder <b>mods</b>.",
-  cf5cap:"⋮ → Open Folder → mods → hapus yang lama, masukkan yang baru.",
-  cf5w:"Pastikan cuma ada <b>satu</b> file <code>ziellskills</code> di folder mods.",
+  cf5d:"Kalau ada file <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>hapus</b> dulu.",
+  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke folder <b>mods</b>.",
+  cf5cap:"⋮ → Open Folder → mods → masukkan kedua file.",
+  cf5w:"Pastikan cuma ada <b>satu</b> file <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> di folder mods.",
   cf6h:"Atur RAM (disarankan)",
   cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Atur sekitar <b>4096 MB</b> (4 GB), atau lebih kalau RAM komputermu besar.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -784,7 +821,7 @@ id: {
   addMod3:"Masuk folder <b>mods</b>, seret file .jar ke dalamnya.",
   addMod4:"Tutup game kalau sedang jalan, lalu <b>Play</b> lagi.",
   addModN:"Untuk menghapus mod, hapus file .jar-nya dari folder yang sama.",
-  manWarn:"Cara manual cuma memasang mod yang paling penting, cukup untuk masuk server dan voice chat. Kalau mau tampilan dan performa yang sama dengan modpack, pakai <b>CurseForge</b>.",
+  manWarn:"Cara manual pakai Minecraft Launcher biasa. Hasilnya sama dengan CurseForge, cuma langkahnya lebih banyak.",
   m1h:"Siapkan Minecraft Launcher",
   m1p:"Pasang <b>Minecraft Launcher</b> dari <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, login, jalankan versi <b>26.3</b> sekali sampai menu utama, lalu tutup.",
   m2h:"Pasang Fabric",
@@ -797,7 +834,7 @@ id: {
   m3b:"Buka folder <b>mods</b>. Kalau belum ada, buat folder baru bernama <code>mods</code>.",
   m3cap:"Win + R → %appdata%\\.minecraft → mods.",
   m4h:"Masukkan mod",
-  m4p:"Masukkan ketiga file .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke folder <b>mods</b>:",
+  m4p:"Masukkan keempat file .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke folder <b>mods</b>:",
   fromHere:"download dari halaman ini",
   m4n:"Di halaman mod, buka tab <b>Versions</b>, pilih versi untuk <b>26.3</b> + <b>Fabric</b>, lalu Download.",
   m5h:"Main dan masuk server",
@@ -823,7 +860,7 @@ id: {
   thFile:"File", thWhat:"Fungsi", thFor:"Untuk cara", thLink:"Link",
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Keduanya",
   download:"Download", notYet:"Belum tersedia",
-  filesNote:"Simple Voice Chat (voice chat) sudah termasuk di modpack.",
+  filesNote:"Fabric API dan Simple Voice Chat dipasang lewat CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari halaman ini.",
   updH:"Cara update Ziell Skills",
   updLead:"Kalau admin mengumumkan versi baru (di bawah dan di Discord), ikuti langkah ini.",
   upd1:"Baca <a href=\"#changelog\">changelog</a>: update untuk <b>Client</b> saja atau <b>Server + client</b>.",
@@ -833,7 +870,7 @@ id: {
   upd5:"<b>Hapus</b> file <code>ziellskills</code> yang lama, masukkan yang baru. Harus tinggal <b>satu</b>.",
   upd6:"Buka game. Cek versinya di <b>Mod Menu</b> → Ziell Skills.",
   updN1:"<b>Client saja</b>: server nggak perlu di-update, langsung main. <b>Server + client</b>: tunggu admin restart server dulu.",
-  updN2:"Kalau <b>modpack (.zip)</b> di-update, import ulang sebagai profil baru. Data game disimpan di server, jadi nggak hilang.",
+  updN2:"Kalau <b>Farmer's Delight</b> di-update, ganti file-nya dengan cara yang sama.",
   clH:"Changelog Ziell Skills", clClient:"Client saja", clServer:"Server + client",
   helpH:"Kalau ada masalah",
   h1q:"Nggak bisa join / “Incompatible mod” / versi nggak cocok",
@@ -862,21 +899,21 @@ en: {
   cf2h:"Install the CurseForge app",
   cf2p:"Go to <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download it for Windows, run the file and finish the setup. Then open CurseForge.",
   cf2c:"On the home screen, click <b>Minecraft</b>.",
-  cf3h:"Download the modpack from this page",
-  cf3p:"In <a href=\"#files\">Files you need</a>, download <b>Modpack (.zip)</b>. <b>Don't unzip it</b>, keep it as a .zip.",
-  cf4h:"Import the modpack into CurseForge",
-  cf4p:"Click <b>Create Custom Profile</b>, then <b>Import</b>, choose the <b>fabric-lite.zip</b> file and wait until every mod has downloaded.",
-  cf4c:"Create Custom Profile → Import → choose the .zip file.",
-  cf4n:"Button names can differ a little between app versions. If you can't find it, look for the word “Import” on the Minecraft page.",
-  cf5h:"Swap in the newest Ziell Skills file",
-  cf5p:"The modpack may contain an older Ziell Skills. Replace it with the file from this page:",
+  cf3h:"Download the mod files from this page",
+  cf3p:"In <a href=\"#files\">Files you need</a>, download <b>Ziell Skills (.jar)</b> and <b>Farmer's Delight (.jar)</b>. Keep them as .jar files, don't open them.",
+  cf4h:"Create a Fabric 26.3 profile in CurseForge",
+  cf4p:"Click <b>Create Custom Profile</b>, give it a name (for example Evanthe), choose <b>Game Version 26.3</b> and <b>Modloader Fabric</b> (latest), then <b>Create</b>. Then open the profile, click <b>Add Content</b>, and search for and install <b>Fabric API</b> and <b>Simple Voice Chat</b>.",
+  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
+  cf4n:"Button names can differ a little between app versions. Farmer's Delight needs Fabric Loader <b>0.19.5</b> or newer, so pick the latest Fabric version.",
+  cf5h:"Add Ziell Skills and Farmer's Delight",
+  cf5p:"Put both .jar files into the profile's mods folder:",
   cf5a:"Click the name of the profile you just made.",
   cf5b:"Click the <b>⋮</b> icon next to Play and choose <b>Open Folder</b>.",
   cf5c2:"Open the <b>mods</b> folder.",
-  cf5d:"<b>Delete</b> the file whose name starts with <code>ziellskills</code>.",
-  cf5e:"Drag the newest Ziell Skills file (from <a href=\"#files\">Files you need</a>) into the <b>mods</b> folder.",
-  cf5cap:"⋮ → Open Folder → mods → remove the old one, add the new one.",
-  cf5w:"Make sure there is only <b>one</b> <code>ziellskills</code> file in the mods folder.",
+  cf5d:"If there is an older <code>ziellskills</code> or <code>farmersdelight</code> file, <b>delete</b> it first.",
+  cf5e:"Drag <b>ziellskills.jar</b> and <b>farmersdelight.jar</b> into the <b>mods</b> folder.",
+  cf5cap:"⋮ → Open Folder → mods → add both files.",
+  cf5w:"Make sure there is only <b>one</b> <code>ziellskills</code> and <b>one</b> <code>farmersdelight</code> file in the mods folder.",
   cf6h:"Set the RAM (recommended)",
   cf6p:"Click <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Set it to about <b>4096 MB</b> (4 GB), or more if your computer has plenty of RAM.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -893,7 +930,7 @@ en: {
   addMod3:"Open the <b>mods</b> folder and drag the .jar into it.",
   addMod4:"Close the game if it's running, then press <b>Play</b> again.",
   addModN:"To remove a mod, delete its .jar from the same folder.",
-  manWarn:"The manual way only installs the essential mods: enough to join and use voice chat. For the same look and performance as the modpack, use <b>CurseForge</b>.",
+  manWarn:"The manual way uses the normal Minecraft Launcher. You end up with the same setup as CurseForge, just with more steps.",
   m1h:"Get the Minecraft Launcher",
   m1p:"Install the <b>Minecraft Launcher</b> from <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, sign in, run version <b>26.3</b> once until the main menu, then close it.",
   m2h:"Install Fabric",
@@ -906,7 +943,7 @@ en: {
   m3b:"Open the <b>mods</b> folder. If it isn't there, create a new folder named <code>mods</code>.",
   m3cap:"Win + R → %appdata%\\.minecraft → mods.",
   m4h:"Add the mods",
-  m4p:"Put these three .jar files (for <b>26.3</b> + <b>Fabric</b>) into the <b>mods</b> folder:",
+  m4p:"Put these four .jar files (for <b>26.3</b> + <b>Fabric</b>) into the <b>mods</b> folder:",
   fromHere:"download from this page",
   m4n:"On the mod's page, open <b>Versions</b>, pick the one for <b>26.3</b> + <b>Fabric</b>, then Download.",
   m5h:"Play and join the server",
@@ -932,7 +969,7 @@ en: {
   thFile:"File", thWhat:"What it is", thFor:"For", thLink:"Link",
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Both",
   download:"Download", notYet:"Not uploaded yet",
-  filesNote:"Simple Voice Chat is already inside the modpack.",
+  filesNote:"Fabric API and Simple Voice Chat come from CurseForge (<b>Add Content</b>) or Modrinth, not from this page.",
   updH:"Updating Ziell Skills",
   updLead:"When an admin announces a new version (below and on Discord), follow these steps.",
   upd1:"Read the <a href=\"#changelog\">changelog</a>: is the update <b>Client only</b> or <b>Server + client</b>?",
@@ -942,7 +979,7 @@ en: {
   upd5:"<b>Delete</b> the old <code>ziellskills</code> file and add the new one. There must be only <b>one</b>.",
   upd6:"Start the game. Check the version in <b>Mod Menu</b> → Ziell Skills.",
   updN1:"<b>Client only</b>: the server doesn't change, just play. <b>Server + client</b>: wait for the admin to restart the server first.",
-  updN2:"If the <b>modpack (.zip)</b> was updated, import it again as a new profile. Your game data lives on the server, so nothing is lost.",
+  updN2:"If <b>Farmer's Delight</b> is updated, swap its file the same way.",
   clH:"Ziell Skills changelog", clClient:"Client only", clServer:"Server + client",
   helpH:"If something goes wrong",
   h1q:"Can't join / “Incompatible mod” / version mismatch",

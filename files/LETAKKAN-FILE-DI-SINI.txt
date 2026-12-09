@@ -1,7 +1,7 @@
 Upload file mod ke folder ini (files/). Nama file HARUS persis seperti ini:
 
   ziellskills.jar   -> mod Ziell Skills versi terbaru
-  fabric-lite.zip   -> modpack untuk import ke CurseForge
+  farmersdelight.jar -> Farmer's Delight (mod wajib)
 
 Selama file belum di-upload, website otomatis menampilkan "Belum tersedia".
 Begitu file ada, tombol Download langsung aktif (tidak perlu edit index.html).

@@ -6,7 +6,7 @@ tanpa screenshot. Buka lewat GitHub Pages.
 ## Upload file mod
 Taruh file di folder `files/` dengan nama persis:
 - `files/ziellskills.jar` — mod Ziell Skills terbaru
-- `files/fabric-lite.zip` — modpack untuk CurseForge
+- `files/farmersdelight.jar` — Farmer's Delight (mod wajib)
 
 Di GitHub: buka folder `files` → **Add file** → **Upload files** → seret file → **Commit changes**.
 Selama file belum ada, tombolnya tampil "Belum tersedia"; setelah di-upload langsung aktif.
