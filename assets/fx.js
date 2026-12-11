@@ -16,13 +16,13 @@
   var NAV = {
     ms:{home:"Utama",tut:"Cara masuk",shop:"Top up",log:"Changelog",files:"Fail mod",copy:"Salin",copied:"Disalin ✓",
         fnote:"Evanthe ialah server Minecraft komuniti. Bukan produk rasmi Minecraft, tidak berkaitan dengan Mojang atau Microsoft.",
-        fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server"},
+        fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server",faq:"Soalan lazim",kontak:"Hubungi kami",syarat:"Terma & syarat",refund:"Polisi refund"},
     id:{home:"Beranda",tut:"Cara masuk",shop:"Top up",log:"Changelog",files:"File mod",copy:"Salin",copied:"Tersalin ✓",
         fnote:"Evanthe adalah server Minecraft komunitas. Bukan produk resmi Minecraft, tidak berafiliasi dengan Mojang atau Microsoft.",
-        fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server"},
+        fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server",faq:"FAQ",kontak:"Kontak",syarat:"Syarat & Ketentuan",refund:"Kebijakan Refund"},
     en:{home:"Home",tut:"How to join",shop:"Top up",log:"Changelog",files:"Mod files",copy:"Copy",copied:"Copied ✓",
         fnote:"Evanthe is a community Minecraft server. Not an official Minecraft product, not affiliated with Mojang or Microsoft.",
-        fserver:"Server",fhelp:"Help",ask:"Ask in the server's Discord"}
+        fserver:"Server",fhelp:"Help",ask:"Ask in the server's Discord",faq:"FAQ",kontak:"Contact",syarat:"Terms & Conditions",refund:"Refund Policy"}
   };
   var PT = window.PAGE_T || {};
   var LANGS = ["ms","id","en"];

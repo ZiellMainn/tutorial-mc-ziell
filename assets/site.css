@@ -259,3 +259,32 @@ dialog.co .msg code{display:block;margin-top:8px;background:#fff;border:1px dash
   .hero-ev .copy{padding-top:120px}
   .mega{margin-top:18px}
 }
+
+/* ---------- halaman dokumen (S&K, refund, FAQ, kontak) ---------- */
+.doc-hero{padding:64px 0 10px}
+.doc-hero .h-big{max-width:900px}
+.doc-hero .lead{margin:18px 0 0;text-align:left}
+.doc-meta{margin-top:14px;color:var(--ink2);font-size:14px}
+.doc{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start;padding:20px 0 40px}
+.doc nav.toc{position:sticky;top:96px;font-size:15px}
+.doc nav.toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
+.doc nav.toc a{display:block;padding:5px 0 5px 14px;text-decoration:none;color:var(--ink2);margin-left:-1px;border-left:2px solid transparent}
+.doc nav.toc a:hover{color:var(--ink);border-left-color:var(--pumpkin)}
+.prose{max-width:720px}
+.prose h2{font-size:clamp(24px,3vw,32px);font-variation-settings:"wght" 600;letter-spacing:-.02em;margin:44px 0 12px;scroll-margin-top:90px}
+.prose h2:first-child{margin-top:0}
+.prose h2 span{font:400 .8em var(--pixel);color:var(--pumpkin);margin-right:10px}
+.prose p,.prose li{color:#46342a}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin:6px 0}
+.prose .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:16px 0}
+@media(max-width:860px){.doc{grid-template-columns:1fr;gap:20px}.doc nav.toc{position:static}}
+.todo{background:#ffe9a8;color:#6b4a00!important;border-radius:6px;padding:0 6px;font-style:italic;font-variation-settings:"wght" 500}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:30px 0}
+.cc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.cc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:400 22px var(--pixel);color:#fff;margin-bottom:8px}
+.cc small{color:var(--ink2);font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-variation-settings:"wght" 650}
+.cc a,.cc span.v{font-size:19px;font-variation-settings:"wght" 600;color:var(--ink);text-decoration:none;word-break:break-word}
+.cc a[href]:hover{color:var(--pumpkin)}
+.legal-note{font-size:14px;color:var(--ink2);margin-top:8px}
+.legal-note a{color:var(--rust)}

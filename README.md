@@ -7,6 +7,7 @@ Website server Evanthe (Bahasa Melayu / Indonesia / English), tema autumn cerah.
 | `index.html` | **Beranda**: pengenalan fitur server dan mod Ziell Skills |
 | `tutorial.html` | **Cara masuk**: tutorial download & masuk server, file mod, changelog |
 | `topup.html` | **Top up**: katalog Rex & Battle Pass Premium |
+| `syarat.html`, `refund.html`, `faq.html`, `kontak.html` | Halaman wajib untuk daftar payment gateway |
 
 Gaya & efek bersama ada di `assets/site.css` dan `assets/fx.js` (tanpa library, tanpa build).
 Animasi di Beranda ada di `img/show/` (animated WebP dari GIF senjata).
@@ -19,6 +20,11 @@ Semua yang perlu diubah ada di bagian `<script>` paling atas `topup.html`:
 - `CATALOG`: daftar paket. **Harga di sana masih contoh**, ganti sebelum dipakai.
 
 Teks Beranda ada di `window.PAGE_T` di bawah `index.html`.
+
+## Data usaha & kontak
+Isi `assets/kontak.js` (nama usaha, pemilik, email, telepon, alamat, Discord). Data ini otomatis muncul di
+halaman Kontak, Syarat & Ketentuan, dan Kebijakan Refund. Selama kosong, tampil "belum diisi" berwarna kuning.
+Isi persis sama dengan data yang didaftarkan ke payment gateway.
 
 ## Upload file mod
 Taruh file di folder `files/` dengan nama persis:

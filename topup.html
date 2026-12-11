@@ -67,6 +67,7 @@
     <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
     <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
     <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <p class="legal-note" style="margin-top:20px" data-t="more"></p>
   </section>
 </main>
 
@@ -79,6 +80,12 @@
       <li><a href="./" data-t="home">Utama</a></li>
       <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
       <li><a href="topup.html" data-t="shop">Top up</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html" data-t="faq">FAQ</a></li>
+      <li><a href="kontak.html" data-t="kontak">Kontak</a></li>
+      <li><a href="syarat.html" data-t="syarat">Syarat &amp; Ketentuan</a></li>
+      <li><a href="refund.html" data-t="refund">Kebijakan Refund</a></li>
     </ul>
     <ul>
       <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
@@ -96,6 +103,7 @@
     <label><span data-t="coName"></span>
       <input id="coUser" name="user" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="nickname" spellcheck="false">
     </label>
+    <p class="legal-note" data-t="legal"></p>
     <div class="msg" id="coMsg" hidden></div>
     <div class="acts">
       <button type="button" class="btn-ev ghost" id="coCancel" data-t="cancel"></button>
@@ -116,8 +124,9 @@
    ===================================================================== */
 var TOPUP = {
   checkoutUrl: "",
-  kontak: ""
+  kontak: ""   // kosong = pakai link Discord dari assets/kontak.js
 };
+if (!TOPUP.kontak && window.KONTAK) TOPUP.kontak = KONTAK.discord;
 
 /* =====================================================================
    KATALOG  (HARGA DI BAWAH MASIH CONTOH, ganti sebelum dipakai)
@@ -159,6 +168,7 @@ ms:{
   q1:"Bila kod saya sampai?", a1:"Selepas pembayaran berjaya, kod dihantar terus. Kalau lebih 30 minit tiada kod, hubungi admin dengan bukti bayaran.",
   q2:"Saya salah tulis nama Minecraft.", a2:"Tidak mengapa. Kod boleh ditebus oleh akaun mana-mana sekali sahaja, jadi jangan kongsi kod dengan orang lain.",
   q3:"Apa yang dijual?", a3:"Rex (mata wang dalam game) dan Battle Pass Premium. Semua rupa atau mata wang, tidak menambah damage atau kuasa.",
+  legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan."
 },
 id:{
@@ -176,6 +186,7 @@ id:{
   q1:"Kapan kodenya datang?", a1:"Setelah pembayaran berhasil, kode langsung dikirim. Kalau lebih dari 30 menit belum ada, hubungi admin dengan bukti bayar.",
   q2:"Aku salah tulis nama Minecraft.", a2:"Nggak apa-apa. Kode bisa dipakai akun mana pun, tapi cuma sekali, jadi jangan bagikan kodenya ke orang lain.",
   q3:"Apa saja yang dijual?", a3:"Rex (mata uang di game) dan Battle Pass Premium. Semuanya tampilan atau mata uang, nggak nambah damage atau kekuatan.",
+  legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan."
 },
 en:{
@@ -193,10 +204,12 @@ en:{
   q1:"When does my code arrive?", a1:"Right after the payment goes through. If 30 minutes pass with no code, contact an admin with your payment proof.",
   q2:"I typed the wrong Minecraft name.", a2:"That's fine. Any account can redeem the code, but only once, so don't share it.",
   q3:"What do you sell?", a3:"Rex (the in-game currency) and the Premium Battle Pass. All looks or currency, never extra damage or power.",
+  legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
   q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded."
 }
 };
 </script>
+<script src="assets/kontak.js"></script>
 <script src="assets/fx.js"></script>
 <script>
 (function(){
