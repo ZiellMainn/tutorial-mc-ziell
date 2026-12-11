@@ -1,0 +1,47 @@
+# Posts every new mod release to the Evanthe Discord #changelog channel.
+# Needs repo secret DISCORD_CHANGELOG_WEBHOOK (the #changelog webhook URL).
+name: Discord changelog
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to post again (e.g. v1.1.4)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post release to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "Secret DISCORD_CHANGELOG_WEBHOOK is not set"; exit 1; fi
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > release.json
+          # Public name is "Evanthe Skills"; never show the old private name.
+          jq --arg site "https://evanthe.my.id/tutorial.html" '
+            def clean: gsub("(?i)ziell ?skills"; "Evanthe Skills") | gsub("(?i)ziell"; "Evanthe");
+            {
+              username: "Evanthe Changelog",
+              allowed_mentions: { parse: [] },
+              embeds: [{
+                title: ("📝 " + ((.name // .tag_name) | clean)),
+                url: $site,
+                color: 15887133,
+                description: (((.body // "") | clean) as $b
+                  | if ($b | length) > 3800 then ($b[0:3800] + "…") else $b end),
+                fields: [{ name: "How to update",
+                           value: "The mod updates itself when you open the game. New player? See the join guide on the website." }],
+                footer: { text: "Evanthe • Minecraft SMP" },
+                timestamp: .published_at
+              }]
+            }' release.json > payload.json
+          curl -fsS -H "Content-Type: application/json" --data @payload.json "$WEBHOOK"
