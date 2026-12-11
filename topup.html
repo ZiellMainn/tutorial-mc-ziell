@@ -124,9 +124,12 @@
    ===================================================================== */
 var TOPUP = {
   checkoutUrl: "",
-  kontak: ""   // kosong = pakai link Discord dari assets/kontak.js
+  kontak: ""   // kosong = pakai WhatsApp/Discord dari assets/kontak.js
 };
-if (!TOPUP.kontak && window.KONTAK) TOPUP.kontak = KONTAK.discord;
+if (!TOPUP.kontak && window.KONTAK) {
+  if (/^https?:\/\//.test(KONTAK.discord || "")) TOPUP.kontak = KONTAK.discord;
+  else if (KONTAK.telepon) TOPUP.kontak = "https://wa.me/" + KONTAK.telepon.replace(/[^0-9]/g, "").replace(/^0/, "62");
+}
 
 /* =====================================================================
    KATALOG  (HARGA DI BAWAH MASIH CONTOH, ganti sebelum dipakai)
@@ -162,7 +165,7 @@ ms:{
   offline:"<b>Pembayaran dalam talian belum dibuka.</b> Pilih pakej dan tekan Beli untuk dapat teks pesanan, kemudian hantar kepada admin.",
   catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
   coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Teruskan bayar",
-  coManual:"Pembayaran dalam talian belum dibuka. Salin teks ini dan hantar kepada admin di Discord:", coContact:"Chat admin",
+  coManual:"Pembayaran dalam talian belum dibuka. Salin teks ini dan hantar kepada admin:", coContact:"Chat admin (WhatsApp)",
   orderTxt:"Top up Evanthe\nPakej: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
   faqK:"Soalan", faqH:"Soalan <em>lazim</em>",
   q1:"Bila kod saya sampai?", a1:"Selepas pembayaran berjaya, kod dihantar terus. Kalau lebih 30 minit tiada kod, hubungi admin dengan bukti bayaran.",
@@ -180,7 +183,7 @@ id:{
   offline:"<b>Pembayaran online belum dibuka.</b> Pilih paket lalu tekan Beli untuk dapat teks pesanan, terus kirim ke admin.",
   catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
   coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Lanjut bayar",
-  coManual:"Pembayaran online belum dibuka. Salin teks ini dan kirim ke admin di Discord:", coContact:"Chat admin",
+  coManual:"Pembayaran online belum dibuka. Salin teks ini dan kirim ke admin:", coContact:"Chat admin (WhatsApp)",
   orderTxt:"Top up Evanthe\nPaket: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
   faqK:"Pertanyaan", faqH:"Yang sering <em>ditanya</em>",
   q1:"Kapan kodenya datang?", a1:"Setelah pembayaran berhasil, kode langsung dikirim. Kalau lebih dari 30 menit belum ada, hubungi admin dengan bukti bayar.",
@@ -198,7 +201,7 @@ en:{
   offline:"<b>Online payment isn't open yet.</b> Pick a pack and press Buy to get an order message, then send it to an admin.",
   catAll:"All", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundles", buy:"Buy",
   coH:"Buy", coName:"Minecraft name (ign)", cancel:"Cancel", pay:"Continue to payment",
-  coManual:"Online payment isn't open yet. Copy this message and send it to an admin on Discord:", coContact:"Message admin",
+  coManual:"Online payment isn't open yet. Copy this message and send it to an admin:", coContact:"Message admin (WhatsApp)",
   orderTxt:"Evanthe top up\nPack: {nama}\nPrice: {harga}\nMinecraft name: {user}",
   faqK:"Questions", faqH:"Frequently <em>asked</em>",
   q1:"When does my code arrive?", a1:"Right after the payment goes through. If 30 minutes pass with no code, contact an admin with your payment proof.",

@@ -4,12 +4,12 @@
    Isi PERSIS sama dengan data yang didaftarkan ke payment gateway.
    ===================================================================== */
 var KONTAK = {
-  namaUsaha: "",   // contoh: "Evanthe Store"
+  namaUsaha: "Evanthe",
   pemilik:   "",   // nama pemilik sesuai KTP
-  email:     "",   // email usaha
-  telepon:   "",   // nomor telepon / WhatsApp, contoh: "+62 812-xxxx-xxxx"
-  alamat:    "",   // alamat usaha lengkap
-  discord:   "",   // link undangan Discord server (boleh kosong)
+  email:     "ichinoseziell@gmail.com",
+  telepon:   "0812-2954-6788",   // juga dipakai untuk link WhatsApp
+  alamat:    "Kota Malang, Jawa Timur, Indonesia",
+  discord:   ".ziell",   // link undangan server ATAU username Discord
   jam:       "Setiap hari, 10.00 – 22.00 WIB"   // jam layanan, ubah sesuai kenyataan
 };
 
@@ -22,7 +22,10 @@ var KONTAK = {
       if (el.tagName === "A") {
         if (k === "email") el.href = "mailto:" + v;
         else if (k === "telepon") el.href = "https://wa.me/" + v.replace(/[^0-9]/g, "").replace(/^0/, "62");
-        else if (k === "discord") { el.href = v; el.target = "_blank"; el.rel = "noopener"; }
+        else if (k === "discord") {
+          if (/^https?:\/\//.test(v)) { el.href = v; el.target = "_blank"; el.rel = "noopener"; }
+          else { el.removeAttribute("href"); el.textContent = v + " (username)"; }
+        }
       }
     });
   }
