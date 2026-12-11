@@ -1,6 +1,6 @@
 // Edge function "topup" — pesanan Top up Evanthe (QRIS + bukti bayar + Acc admin)
 // ---------------------------------------------------------------------------
-// Aksi publik  : create, upload_url, submit, status
+// Aksi publik  : create, upload_url, submit, status, players
 // Aksi admin   : login, list, approve, reject, vapid, push_sub, push_test
 // Secrets (isi di dashboard Supabase → Edge Functions → Secrets):
 //   ADMIN_PASS   password halaman admin
@@ -88,6 +88,29 @@ async function readCodes(order: string) {
   const r = await panel("/files/contents?file=" + encodeURIComponent("/world/ziellskills/gacha/codes.json"));
   if (!r.ok) return null;
   try { const j = JSON.parse(await r.text()); return j[order] || null; } catch { return null; }
+}
+
+/* daftar pemain yang pernah join (usercache.json), di-cache 10 menit */
+let playerCache: { at: number; names: string[] } | null = null;
+async function players(): Promise<string[] | null> {
+  if (playerCache && Date.now() - playerCache.at < 600000) return playerCache.names;
+  const { data } = await db.from("config").select("value, updated_at").eq("key", "players").maybeSingle();
+  if (data && Date.now() - new Date(data.updated_at).getTime() < 600000) {
+    playerCache = { at: new Date(data.updated_at).getTime(), names: data.value as string[] };
+    return playerCache.names;
+  }
+  if (!Deno.env.get("PANEL_KEY")) return (data?.value as string[]) || null;
+  try {
+    const r = await panel("/files/contents?file=" + encodeURIComponent("/usercache.json"));
+    if (!r.ok) return (data?.value as string[]) || null;
+    const list = JSON.parse(await r.text()) as { name: string }[];
+    const names = [...new Set(list.map((x) => x.name).filter((n) => typeof n === "string"))].sort((a, b) => a.localeCompare(b));
+    await db.from("config").upsert({ key: "players", value: names, updated_at: new Date().toISOString() });
+    playerCache = { at: Date.now(), names };
+    return names;
+  } catch {
+    return (data?.value as string[]) || null;
+  }
 }
 
 /* ---------------- web push ---------------- */
@@ -193,6 +216,16 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
     }
     case "status":
       return publicView(await getOrder(b.order, b.claim));
+    case "players": {
+      // saran nama: minimal 2 huruf, maks 6 hasil, supaya daftar pemain tidak bocor semua
+      await limit(ip, "players", 80, 10);
+      const q = String(b.q || "").trim().toLowerCase();
+      if (!/^[a-z0-9_.]{2,16}$/.test(q)) return { names: [], known: null };
+      const all = await players();
+      if (!all) return { names: [], known: null };
+      const names = all.filter((n) => n.toLowerCase().startsWith(q)).slice(0, 6);
+      return { names, known: all.some((n) => n.toLowerCase() === q) };
+    }
 
     /* ---------- admin ---------- */
     case "login": {

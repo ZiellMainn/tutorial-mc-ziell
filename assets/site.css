@@ -347,3 +347,13 @@ dialog.co form.is-pay > label,dialog.co form.is-pay > .legal-note,dialog.co form
 .qup .err{background:#fde8e4;color:#8a2a1a;border-radius:12px;padding:10px 12px;font-size:14px}
 .qalt{font-size:14px;color:var(--ink2)}
 .qalt a{color:var(--rust)}
+
+/* ---------- saran nama Minecraft ---------- */
+.nk{position:relative;margin-top:-8px}
+.nk ul{position:absolute;left:0;right:0;top:0;z-index:5;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px -14px rgba(90,52,32,.4)}
+.nk li{padding:9px 12px;border-radius:10px;cursor:pointer;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.nk li:hover,.nk li:focus{background:var(--sky)}
+.nk-hint{font-size:13px;color:var(--ink2);margin:6px 2px 0}
+.nk-hint.ok{color:#3d5a1e}
+.nk-hint.warn{color:#8a2a1a;background:#fde8e4;border-radius:10px;padding:8px 10px}
+dialog.co form.is-pay > .nk{display:none}
