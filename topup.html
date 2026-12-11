@@ -112,6 +112,7 @@
   </form>
 </dialog>
 
+<script src="assets/catalog.js"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
@@ -123,6 +124,8 @@
    kontak      : link chat admin (Discord / WhatsApp / Instagram). Boleh kosong.
    ===================================================================== */
 var TOPUP = {
+  /* api: server pembayaran (VPS). Di GitHub Pages otomatis mati. */
+  api: /github\.io$/.test(location.hostname) ? "" : "/api/checkout",
   checkoutUrl: "",
   kontak: ""   // kosong = pakai WhatsApp/Discord dari assets/kontak.js
 };
@@ -131,29 +134,7 @@ if (!TOPUP.kontak && window.KONTAK) {
   else if (KONTAK.telepon) TOPUP.kontak = "https://wa.me/" + KONTAK.telepon.replace(/[^0-9]/g, "").replace(/^0/, "62");
 }
 
-/* =====================================================================
-   KATALOG  (Battle Pass 79K dari fal; Rex = 30 Rp/Rex + bonus)
-   kategori : "rex" | "pass" | "bundle"
-   harga    : angka rupiah. hargaCoret: harga sebelum diskon (boleh null).
-   label    : pita kecil di pojok kartu (boleh "").
-   warna    : warna kotak gambar.
-   ===================================================================== */
-var CATALOG = [
-  { id:"rex-500",   kategori:"rex",    ikon:"500",  nama:"500 Rex",   harga:15000,  hargaCoret:null,   label:"",          warna:"#f6b52e",
-    isi:{ ms:"Pek kecil untuk wish dan kedai.", id:"Paket kecil buat wish dan toko.", en:"A small pack for wishes and the shop." } },
-  { id:"rex-1200",  kategori:"rex",    ikon:"1.2K", nama:"1.200 Rex", harga:29000,  hargaCoret:36000,  label:"+20%",      warna:"#f26a1b",
-    isi:{ ms:"1.000 Rex + 200 bonus.", id:"1.000 Rex + bonus 200.", en:"1,000 Rex + 200 bonus." } },
-  { id:"rex-3200",  kategori:"rex",    ikon:"3.2K", nama:"3.200 Rex", harga:69000,  hargaCoret:96000,  label:"Popular",   warna:"#d8432a",
-    isi:{ ms:"2.500 Rex + 700 bonus.", id:"2.500 Rex + bonus 700.", en:"2,500 Rex + 700 bonus." } },
-  { id:"rex-6800",  kategori:"rex",    ikon:"6.8K", nama:"6.800 Rex", harga:139000, hargaCoret:204000, label:"Best value", warna:"#b8324f",
-    isi:{ ms:"5.000 Rex + 1.800 bonus.", id:"5.000 Rex + bonus 1.800.", en:"5,000 Rex + 1,800 bonus." } },
-  { id:"pass-premium", kategori:"pass", ikon:"★",   nama:"Battle Pass Premium", harga:79000, hargaCoret:null, label:"Season", warna:"#6f9a3c",
-    isi:{ ms:"Buka laluan Premium musim ini: Astral & Rex setiap level, gelaran, halo, Echo Skull, Echo Warden Bow.",
-          id:"Buka jalur Premium season ini: Astral & Rex tiap level, titel, halo, Echo Skull, Echo Warden Bow.",
-          en:"Unlocks this season's Premium track: Astral & Rex every level, title, halo, Echo Skull, Echo Warden Bow." } },
-  { id:"bundle-start", kategori:"bundle", ikon:"✽", nama:"Starter Bundle", harga:99000, hargaCoret:115000, label:"Hemat", warna:"#5a3420",
-    isi:{ ms:"Battle Pass Premium + 1.200 Rex.", id:"Battle Pass Premium + 1.200 Rex.", en:"Premium Battle Pass + 1,200 Rex." } }
-];
+/* Katalog & harga ada di assets/catalog.js */
 
 window.PAGE_T = {
 ms:{
@@ -172,6 +153,7 @@ ms:{
   q2:"Saya salah tulis nama Minecraft.", a2:"Tidak mengapa. Kod boleh ditebus oleh akaun mana-mana sekali sahaja, jadi jangan kongsi kod dengan orang lain.",
   q3:"Apa yang dijual?", a3:"Rex (mata wang dalam game) dan Battle Pass Premium. Semua rupa atau mata wang, tidak menambah damage atau kuasa.",
   legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
+  wait:"Menyediakan pembayaran…", payErr:"Pembayaran dalam talian sedang bermasalah.",
   q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan."
 },
 id:{
@@ -190,6 +172,7 @@ id:{
   q2:"Aku salah tulis nama Minecraft.", a2:"Nggak apa-apa. Kode bisa dipakai akun mana pun, tapi cuma sekali, jadi jangan bagikan kodenya ke orang lain.",
   q3:"Apa saja yang dijual?", a3:"Rex (mata uang di game) dan Battle Pass Premium. Semuanya tampilan atau mata uang, nggak nambah damage atau kekuatan.",
   legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
+  wait:"Menyiapkan pembayaran…", payErr:"Pembayaran online lagi bermasalah.",
   q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan."
 },
 en:{
@@ -208,6 +191,7 @@ en:{
   q2:"I typed the wrong Minecraft name.", a2:"That's fine. Any account can redeem the code, but only once, so don't share it.",
   q3:"What do you sell?", a3:"Rex (the in-game currency) and the Premium Battle Pass. All looks or currency, never extra damage or power.",
   legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
+  wait:"Preparing payment…", payErr:"Online payment is having trouble.",
   q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded."
 }
 };
@@ -219,7 +203,7 @@ en:{
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
   var dlg = document.getElementById("co"), form = document.getElementById("coForm"), user = document.getElementById("coUser");
   var msg = document.getElementById("coMsg"), cur = null;
-  document.getElementById("offline").hidden = !!TOPUP.checkoutUrl;
+  document.getElementById("offline").hidden = !!(TOPUP.checkoutUrl || TOPUP.api);
   function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function pick(v){ return typeof v === "object" ? (v[EV.lang()] || v.id || "") : v; }
@@ -261,13 +245,28 @@ en:{
     e.preventDefault();
     if (!user.reportValidity()) return;
     var u = user.value.trim();
+    if (TOPUP.api) {
+      var go = document.getElementById("coGo"); go.disabled = true; go.textContent = EV.t("wait");
+      fetch(TOPUP.api, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:cur.id, user:u})})
+        .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.url) throw new Error(j.error || "error"); return j; }); })
+        .then(function(j){ location.href = j.url; })
+        .catch(function(err){
+          go.disabled = false; go.textContent = EV.t("pay");
+          msg.innerHTML = esc(EV.t("payErr")) + " (" + esc(err.message) + ")"; msg.hidden = false;
+          manual(u, true);
+        });
+      return;
+    }
     if (TOPUP.checkoutUrl) {
       location.href = TOPUP.checkoutUrl.replace(/\{id\}/g, encodeURIComponent(cur.id))
         .replace(/\{user\}/g, encodeURIComponent(u)).replace(/\{harga\}/g, cur.harga);
       return;
     }
+    manual(u, false);
+  });
+  function manual(u, keep){
     var txt = EV.t("orderTxt").replace("{nama}", cur.nama).replace("{harga}", rp(cur.harga)).replace("{user}", u);
-    msg.innerHTML = esc(EV.t("coManual")) + '<code>' + esc(txt) + '</code>' +
+    msg.innerHTML = (keep ? msg.innerHTML + "<br><br>" : "") + esc(EV.t("coManual")) + '<code>' + esc(txt) + '</code>' +
       '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn-ev" style="padding:8px 16px;font-size:14px" id="coCopy">' + esc(EV.t("copy")) + '</button>' +
       (TOPUP.kontak ? '<a class="btn-ev hot" style="padding:8px 16px;font-size:14px" target="_blank" rel="noopener" href="' + esc(TOPUP.kontak) + '">' + esc(EV.t("coContact")) + ' ↗</a>' : '') + '</div>';
     msg.hidden = false; document.getElementById("coGo").hidden = true;
@@ -275,7 +274,7 @@ en:{
       var b = this, done = function(){ b.textContent = EV.t("copied"); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
     };
-  });
+  }
   EV.onLang(function(){ renderCats(); renderGrid(); });
   renderCats(); renderGrid();
 })();

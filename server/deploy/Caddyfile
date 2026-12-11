@@ -1,0 +1,13 @@
+# Ganti evanthe.my.id dengan domainmu. Caddy otomatis pasang HTTPS (Let's Encrypt).
+evanthe.my.id, www.evanthe.my.id {
+	encode gzip
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		root * /srv/evanthe
+		@hidden path /server/* /.git/* /README.md
+		respond @hidden 404
+		file_server
+	}
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status pembayaran · Evanthe</title>
+<meta name="description" content="Hubungi pengelola server Minecraft Evanthe: email, telepon, dan alamat usaha.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evanthe">
+<meta property="og:title" content="Kontak · Evanthe">
+<meta property="og:description" content="Hubungi pengelola server Minecraft Evanthe: email, telepon, dan alamat usaha.">
+<meta property="og:url" content="https://ziellmainn.github.io/tutorial-mc-ziell/topup-selesai.html">
+<meta property="og:image" content="https://ziellmainn.github.io/tutorial-mc-ziell/img/og.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffaf2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="ev">
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <a class="logo" href="./"><img src="img/icon-64.png" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+<header class="doc-hero wrap">
+  <div class="kicker">Top up</div>
+  <h1 class="h-big" id="st-h">Mengecek <em>pembayaran</em>…</h1>
+  <p class="lead" id="st-p">Tunggu sebentar, halaman ini diperbarui sendiri.</p>
+</header>
+<main class="wrap" style="padding:30px 24px 60px">
+  <div class="prose">
+    <div class="box" id="st-box" hidden>
+      <p><b id="st-item"></b> · <span id="st-user"></span></p>
+      <p style="margin:14px 0 6px">Kode redeem kamu:</p>
+      <p><code id="st-code" style="font-size:24px;letter-spacing:.06em;background:#fff4e0;padding:8px 14px;border-radius:12px;display:inline-block"></code>
+        <button type="button" class="btn-ev" id="st-copy" style="padding:8px 16px;font-size:14px;margin-left:8px">Salin</button></p>
+      <p>Masuk ke server lalu ketik <code id="st-cmd">/redeem KODE</code> di chat. Satu kode hanya bisa dipakai sekali, jadi jangan dibagikan. Simpan kode ini sampai sudah dipakai.</p>
+    </div>
+    <p class="legal-note">Ada masalah? <a href="kontak.html">Hubungi kami</a> dengan nomor pesanan <code id="st-ref"></code>.</p>
+  </div>
+</main>
+</div><!-- /page -->
+
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html" data-t="faq">FAQ</a></li>
+      <li><a href="kontak.html" data-t="kontak">Kontak</a></li>
+      <li><a href="syarat.html" data-t="syarat">Syarat &amp; Ketentuan</a></li>
+      <li><a href="refund.html" data-t="refund">Kebijakan Refund</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+      <li><a href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/latest" target="_blank" rel="noopener">Ziell Skills ↗</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
+
+<script>
+(function(){
+  var ref = new URLSearchParams(location.search).get("ref") || "", tries = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  $("st-ref").textContent = ref || "-";
+  function show(h, p){ $("st-h").innerHTML = h; $("st-p").textContent = p; }
+  function poll(){
+    if (!/^[A-Z0-9]{12,40}$/.test(ref)) return show("Pesanan <em>tidak ditemukan</em>", "Link ini tidak berisi nomor pesanan yang benar.");
+    fetch("/api/order/" + ref).then(function(r){ return r.json(); }).then(function(o){
+      if (o.error) return show("Pesanan <em>tidak ditemukan</em>", "Coba buka lagi dari link pembayaran, atau hubungi kami.");
+      $("st-item").textContent = o.nama; $("st-user").textContent = o.user;
+      if (o.status === "paid" && o.code) {
+        show("Pembayaran <em>berhasil</em> ✽", "Terima kasih sudah mendukung Evanthe!");
+        $("st-code").textContent = o.code; $("st-cmd").textContent = "/redeem " + o.code; $("st-box").hidden = false; return;
+      }
+      if (o.status === "expired") return show("Pembayaran <em>kedaluwarsa</em>", "Silakan buat pesanan baru di halaman Top up.");
+      if (o.status === "paid_pending_code") show("Pembayaran <em>diterima</em>", "Kodenya sedang dibuat. Kalau server sedang restart, ini bisa butuh beberapa menit.");
+      else show("Menunggu <em>pembayaran</em>…", "Kalau sudah bayar, halaman ini akan berubah sendiri dalam beberapa detik.");
+      if (++tries < 120) setTimeout(poll, tries < 20 ? 3000 : 10000);
+    }).catch(function(){ if (++tries < 120) setTimeout(poll, 5000); });
+  }
+  $("st-copy").onclick = function(){ var b = this; navigator.clipboard && navigator.clipboard.writeText($("st-code").textContent).then(function(){ b.textContent = "Tersalin ✓"; }); };
+  poll();
+})();
+</script>
+<script src="assets/kontak.js"></script>
+<script src="assets/fx.js"></script>
+</body>
+</html>

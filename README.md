@@ -47,3 +47,12 @@ Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folde
 Gambar preview: `img/og.png` (1200x630). Ikon website: `favicon.ico` dan `img/icon-*.png`.
 Kalau alamat GitHub Pages kamu bukan `https://ziellmainn.github.io/tutorial-mc-ziell/`, ganti alamat itu di bagian
 `og:url` / `og:image` di atas `index.html`, `tutorial.html`, dan `topup.html`. Discord menyimpan preview lama beberapa saat; untuk tes, tambahkan `?v=2` di akhir link.
+
+## Server pembayaran (iPaymu)
+Folder `server/` berisi backend kecil (Node, tanpa dependency) untuk VPS:
+buat transaksi iPaymu → terima callback → cek ulang ke iPaymu → bikin kode lewat API panel
+(`redeemcode add <KODE> <produk> <ref> <nama>`, butuh mod 1.1.4) → kode tampil di `topup-selesai.html`.
+
+Setup VPS (Ubuntu 24.04, sebagai root): `bash server/deploy/setup.sh evanthe.my.id`
+lalu isi `/etc/evanthe-pay.env` (VA & API key iPaymu, key panel) dan `systemctl restart evanthe-pay`.
+Website di VPS ditarik otomatis dari GitHub tiap 5 menit. Di GitHub Pages tombol Beli tetap mode chat admin.
