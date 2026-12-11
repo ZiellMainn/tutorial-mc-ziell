@@ -55,7 +55,7 @@
     <div data-reveal="2"><b data-t="s3h"></b><span data-t="s3p"></span></div>
   </div>
 
-  <div class="notice" id="offline" hidden><span style="font-size:22px">⏳</span><div data-t="offline"></div></div>
+  <div class="notice" id="offline"><span style="font-size:22px">🧾</span><div data-t="offline"></div></div>
 
   <div class="cats" role="group" aria-label="Kategori" id="cats"></div>
   <div class="grid-tu" id="grid" aria-live="polite"></div>
@@ -105,6 +105,22 @@
     </label>
     <p class="legal-note" data-t="legal"></p>
     <div class="msg" id="coMsg" hidden></div>
+    <div class="qpay" id="coPay" hidden>
+      <figure class="qcard">
+        <div class="qhead"><span class="qlogo">QRIS</span><span class="qm"><b id="qMerch"></b><small id="qNmid"></small></span></div>
+        <div class="qbox" id="qBox" role="img"></div>
+        <figcaption class="qamt"><small data-t="qrAmt"></small><b id="qAmt"></b><span id="qOrd"></span></figcaption>
+      </figure>
+      <div class="qinfo">
+        <p class="qsteps" data-t="qrSteps"></p>
+        <div class="qacts">
+          <a class="btn-ev hot" id="qWa" target="_blank" rel="noopener"><span data-t="qrSend"></span> ↗</a>
+          <button type="button" class="btn-ev ghost" id="qSave" data-t="qrSave"></button>
+        </div>
+        <p class="legal-note" data-t="qrNote"></p>
+        <p class="legal-note"><a href="img/qris-statis.png" target="_blank" rel="noopener" data-t="qrStatic"></a></p>
+      </div>
+    </div>
     <div class="acts">
       <button type="button" class="btn-ev ghost" id="coCancel" data-t="cancel"></button>
       <button type="submit" class="btn-ev hot" id="coGo" data-t="pay"></button>
@@ -113,26 +129,27 @@
 </dialog>
 
 <script src="assets/catalog.js"></script>
+<script src="assets/qris.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
    ---------------------------------------------------------------------
-   checkoutUrl : link pembayaran dari payment gateway. Kosong = belum aktif,
-                 tombol "Beli" menampilkan pesan untuk chat admin.
-                 Boleh pakai {id} {user} {harga}, contoh:
-                 "https://bayar.contoh.id/checkout?produk={id}&nick={user}"
-   kontak      : link chat admin (Discord / WhatsApp / Instagram). Boleh kosong.
+   QRIS        : isi QR ada di assets/qris.js (gambar asli: img/qris-statis.png).
+                 Halaman ini menggambar ulang QR dengan nominal unik sudah terisi.
+   wa          : nomor WhatsApp admin untuk kirim bukti bayar
+                 (kosong = pakai nomor di assets/kontak.js).
+   api         : server pembayaran otomatis (VPS + iPaymu). Kosong = mati.
+                 Kalau nanti VPS siap, isi "/api/checkout".
+   checkoutUrl : link pembayaran dari payment gateway lain (opsional).
+                 Boleh pakai {id} {user} {harga}.
    ===================================================================== */
 var TOPUP = {
-  /* api: server pembayaran (VPS). Di GitHub Pages otomatis mati. */
-  api: /github\.io$/.test(location.hostname) ? "" : "/api/checkout",
-  checkoutUrl: "",
-  kontak: ""   // kosong = pakai WhatsApp/Discord dari assets/kontak.js
+  wa: "",          // contoh "6281229546788"; kosong = nomor di assets/kontak.js
+  unik: true,      // tambah 3 digit acak ke harga biar gampang dicocokkan
+  api: "",         // "/api/checkout" kalau server pembayaran sudah jalan
+  checkoutUrl: ""
 };
-if (!TOPUP.kontak && window.KONTAK) {
-  if (/^https?:\/\//.test(KONTAK.discord || "")) TOPUP.kontak = KONTAK.discord;
-  else if (KONTAK.telepon) TOPUP.kontak = "https://wa.me/" + KONTAK.telepon.replace(/[^0-9]/g, "").replace(/^0/, "62");
-}
 
 /* Katalog & harga ada di assets/catalog.js */
 
@@ -141,58 +158,58 @@ ms:{
   eyebrow:"Sokong server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","gelaran & halo","terima kasih ♥"],
   lead:"Setiap pembelian membantu bayar server. Yang dijual hanyalah rupa atau mata wang, tidak pernah kuasa tambahan.",
   s1h:"Pilih pakej", s1p:"Pilih item dan tulis nama Minecraft kamu.",
-  s2h:"Bayar", s2p:"QRIS, e-wallet atau transfer bank melalui halaman pembayaran.",
-  s3h:"Tebus kod", s3p:"Kamu dapat satu kod dan cara menebusnya. Battle Pass Premium: taip <code>/pass redeem &lt;kod&gt;</code> atau buka menu Battle Pass (O).",
-  offline:"<b>Pembayaran dalam talian belum dibuka.</b> Pilih pakej dan tekan Beli untuk dapat teks pesanan, kemudian hantar kepada admin.",
+  s2h:"Bayar", s2p:"Imbas QRIS dengan e-wallet atau m-banking apa saja, bayar tepat jumlahnya.",
+  s3h:"Hantar bukti", s3p:"Hantar tangkapan skrin bukti bayar ke WhatsApp admin. Selepas disemak, hadiah dihantar ke akaun Minecraft kamu paling lambat 1 × 24 jam. Battle Pass Premium boleh juga ditebus dengan <code>/pass redeem &lt;kod&gt;</code>.",
+  offline:"<b>Bayaran disemak secara manual.</b> Tekan Beli, imbas QRIS, kemudian hantar bukti ke WhatsApp admin. Kod dihantar dalam 1 × 24 jam.",
   catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
-  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Teruskan bayar",
-  coManual:"Pembayaran dalam talian belum dibuka. Salin teks ini dan hantar kepada admin:", coContact:"Chat admin (WhatsApp)",
-  orderTxt:"Top up Evanthe\nPakej: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
+  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal",
+  orderTxt:"Top up Evanthe\nNo. order: {order}\nPakej: {nama}\nNominal: {harga}\nNama Minecraft: {user}",
   faqK:"Soalan", faqH:"Soalan <em>lazim</em>",
-  q1:"Bila kod saya sampai?", a1:"Selepas pembayaran berjaya, kod dihantar terus. Kalau lebih 30 minit tiada kod, hubungi admin dengan bukti bayaran.",
-  q2:"Saya salah tulis nama Minecraft.", a2:"Tidak mengapa. Kod boleh ditebus oleh akaun mana-mana sekali sahaja, jadi jangan kongsi kod dengan orang lain.",
+  q1:"Bila kod saya sampai?", a1:"Selepas admin menyemak bukti bayaran di WhatsApp, paling lambat 1 × 24 jam. Biasanya lebih cepat.",
+  q2:"Saya salah tulis nama Minecraft.", a2:"Hubungi admin di WhatsApp sebelum pesanan dihantar, nanti nama dibetulkan. Pastikan nama sama persis dengan nama dalam game.",
   q3:"Apa yang dijual?", a3:"Rex (mata wang dalam game) dan Battle Pass Premium. Semua rupa atau mata wang, tidak menambah damage atau kuasa.",
   legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyediakan pembayaran…", payErr:"Pembayaran dalam talian sedang bermasalah.",
-  q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan."
+  q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan.",
+  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian tekan butang di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Lampirkan tangkapan skrin bukti bayar dalam chat. Hadiah dihantar ke akaun kamu paling lambat 1 × 24 jam.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali"
 },
 id:{
   eyebrow:"Dukung server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","titel & halo","terima kasih ♥"],
   lead:"Setiap pembelian bantu bayar server. Yang dijual cuma tampilan atau mata uang, nggak pernah nambah kekuatan.",
   s1h:"Pilih paket", s1p:"Pilih item dan tulis nama Minecraft-mu.",
-  s2h:"Bayar", s2p:"QRIS, e-wallet, atau transfer bank lewat halaman pembayaran.",
-  s3h:"Tukar kode", s3p:"Kamu dapat satu kode beserta cara menukarnya. Battle Pass Premium: ketik <code>/pass redeem &lt;kode&gt;</code> atau buka menu Battle Pass (O).",
-  offline:"<b>Pembayaran online belum dibuka.</b> Pilih paket lalu tekan Beli untuk dapat teks pesanan, terus kirim ke admin.",
+  s2h:"Bayar", s2p:"Scan QRIS pakai e-wallet atau m-banking apa aja, bayar pas sesuai nominal.",
+  s3h:"Kirim bukti", s3p:"Kirim screenshot bukti bayar ke WhatsApp admin. Setelah dicek, hadiah dikirim ke akun Minecraft-mu paling lambat 1 × 24 jam. Battle Pass Premium juga bisa ditukar pakai <code>/pass redeem &lt;kode&gt;</code>.",
+  offline:"<b>Pembayaran dicek manual.</b> Tekan Beli, scan QRIS, lalu kirim bukti ke WhatsApp admin. Kode dikirim dalam 1 × 24 jam.",
   catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
-  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Lanjut bayar",
-  coManual:"Pembayaran online belum dibuka. Salin teks ini dan kirim ke admin:", coContact:"Chat admin (WhatsApp)",
-  orderTxt:"Top up Evanthe\nPaket: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
+  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal",
+  orderTxt:"Top up Evanthe\nNo. order: {order}\nPaket: {nama}\nNominal: {harga}\nNama Minecraft: {user}",
   faqK:"Pertanyaan", faqH:"Yang sering <em>ditanya</em>",
-  q1:"Kapan kodenya datang?", a1:"Setelah pembayaran berhasil, kode langsung dikirim. Kalau lebih dari 30 menit belum ada, hubungi admin dengan bukti bayar.",
-  q2:"Aku salah tulis nama Minecraft.", a2:"Nggak apa-apa. Kode bisa dipakai akun mana pun, tapi cuma sekali, jadi jangan bagikan kodenya ke orang lain.",
+  q1:"Kapan kodenya datang?", a1:"Setelah admin cek bukti bayar di WhatsApp, paling lambat 1 × 24 jam. Biasanya lebih cepat.",
+  q2:"Aku salah tulis nama Minecraft.", a2:"Chat admin di WhatsApp sebelum pesanan dikirim, nanti namanya dibenerin. Pastikan nama sama persis dengan nama di game.",
   q3:"Apa saja yang dijual?", a3:"Rex (mata uang di game) dan Battle Pass Premium. Semuanya tampilan atau mata uang, nggak nambah damage atau kekuatan.",
   legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyiapkan pembayaran…", payErr:"Pembayaran online lagi bermasalah.",
-  q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan."
+  q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan.",
+  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu tekan tombol di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Lampirkan screenshot bukti bayar di chat. Hadiah dikirim ke akunmu paling lambat 1 × 24 jam.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali"
 },
 en:{
   eyebrow:"Support the server", h1:"Evanthe top up", rot:["Rex ✽","Battle Pass","titles & halos","thank you ♥"],
   lead:"Every purchase helps pay for the server. Everything sold is a look or a currency, never extra power.",
   s1h:"Pick a pack", s1p:"Choose an item and type your Minecraft name.",
-  s2h:"Pay", s2p:"QRIS, e-wallet or bank transfer on the payment page.",
-  s3h:"Redeem the code", s3p:"You get one code with instructions. Premium Battle Pass: type <code>/pass redeem &lt;code&gt;</code> or open the Battle Pass menu (O).",
-  offline:"<b>Online payment isn't open yet.</b> Pick a pack and press Buy to get an order message, then send it to an admin.",
+  s2h:"Pay", s2p:"Scan the QRIS with any Indonesian e-wallet or mobile banking app and pay the exact amount.",
+  s3h:"Send proof", s3p:"Send a screenshot of the payment to the admin on WhatsApp. Once checked, your reward is sent to your Minecraft account within 1 × 24 hours. The Premium Battle Pass can also be redeemed with <code>/pass redeem &lt;code&gt;</code>.",
+  offline:"<b>Payments are checked by hand.</b> Press Buy, scan the QRIS, then send the proof to the admin on WhatsApp. Codes arrive within 1 × 24 hours.",
   catAll:"All", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundles", buy:"Buy",
-  coH:"Buy", coName:"Minecraft name (ign)", cancel:"Cancel", pay:"Continue to payment",
-  coManual:"Online payment isn't open yet. Copy this message and send it to an admin:", coContact:"Message admin (WhatsApp)",
-  orderTxt:"Evanthe top up\nPack: {nama}\nPrice: {harga}\nMinecraft name: {user}",
+  coH:"Buy", coName:"Minecraft name (ign)", cancel:"Cancel",
+  orderTxt:"Evanthe top up\nOrder no.: {order}\nPack: {nama}\nAmount: {harga}\nMinecraft name: {user}",
   faqK:"Questions", faqH:"Frequently <em>asked</em>",
-  q1:"When does my code arrive?", a1:"Right after the payment goes through. If 30 minutes pass with no code, contact an admin with your payment proof.",
-  q2:"I typed the wrong Minecraft name.", a2:"That's fine. Any account can redeem the code, but only once, so don't share it.",
+  q1:"When does my code arrive?", a1:"Once the admin checks your payment proof on WhatsApp, within 1 × 24 hours. Usually sooner.",
+  q2:"I typed the wrong Minecraft name.", a2:"Message the admin on WhatsApp before the order is sent and they\'ll fix it. Make sure the name matches your in-game name exactly.",
   q3:"What do you sell?", a3:"Rex (the in-game currency) and the Premium Battle Pass. All looks or currency, never extra damage or power.",
   legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
   wait:"Preparing payment…", payErr:"Online payment is having trouble.",
-  q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded."
+  q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded.",
+  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then press the button below.", qrSend:"Send proof on WhatsApp", qrNote:"Attach the payment screenshot in the chat. Your reward arrives within 1 × 24 hours.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back"
 }
 };
 </script>
@@ -203,7 +220,6 @@ en:{
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
   var dlg = document.getElementById("co"), form = document.getElementById("coForm"), user = document.getElementById("coUser");
   var msg = document.getElementById("coMsg"), cur = null;
-  document.getElementById("offline").hidden = !!(TOPUP.checkoutUrl || TOPUP.api);
   function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function pick(v){ return typeof v === "object" ? (v[EV.lang()] || v.id || "") : v; }
@@ -232,15 +248,37 @@ en:{
       grid.appendChild(el);
     });
   }
+  var pay = document.getElementById("coPay"), order = null;
+  function waNum(){
+    var n = TOPUP.wa || (window.KONTAK && KONTAK.telepon) || "";
+    return n.replace(/[^0-9]/g, "").replace(/^0/, "62");
+  }
+  function newOrder(){
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint8Array(8), o = "EV-";
+    (window.crypto || window.msCrypto).getRandomValues(r);
+    for (var i = 0; i < 6; i++) o += A[r[i] % A.length];
+    var extra = TOPUP.unik ? 1 + ((r[6] << 8 | r[7]) % 999) : 0;
+    return { id: o, amount: cur.harga + extra };
+  }
+  function setStep(qr){
+    form.classList.toggle("is-pay", qr);
+    dlg.classList.toggle("wide", qr);
+    pay.hidden = !qr;
+    document.getElementById("coGo").hidden = qr;
+    document.getElementById("coCancel").textContent = EV.t(qr ? "back" : "cancel");
+    form.querySelector("h3").textContent = EV.t(qr ? "qrH" : "coH");
+  }
   function open(x){
-    cur = x; msg.hidden = true; msg.innerHTML = "";
+    cur = x; order = null; msg.hidden = true; msg.innerHTML = "";
     document.getElementById("coItem").textContent = x.nama;
     document.getElementById("coPrice").textContent = rp(x.harga);
-    document.getElementById("coGo").hidden = false;
+    setStep(false);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     user.focus();
   }
-  document.getElementById("coCancel").onclick = function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
+  function close(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
+  document.getElementById("coCancel").onclick = function(){ if (!pay.hidden) setStep(false); else close(); };
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) close(); });
   form.addEventListener("submit", function(e){
     e.preventDefault();
     if (!user.reportValidity()) return;
@@ -250,11 +288,7 @@ en:{
       fetch(TOPUP.api, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:cur.id, user:u})})
         .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.url) throw new Error(j.error || "error"); return j; }); })
         .then(function(j){ location.href = j.url; })
-        .catch(function(err){
-          go.disabled = false; go.textContent = EV.t("pay");
-          msg.innerHTML = esc(EV.t("payErr")) + " (" + esc(err.message) + ")"; msg.hidden = false;
-          manual(u, true);
-        });
+        .catch(function(){ go.disabled = false; go.textContent = EV.t("pay"); showQris(u); });
       return;
     }
     if (TOPUP.checkoutUrl) {
@@ -262,19 +296,53 @@ en:{
         .replace(/\{user\}/g, encodeURIComponent(u)).replace(/\{harga\}/g, cur.harga);
       return;
     }
-    manual(u, false);
+    showQris(u);
   });
-  function manual(u, keep){
-    var txt = EV.t("orderTxt").replace("{nama}", cur.nama).replace("{harga}", rp(cur.harga)).replace("{user}", u);
-    msg.innerHTML = (keep ? msg.innerHTML + "<br><br>" : "") + esc(EV.t("coManual")) + '<code>' + esc(txt) + '</code>' +
-      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn-ev" style="padding:8px 16px;font-size:14px" id="coCopy">' + esc(EV.t("copy")) + '</button>' +
-      (TOPUP.kontak ? '<a class="btn-ev hot" style="padding:8px 16px;font-size:14px" target="_blank" rel="noopener" href="' + esc(TOPUP.kontak) + '">' + esc(EV.t("coContact")) + ' ↗</a>' : '') + '</div>';
-    msg.hidden = false; document.getElementById("coGo").hidden = true;
-    document.getElementById("coCopy").onclick = function(){
-      var b = this, done = function(){ b.textContent = EV.t("copied"); };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
-    };
+
+  /* gambar QR (SVG tajam di semua layar) */
+  function qrSvg(text){
+    var q = qrcode(0, "M"); q.addData(text); q.make();
+    var n = q.getModuleCount(), m = 2, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+    return { n: n + m * 2, q: q, svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + m * 2) + ' ' + (n + m * 2) +
+      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#2b1a10" d="' + d + '"/></svg>' };
   }
+  function showQris(u){
+    if (!order || order.item !== cur.id || order.user !== u) { order = newOrder(); order.item = cur.id; order.user = u; }
+    var payload = QRIS.withAmount(order.amount), g = qrSvg(payload);
+    order.payload = payload; order.qr = g;
+    document.getElementById("qBox").innerHTML = g.svg;
+    document.getElementById("qBox").setAttribute("aria-label", "QRIS " + rp(order.amount));
+    document.getElementById("qMerch").textContent = QRIS.merchant;
+    document.getElementById("qNmid").textContent = "NMID " + QRIS.nmid;
+    document.getElementById("qAmt").textContent = rp(order.amount);
+    document.getElementById("qOrd").textContent = EV.t("qrOrd") + " " + order.id;
+    var txt = EV.t("orderTxt").replace("{order}", order.id).replace("{nama}", cur.nama)
+      .replace("{harga}", rp(order.amount)).replace("{user}", u) + EV.t("qrWa") +
+      "\n\n" + EV.t("qrCmd") + ": topup kirim " + u + " " + cur.mod + " " + order.id;
+    var wa = document.getElementById("qWa"), num = waNum();
+    wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
+    wa.hidden = !num;
+    setStep(true);
+  }
+  document.getElementById("qSave").onclick = function(){
+    if (!order) return;
+    var S = 12, n = order.qr.n, pad = 40, W = n * S + pad * 2, H = W + 130;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#fff"; x.fillRect(pad, pad, n * S, n * S);
+    x.fillStyle = "#2b1a10";
+    var q = order.qr.q, k = q.getModuleCount();
+    for (var r = 0; r < k; r++) for (var c = 0; c < k; c++) if (q.isDark(r, c)) x.fillRect(pad + (c + 2) * S, pad + (r + 2) * S, S, S);
+    x.textAlign = "center"; x.fillStyle = "#2b1a10";
+    x.font = "700 40px system-ui, sans-serif"; x.fillText(rp(order.amount), W / 2, W + 40);
+    x.font = "500 22px system-ui, sans-serif"; x.fillStyle = "#5a3420";
+    x.fillText(QRIS.merchant + " · " + order.id, W / 2, W + 84);
+    var a = document.createElement("a"); a.download = "qris-evanthe-" + order.id + ".png";
+    a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+  };
+  EV.onLang(function(){ if (!pay.hidden && order) showQris(order.user); });
   EV.onLang(function(){ renderCats(); renderGrid(); });
   renderCats(); renderGrid();
 })();
