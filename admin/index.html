@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evanthe Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffaf2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evanthe">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fffaf2;--sand:#fbefdc;--ink:#2b1a10;--ink2:#6e5444;--line:#ecdcc4;--pumpkin:#f26a1b;--rust:#d8432a;
+  --mustard:#f6b52e;--moss:#6f9a3c;--berry:#b8324f;--bark:#5a3420;--sky:#ffe7c7;--pixel:"Tiny5",monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Roboto Flex",system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,250,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;gap:10px}
+.brand{font:400 22px/1 var(--pixel);letter-spacing:.04em;flex:1}
+.brand span{color:var(--pumpkin)}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 10px;font-weight:650;color:var(--ink2)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tabs .n{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--pumpkin);color:#fff;font-size:12px;margin-left:4px}
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 30px);max-width:640px;margin:0 auto}
+.banner{border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:14.5px}
+.banner b{display:block;margin-bottom:2px}
+.b-warn{background:#fde8e4;color:#8a2a1a}
+.b-info{background:#fff4e0;color:var(--bark)}
+.b-ok{background:#eef5e4;color:#3d5a1e}
+.banner .act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;background:var(--ink);color:var(--cream)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.go{background:var(--moss);color:#fff}
+.btn.no{background:#fff;color:var(--rust);box-shadow:inset 0 0 0 1.5px var(--rust)}
+.btn.sure{background:var(--pumpkin);color:#fff}
+.btn:disabled{opacity:.55}
+.card{background:#fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 0 0 1px var(--line);scroll-margin-top:130px}
+.card.flash{box-shadow:0 0 0 3px var(--mustard)}
+.card .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.oid{font:400 15px/1 var(--pixel);letter-spacing:.06em;background:var(--sky);color:var(--bark);padding:6px 8px 5px;border-radius:8px}
+.time{font-size:13px;color:var(--ink2);flex:1;text-align:right}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.s-pending{background:#fff1cc;color:#8a5a00}.s-waiting_proof{background:#eee;color:#666}
+.s-sent{background:#e2f0d4;color:#3d5a1e}.s-rejected{background:#fde8e4;color:#8a2a1a}.s-failed{background:#fde8e4;color:#8a2a1a}
+.amt{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--rust);line-height:1.1}
+.amt small{font-size:14px;color:var(--ink2);font-weight:500;margin-left:6px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px;margin:8px 0}
+.meta span{color:var(--ink2)}
+.meta b{word-break:break-all}
+.proof{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--sand);border-radius:14px;margin:6px 0}
+.noproof{background:var(--sand);border-radius:14px;padding:16px;text-align:center;color:var(--ink2);font-size:14px;margin:6px 0}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .btn{flex:1}
+.res{font-size:14px;margin-top:8px;border-radius:12px;padding:9px 11px;background:var(--sand);word-break:break-word}
+.res code{font-size:16px;font-weight:700}
+.cmd{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);margin-top:6px;word-break:break-all}
+.empty{text-align:center;color:var(--ink2);padding:50px 10px}
+.empty b{display:block;font:400 30px/1.2 var(--pixel);color:var(--ink);margin-bottom:6px}
+.login{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.login form{width:100%;max-width:360px;display:grid;gap:12px;background:#fff;border-radius:26px;padding:24px;box-shadow:0 0 0 2px var(--ink),6px 6px 0 2px var(--mustard)}
+.login h1{font:400 30px/1 var(--pixel);margin:0 0 4px}
+.login h1 span{color:var(--pumpkin)}
+.login input{font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--cream)}
+.login .err{color:var(--rust);font-size:14px;min-height:1em}
+.viewer{position:fixed;inset:0;background:rgba(20,12,6,.92);z-index:20;display:grid;place-items:center;padding:20px}
+.viewer img{max-width:100%;max-height:100%;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--cream);
+  padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw}
+textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;resize:vertical}
+</style>
+</head>
+<body>
+
+<div class="login" id="vLogin" hidden>
+  <form id="fLogin">
+    <h1>EVANTH<span>E</span></h1>
+    <div style="color:var(--ink2);margin-bottom:6px">Admin Top up</div>
+    <input type="password" id="pass" placeholder="Password admin" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="bLogin">Masuk</button>
+    <div class="err" id="lErr"></div>
+  </form>
+</div>
+
+<div id="vApp" hidden>
+  <header class="top">
+    <div class="row">
+      <div class="brand">EVANTH<span>E</span> · ADMIN</div>
+      <button class="icon-btn" id="bRefresh" aria-label="Muat ulang">↻</button>
+      <button class="icon-btn" id="bMenu" aria-label="Menu">⋯</button>
+    </div>
+    <div class="tabs">
+      <button type="button" data-f="open" aria-pressed="true">Perlu dicek <span class="n" id="nOpen" hidden></span></button>
+      <button type="button" data-f="all" aria-pressed="false">Semua</button>
+    </div>
+  </header>
+  <main>
+    <div id="banners"></div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<div class="viewer" id="viewer" hidden><img id="vImg" alt="Bukti bayar"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../assets/supa.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var token = localStorage.getItem("evAdminToken") || "", filter = "open", orders = [], panelOk = true, menuOpen = false;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function ago(t){
+    var d = (Date.now() - new Date(t)) / 1000;
+    if (d < 60) return "baru saja"; if (d < 3600) return Math.floor(d / 60) + " mnt lalu";
+    if (d < 86400) return Math.floor(d / 3600) + " jam lalu";
+    return new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  var tt;
+  function toast(m){ var el = $("toast"); el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ el.hidden = true; }, 3200); }
+  var ERR = {
+    server_offline: "Server Minecraft lagi mati atau restart. Coba lagi nanti.",
+    panel_key_missing: "Kunci panel belum diisi di Supabase (PANEL_KEY).",
+    panel_401: "Kunci panel ditolak. Cek PANEL_KEY di Supabase.",
+    panel_403: "Kunci panel nggak punya izin ke server ini.",
+    too_many: "Kebanyakan percobaan. Tunggu 15 menit.",
+    wrong: "Password salah.",
+    admin_pass_missing: "Password admin belum diatur di Supabase (ADMIN_PASS)."
+  };
+  function msg(e){ return ERR[e.message] || ("Gagal: " + e.message); }
+
+  function call(a, b){
+    b = b || {}; b.token = token;
+    return SUPA.call(a, b, 30000).catch(function(e){ if (e.status === 401 && a !== "login") logout(); throw e; });
+  }
+  function logout(){ token = ""; localStorage.removeItem("evAdminToken"); $("vApp").hidden = true; $("vLogin").hidden = false; }
+
+  $("fLogin").onsubmit = function(e){
+    e.preventDefault(); $("lErr").textContent = ""; $("bLogin").disabled = true;
+    SUPA.call("login", { pass: $("pass").value }).then(function(j){
+      token = j.token; localStorage.setItem("evAdminToken", token); $("pass").value = ""; start();
+    }).catch(function(e){ $("lErr").textContent = msg(e); }).then(function(){ $("bLogin").disabled = false; });
+  };
+
+  /* ---------- notifikasi ---------- */
+  function pushSupported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  function pushState(){
+    if (!pushSupported()) return Promise.resolve("unsupported");
+    if (Notification.permission === "denied") return Promise.resolve("denied");
+    return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); })
+      .then(function(s){ return s ? "on" : "off"; });
+  }
+  function b64ToBytes(b){
+    b = b.replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+    var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a;
+  }
+  function enablePush(){
+    return Notification.requestPermission().then(function(p){
+      if (p !== "granted") throw new Error("Izin notifikasi ditolak. Aktifkan di Pengaturan iPhone → Notifikasi → Evanthe.");
+      return Promise.all([call("vapid"), navigator.serviceWorker.ready]);
+    }).then(function(x){
+      return x[1].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(x[0].key) });
+    }).then(function(sub){ return call("push_sub", { sub: sub.toJSON() }); })
+      .then(function(){ toast("Notifikasi aktif ✓"); renderBanners(); });
+  }
+
+  function renderBanners(){
+    var h = "";
+    if (!panelOk) h += '<div class="banner b-warn"><b>Tombol Acc belum bisa kirim ke server</b>Isi kunci panel (PANEL_KEY) di Supabase dulu. Sampai itu, Acc akan gagal.</div>';
+    if (ios && !standalone) h += '<div class="banner b-info"><b>Pasang jadi aplikasi</b>Di Safari tekan tombol Bagikan (kotak dengan panah ke atas) → <b style="display:inline">Tambahkan ke Layar Utama</b>. Buka dari ikon itu supaya bisa dapat notifikasi.</div>';
+    $("banners").innerHTML = h;
+    pushState().then(function(st){
+      var x = "";
+      if (st === "off" && (!ios || standalone)) x = '<div class="banner b-info"><b>Notifikasi order baru</b>Dapat pemberitahuan tiap ada bukti bayar masuk.<div class="act"><button class="btn sm" id="bPush">Aktifkan notifikasi</button></div></div>';
+      if (st === "denied") x = '<div class="banner b-warn"><b>Notifikasi diblokir</b>Buka Pengaturan iPhone → Notifikasi → Evanthe, lalu izinkan.</div>';
+      if (menuOpen) x += '<div class="banner b-ok"><b>Menu</b><div class="act">' +
+        (st === "on" ? '<button class="btn sm ghost" id="bTest">Tes notifikasi</button>' : '') +
+        '<a class="btn sm ghost" href="../topup.html" style="text-decoration:none">Buka halaman Top up</a>' +
+        '<button class="btn sm no" id="bOut">Keluar</button></div></div>';
+      if (!x) return;
+      $("banners").insertAdjacentHTML("beforeend", x);
+      if ($("bPush")) $("bPush").onclick = function(){ var b = this; b.disabled = true; enablePush().catch(function(e){ toast(e.message || "Gagal"); b.disabled = false; }); };
+      if ($("bTest")) $("bTest").onclick = function(){ call("push_test").then(function(j){ toast(j.sent ? "Terkirim ke " + j.sent + " perangkat" : "Belum ada perangkat terdaftar"); }); };
+      if ($("bOut")) $("bOut").onclick = logout;
+    });
+  }
+
+  /* ---------- daftar ---------- */
+  var LABEL = { pending: "Perlu dicek", waiting_proof: "Belum ada bukti", sent: "Terkirim", rejected: "Ditolak", failed: "Gagal kirim" };
+  function card(o){
+    var h = '<article class="card" id="' + esc(o.id) + '"><div class="hd"><span class="oid">' + esc(o.id) + '</span>' +
+      '<span class="chip s-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span><span class="time">' + esc(ago(o.submitted_at || o.created_at)) + '</span></div>' +
+      '<div class="amt">' + rp(o.amount) + (o.cur === "rm" && o.amount_rm ? '<small>≈ RM' + Number(o.amount_rm).toFixed(2) + '</small>' : '') + '</div>' +
+      '<div class="meta"><span>Paket</span><b>' + esc(o.item_name) + '</b><span>Pemain</span><b>' + esc(o.nick) + '</b></div>';
+    h += o.proof ? '<img class="proof" loading="lazy" src="' + esc(o.proof) + '" data-full="' + esc(o.proof) + '" alt="Bukti bayar">' : '<div class="noproof">Belum ada bukti bayar</div>';
+    if (o.status === "pending" || o.status === "failed" || o.status === "waiting_proof") {
+      h += '<div class="acts"><button class="btn no" data-rej="' + esc(o.id) + '">Tolak</button>' +
+        '<button class="btn go" data-acc="' + esc(o.id) + '">' + (o.status === "failed" ? "Coba lagi" : "Acc & kirim") + '</button></div>';
+    }
+    if (o.status === "failed" && o.panel_result) h += '<div class="res">Terakhir: ' + esc(o.panel_result) + '</div>';
+    if (o.status === "sent") h += '<div class="res">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
+    if (o.status === "rejected" && o.note) h += '<div class="res">Catatan: ' + esc(o.note) + '</div>';
+    h += '<div class="cmd">topup kirim ' + esc(o.nick) + ' ' + esc(o.product) + ' ' + esc(o.id) + '</div></article>';
+    return h;
+  }
+  function render(){
+    var open = orders.filter(function(o){ return o.status === "pending" || o.status === "failed"; });
+    var show = filter === "open" ? open : orders;
+    $("nOpen").hidden = !open.length; $("nOpen").textContent = open.length;
+    $("list").innerHTML = show.length ? show.map(card).join("") :
+      '<div class="empty"><b>' + (filter === "open" ? "Beres ✽" : "Kosong") + '</b>' + (filter === "open" ? "Belum ada bukti bayar baru." : "Belum ada pesanan.") + '</div>';
+    if (location.hash.length > 1) {
+      var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); history.replaceState(null, "", location.pathname); }
+    }
+  }
+  var loading = false;
+  function load(quiet){
+    if (loading || !token) return; loading = true;
+    call("list", { filter: "all" }).then(function(j){
+      orders = j.orders || []; var p = j.panel !== false;
+      if (p !== panelOk) { panelOk = p; renderBanners(); }
+      render();
+    }).catch(function(e){ if (!quiet && e.status !== 401) toast(msg(e)); }).then(function(){ loading = false; });
+  }
+
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if (t.dataset.full) { $("vImg").src = t.dataset.full; $("viewer").hidden = false; return; }
+    var acc = t.dataset.acc, rej = t.dataset.rej;
+    if (acc) {
+      if (!t.classList.contains("sure")) {
+        t.classList.add("sure"); t.textContent = "Yakin? Tap lagi";
+        setTimeout(function(){ if (t.isConnected && !t.disabled) { t.classList.remove("sure"); t.textContent = "Acc & kirim"; } }, 4000);
+        return;
+      }
+      t.disabled = true; t.textContent = "Mengirim ke server…";
+      call("approve", { order: acc }).then(function(j){
+        toast(j.pass_code ? "Terkirim. Kode Pass pengganti: " + j.pass_code : "Terkirim ke pemain ✓");
+        load(true);
+      }).catch(function(e){ toast(msg(e)); load(true); });
+    }
+    if (rej) {
+      var c = t.closest(".card");
+      if (!c.querySelector("textarea")) {
+        t.insertAdjacentHTML("afterend", "");
+        c.querySelector(".acts").insertAdjacentHTML("beforebegin", '<textarea rows="2" placeholder="Alasan (opsional, dilihat pembeli)"></textarea>');
+        t.textContent = "Tolak sekarang"; return;
+      }
+      t.disabled = true;
+      call("reject", { order: rej, note: c.querySelector("textarea").value }).then(function(){ toast("Ditolak"); load(true); })
+        .catch(function(e){ toast(msg(e)); t.disabled = false; });
+    }
+  });
+  $("viewer").onclick = function(){ this.hidden = true; $("vImg").src = ""; };
+  [].forEach.call(document.querySelectorAll(".tabs button"), function(b){
+    b.onclick = function(){
+      filter = b.dataset.f;
+      [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b); });
+      render();
+    };
+  });
+  $("bRefresh").onclick = function(){ load(); toast("Memuat…"); };
+  $("bMenu").onclick = function(){ menuOpen = !menuOpen; renderBanners(); };
+
+  function start(){
+    $("vLogin").hidden = true; $("vApp").hidden = false;
+    renderBanners(); load();
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(true); });
+  setInterval(function(){ if (!document.hidden) load(true); }, 30000);
+  if (token) start(); else logout();
+})();
+</script>
+</body>
+</html>

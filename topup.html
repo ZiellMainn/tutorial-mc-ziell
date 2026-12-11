@@ -117,9 +117,16 @@
         <p class="qsteps" data-t="qrSteps"></p>
         <p class="qmy" id="qMy" hidden data-t="qrMy"></p>
         <div class="qacts">
-          <a class="btn-ev hot" id="qWa" target="_blank" rel="noopener"><span data-t="qrSend"></span> ↗</a>
           <button type="button" class="btn-ev ghost" id="qSave" data-t="qrSave"></button>
         </div>
+        <div class="qup" id="qUp" hidden>
+          <b data-t="upH"></b>
+          <div class="pick"><input type="file" id="qFile" accept="image/png,image/jpeg,image/webp,image/heic,image/heif"></div>
+          <img id="qPrev" alt="" hidden>
+          <button type="button" class="btn-ev hot" id="qSend" data-t="upSend"></button>
+          <div id="qUpMsg"></div>
+        </div>
+        <p class="qalt" id="qAltWrap"><span id="qAltTxt"></span> <a id="qWa" target="_blank" rel="noopener"><span data-t="qrSend"></span> ↗</a></p>
         <p class="legal-note" data-t="qrNote"></p>
         <p class="legal-note"><a href="img/qris-statis.png" target="_blank" rel="noopener" data-t="qrStatic"></a></p>
       </div>
@@ -134,6 +141,7 @@
 <script src="assets/catalog.js"></script>
 <script src="assets/qris.js"></script>
 <script src="assets/vendor/qrcode.js"></script>
+<script src="assets/supa.js"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
@@ -174,7 +182,7 @@ ms:{
   legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyediakan pembayaran…", payErr:"Pembayaran dalam talian sedang bermasalah.",
   q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan.",
-  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian tekan butang di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Lampirkan tangkapan skrin bukti bayar dalam chat. Hadiah dihantar ke akaun kamu paling lambat 1 × 24 jam.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali", curNote:"Harga RM ialah anggaran (RM1 ≈ Rp{kurs}, {tgl}). Bayaran dibuat dalam Rupiah melalui QRIS.", qrMy:"<b>Dari Malaysia?</b> Imbas dengan aplikasi bank atau e-dompet yang menyokong QR rentas sempadan (DuitNow ↔ QRIS). Jumlah ditukar ke RM secara automatik oleh aplikasi kamu, jadi angka akhir mungkin beza sedikit. Kalau tidak boleh imbas, chat admin di WhatsApp."
+  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian muat naik di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Pesanan dihantar ke akaun kamu paling lambat 1 × 24 jam selepas bukti disemak.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali", curNote:"Harga RM ialah anggaran (RM1 ≈ Rp{kurs}, {tgl}). Bayaran dibuat dalam Rupiah melalui QRIS.", qrMy:"<b>Dari Malaysia?</b> Imbas dengan aplikasi bank atau e-dompet yang menyokong QR rentas sempadan (DuitNow ↔ QRIS). Jumlah ditukar ke RM secara automatik oleh aplikasi kamu, jadi angka akhir mungkin beza sedikit. Kalau tidak boleh imbas, chat admin di WhatsApp.", upH:"Muat naik bukti bayar", upSend:"Hantar bukti", upSending:"Menghantar…", upOk:"Bukti diterima ✓ Admin akan semak dan hantar pesanan kamu.", upStatus:"Lihat status pesanan", upErr:"Gagal muat naik. Cuba lagi, atau hantar melalui WhatsApp.", upPick:"Pilih tangkapan skrin bukti bayar dahulu.", upBig:"Gambar terlalu besar (maks 5 MB).", upAlt:"Tidak boleh muat naik?", waOnly:"Hantar bukti melalui WhatsApp:"
 },
 id:{
   eyebrow:"Dukung server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","titel & halo","terima kasih ♥"],
@@ -193,7 +201,7 @@ id:{
   legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyiapkan pembayaran…", payErr:"Pembayaran online lagi bermasalah.",
   q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan.",
-  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu tekan tombol di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Lampirkan screenshot bukti bayar di chat. Hadiah dikirim ke akunmu paling lambat 1 × 24 jam.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali", curNote:"Harga RM adalah perkiraan (RM1 ≈ Rp{kurs}, {tgl}). Pembayaran tetap dalam Rupiah lewat QRIS.", qrMy:"<b>Dari Malaysia?</b> Scan pakai aplikasi bank atau e-wallet yang mendukung QR lintas negara (DuitNow ↔ QRIS). Nominal otomatis dikonversi ke RM oleh aplikasinya, jadi angka akhirnya bisa beda sedikit. Kalau nggak bisa scan, chat admin di WhatsApp."
+  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu upload di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Pesanan dikirim ke akunmu paling lambat 1 × 24 jam setelah bukti dicek.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali", curNote:"Harga RM adalah perkiraan (RM1 ≈ Rp{kurs}, {tgl}). Pembayaran tetap dalam Rupiah lewat QRIS.", qrMy:"<b>Dari Malaysia?</b> Scan pakai aplikasi bank atau e-wallet yang mendukung QR lintas negara (DuitNow ↔ QRIS). Nominal otomatis dikonversi ke RM oleh aplikasinya, jadi angka akhirnya bisa beda sedikit. Kalau nggak bisa scan, chat admin di WhatsApp.", upH:"Upload bukti bayar", upSend:"Kirim bukti", upSending:"Mengirim…", upOk:"Bukti diterima ✓ Admin bakal cek dan kirim pesananmu.", upStatus:"Lihat status pesanan", upErr:"Gagal upload. Coba lagi, atau kirim lewat WhatsApp.", upPick:"Pilih screenshot bukti bayar dulu.", upBig:"Gambarnya kegedean (maks 5 MB).", upAlt:"Nggak bisa upload?", waOnly:"Kirim bukti lewat WhatsApp:"
 },
 en:{
   eyebrow:"Support the server", h1:"Evanthe top up", rot:["Rex ✽","Battle Pass","titles & halos","thank you ♥"],
@@ -212,7 +220,7 @@ en:{
   legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
   wait:"Preparing payment…", payErr:"Online payment is having trouble.",
   q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded.",
-  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then press the button below.", qrSend:"Send proof on WhatsApp", qrNote:"Attach the payment screenshot in the chat. Your reward arrives within 1 × 24 hours.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back", curNote:"RM prices are estimates (RM1 ≈ Rp{kurs}, {tgl}). Payment is made in Rupiah via QRIS.", qrMy:"<b>Paying from Malaysia?</b> Scan with a bank or e-wallet app that supports cross-border QR (DuitNow ↔ QRIS). Your app converts the amount to RM, so the final figure may differ slightly. If it won't scan, message the admin on WhatsApp."
+  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then upload it below.", qrSend:"Send proof on WhatsApp", qrNote:"Your order is sent to your account within 1 × 24 hours after the proof is checked.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back", curNote:"RM prices are estimates (RM1 ≈ Rp{kurs}, {tgl}). Payment is made in Rupiah via QRIS.", qrMy:"<b>Paying from Malaysia?</b> Scan with a bank or e-wallet app that supports cross-border QR (DuitNow ↔ QRIS). Your app converts the amount to RM, so the final figure may differ slightly. If it won't scan, message the admin on WhatsApp.", upH:"Upload payment proof", upSend:"Send proof", upSending:"Sending…", upOk:"Proof received ✓ The admin will check it and send your order.", upStatus:"View order status", upErr:"Upload failed. Try again, or send it on WhatsApp.", upPick:"Choose a screenshot of your payment first.", upBig:"Image too large (max 5 MB).", upAlt:"Can\'t upload?", waOnly:"Send your proof on WhatsApp:"
 }
 };
 </script>
@@ -323,8 +331,24 @@ en:{
     return { n: n + m * 2, q: q, svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + m * 2) + ' ' + (n + m * 2) +
       '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#2b1a10" d="' + d + '"/></svg>' };
   }
+  var go = document.getElementById("coGo");
   function showQris(u){
-    if (!order || order.item !== cur.id || order.user !== u) { order = newOrder(); order.item = cur.id; order.user = u; }
+    if (order && order.item === cur.id && order.user === u) return render();
+    go.disabled = true; go.textContent = EV.t("wait");
+    var finish = function(o){ order = o; order.item = cur.id; order.user = u; go.disabled = false; go.textContent = EV.t("pay"); render(); };
+    if (!window.SUPA) return finish(newOrder());
+    SUPA.call("create", { item: cur.id, nick: u, cur: curSel }, 9000).then(function(j){
+      finish({ id: j.order, amount: j.amount, claim: j.claim, server: true });
+      try {
+        var list = JSON.parse(localStorage.getItem("evOrders") || "[]");
+        list.unshift({ id: j.order, claim: j.claim, item: cur.nama, amount: j.amount, at: Date.now() });
+        localStorage.setItem("evOrders", JSON.stringify(list.slice(0, 20)));
+      } catch(e){}
+    }).catch(function(){ finish(newOrder()); });
+  }
+  function statusUrl(){ return "topup-selesai.html?o=" + encodeURIComponent(order.id) + "&c=" + encodeURIComponent(order.claim); }
+  function render(){
+    var u = order.user;
     var payload = QRIS.withAmount(order.amount), g = qrSvg(payload);
     order.payload = payload; order.qr = g;
     document.getElementById("qBox").innerHTML = g.svg;
@@ -341,9 +365,40 @@ en:{
       "\n\n" + EV.t("qrCmd") + ": topup kirim " + u + " " + cur.mod + " " + order.id;
     var wa = document.getElementById("qWa"), num = waNum();
     wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
-    wa.hidden = !num;
+    document.getElementById("qAltWrap").hidden = !num;
+    document.getElementById("qAltTxt").textContent = EV.t(order.server ? "upAlt" : "waOnly");
+    var up = document.getElementById("qUp");
+    up.hidden = !order.server;
+    if (!order.sentProof) {
+      document.getElementById("qFile").value = ""; document.getElementById("qPrev").hidden = true;
+      document.getElementById("qUpMsg").innerHTML = ""; document.getElementById("qSend").hidden = false;
+      document.getElementById("qFile").disabled = false;
+    }
     setStep(true);
   }
+  document.getElementById("qFile").onchange = function(){
+    var f = this.files[0], img = document.getElementById("qPrev");
+    document.getElementById("qUpMsg").innerHTML = "";
+    if (!f) { img.hidden = true; return; }
+    if (img.src) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(f); img.hidden = false;
+  };
+  document.getElementById("qSend").onclick = function(){
+    var btn = this, f = document.getElementById("qFile").files[0], box = document.getElementById("qUpMsg");
+    var err = function(k){ box.innerHTML = '<div class="err">' + esc(EV.t(k)) + '</div>'; btn.disabled = false; btn.textContent = EV.t("upSend"); };
+    if (!f) return err("upPick");
+    if (f.size > 5 * 1024 * 1024) return err("upBig");
+    var type = f.type || (/\.hei[cf]$/i.test(f.name) ? "image/heic" : "image/jpeg");
+    btn.disabled = true; btn.textContent = EV.t("upSending");
+    SUPA.call("upload_url", { order: order.id, claim: order.claim, type: type })
+      .then(function(j){ return SUPA.upload(j.url, f).then(function(){ return j.path; }); })
+      .then(function(path){ return SUPA.call("submit", { order: order.id, claim: order.claim, path: path }); })
+      .then(function(){
+        order.sentProof = true; btn.hidden = true; document.getElementById("qFile").disabled = true;
+        box.innerHTML = '<div class="ok">' + esc(EV.t("upOk")) + '</div><a class="btn-ev" style="justify-self:start;padding:9px 16px;font-size:15px" href="' + esc(statusUrl()) + '">' + esc(EV.t("upStatus")) + ' →</a>';
+      })
+      .catch(function(){ err("upErr"); });
+  };
   document.getElementById("qSave").onclick = function(){
     if (!order) return;
     var S = 12, n = order.qr.n, pad = 40, W = n * S + pad * 2, H = W + 130;
@@ -361,7 +416,7 @@ en:{
     var a = document.createElement("a"); a.download = "qris-evanthe-" + order.id + ".png";
     a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
   };
-  EV.onLang(function(){ if (!pay.hidden && order) showQris(order.user); });
+  EV.onLang(function(){ if (!pay.hidden && order) render(); });
   EV.onLang(function(){ renderCats(); renderGrid(); renderCur(); });
   renderCats(); renderGrid(); renderCur();
 })();

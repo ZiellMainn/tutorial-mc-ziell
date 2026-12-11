@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Status pembayaran · Evanthe</title>
-<meta name="description" content="Hubungi pengelola server Minecraft Evanthe: email, telepon, dan alamat usaha.">
+<title>Status pesanan · Evanthe</title>
+<meta name="description" content="Cek status pesanan Top up Evanthe.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Evanthe">
-<meta property="og:title" content="Kontak · Evanthe">
-<meta property="og:description" content="Hubungi pengelola server Minecraft Evanthe: email, telepon, dan alamat usaha.">
+<meta property="og:title" content="Status pesanan · Evanthe">
+<meta property="og:description" content="Cek status pesanan Top up Evanthe.">
 <meta property="og:url" content="https://evanthe.my.id/topup-selesai.html">
 <meta property="og:image" content="https://evanthe.my.id/img/og.png">
 <meta name="robots" content="noindex">
@@ -45,14 +45,14 @@
 </header>
 <main class="wrap" style="padding:30px 24px 60px">
   <div class="prose">
-    <div class="box" id="st-box" hidden>
-      <p><b id="st-item"></b> · <span id="st-user"></span></p>
-      <p style="margin:14px 0 6px">Kode redeem kamu:</p>
-      <p><code id="st-code" style="font-size:24px;letter-spacing:.06em;background:#fff4e0;padding:8px 14px;border-radius:12px;display:inline-block"></code>
-        <button type="button" class="btn-ev" id="st-copy" style="padding:8px 16px;font-size:14px;margin-left:8px">Salin</button></p>
-      <p>Masuk ke server lalu ketik <code id="st-cmd">/redeem KODE</code> di chat. Satu kode hanya bisa dipakai sekali, jadi jangan dibagikan. Simpan kode ini sampai sudah dipakai.</p>
+    <div class="box st-card" id="st-box" hidden>
+      <p class="st-row"><span>No. order</span><b id="st-ref"></b></p>
+      <p class="st-row"><span>Paket</span><b id="st-item"></b></p>
+      <p class="st-row"><span>Nama Minecraft</span><b id="st-user"></b></p>
+      <p class="st-row"><span>Nominal</span><b id="st-amt"></b></p>
+      <div id="st-extra"></div>
     </div>
-    <p class="legal-note">Ada masalah? <a href="kontak.html">Hubungi kami</a> dengan nomor pesanan <code id="st-ref"></code>.</p>
+    <p class="legal-note">Simpan halaman ini (bookmark) untuk cek status lagi. Ada masalah? <a href="kontak.html">Hubungi kami</a> dan sebutkan nomor order.</p>
   </div>
 </main>
 </div><!-- /page -->
@@ -80,28 +80,41 @@
   <div class="big" aria-hidden="true">evanthe</div>
 </footer>
 
+<script src="assets/supa.js"></script>
 <script>
 (function(){
-  var ref = new URLSearchParams(location.search).get("ref") || "", tries = 0;
-  var $ = function(id){ return document.getElementById(id); };
-  $("st-ref").textContent = ref || "-";
+  var q = new URLSearchParams(location.search), id = q.get("o") || "", claim = q.get("c") || "", tries = 0;
+  var $ = function(x){ return document.getElementById(x); };
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function show(h, p){ $("st-h").innerHTML = h; $("st-p").textContent = p; }
   function poll(){
-    if (!/^[A-Z0-9]{12,40}$/.test(ref)) return show("Pesanan <em>tidak ditemukan</em>", "Link ini tidak berisi nomor pesanan yang benar.");
-    fetch("/api/order/" + ref).then(function(r){ return r.json(); }).then(function(o){
-      if (o.error) return show("Pesanan <em>tidak ditemukan</em>", "Coba buka lagi dari link pembayaran, atau hubungi kami.");
-      $("st-item").textContent = o.nama; $("st-user").textContent = o.user;
-      if (o.status === "paid" && o.code) {
-        show("Pembayaran <em>berhasil</em> ✽", "Terima kasih sudah mendukung Evanthe!");
-        $("st-code").textContent = o.code; $("st-cmd").textContent = "/redeem " + o.code; $("st-box").hidden = false; return;
+    if (!/^EV-[A-Z2-9]{6}$/.test(id) || !claim) return show("Pesanan <em>tidak ditemukan</em>", "Link ini tidak lengkap. Buka lagi dari halaman Top up, atau hubungi admin.");
+    SUPA.call("status", { order: id, claim: claim }).then(function(o){
+      $("st-box").hidden = false; $("st-ref").textContent = o.order; $("st-item").textContent = o.item;
+      $("st-user").textContent = o.nick; $("st-amt").textContent = "Rp" + Number(o.amount).toLocaleString("id-ID");
+      var ex = "", again = true;
+      if (o.status === "waiting_proof") {
+        show("Menunggu <em>bukti bayar</em>", "Pesanan sudah dibuat, tapi bukti bayarnya belum diupload.");
+        ex = '<p><a class="btn-ev hot" href="topup.html">Kembali ke Top up</a></p>';
+      } else if (o.status === "pending" || o.status === "failed") {
+        show("Bukti <em>diterima</em> ✓", "Admin lagi mengecek pembayaranmu. Paling lambat 1 × 24 jam, biasanya lebih cepat. Halaman ini berubah sendiri.");
+      } else if (o.status === "sent") {
+        again = false;
+        show("Pesanan <em>dikirim</em> ✽", "Terima kasih sudah mendukung Evanthe!");
+        ex = "<p>Masuk ke server Evanthe. Hadiahnya langsung masuk ke akun <b>" + esc(o.nick) + "</b>. Kalau kamu sedang offline, hadiah diterima saat kamu join.</p>";
+        if (o.pass_code) ex += '<p>Battle Pass Premium-mu masih aktif, jadi bagian Pass diganti jadi kode. Simpan atau berikan ke teman:</p><p><code class="st-code">' + esc(o.pass_code) + '</code></p><p>Pakai dengan <code>/pass redeem ' + esc(o.pass_code) + '</code></p>';
+      } else if (o.status === "rejected") {
+        again = false;
+        show("Pesanan <em>ditolak</em>", "Pembayaran tidak bisa dicocokkan. Hubungi admin kalau kamu merasa sudah bayar.");
+        if (o.note) ex = "<p>Catatan admin: " + esc(o.note) + "</p>";
       }
-      if (o.status === "expired") return show("Pembayaran <em>kedaluwarsa</em>", "Silakan buat pesanan baru di halaman Top up.");
-      if (o.status === "paid_pending_code") show("Pembayaran <em>diterima</em>", "Kodenya sedang dibuat. Kalau server sedang restart, ini bisa butuh beberapa menit.");
-      else show("Menunggu <em>pembayaran</em>…", "Kalau sudah bayar, halaman ini akan berubah sendiri dalam beberapa detik.");
-      if (++tries < 120) setTimeout(poll, tries < 20 ? 3000 : 10000);
-    }).catch(function(){ if (++tries < 120) setTimeout(poll, 5000); });
+      $("st-extra").innerHTML = ex;
+      if (again && ++tries < 200) setTimeout(poll, tries < 30 ? 6000 : 30000);
+    }).catch(function(e){
+      if (e.status === 404) return show("Pesanan <em>tidak ditemukan</em>", "Link ini salah atau sudah tidak berlaku.");
+      if (++tries < 200) setTimeout(poll, 10000);
+    });
   }
-  $("st-copy").onclick = function(){ var b = this; navigator.clipboard && navigator.clipboard.writeText($("st-code").textContent).then(function(){ b.textContent = "Tersalin ✓"; }); };
   poll();
 })();
 </script>
