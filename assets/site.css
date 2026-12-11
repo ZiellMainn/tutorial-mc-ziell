@@ -284,7 +284,7 @@ dialog.co .msg code{display:block;margin-top:8px;background:#fff;border:1px dash
 .cc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:6px}
 .cc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:400 22px var(--pixel);color:#fff;margin-bottom:8px}
 .cc small{color:var(--ink2);font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-variation-settings:"wght" 650}
-.cc a,.cc span.v{font-size:19px;font-variation-settings:"wght" 600;color:var(--ink);text-decoration:none;word-break:break-word}
+.cc a,.cc span.v{font-size:clamp(15px,1.4vw,18px);font-variation-settings:"wght" 600;color:var(--ink);text-decoration:none;word-break:break-word}
 .cc a[href]:hover{color:var(--pumpkin)}
 .legal-note{font-size:14px;color:var(--ink2);margin-top:8px}
 .legal-note a{color:var(--rust)}
