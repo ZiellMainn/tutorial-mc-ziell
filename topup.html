@@ -13,19 +13,19 @@
 <meta property="og:image" content="https://evanthe.my.id/img/og.png">
 <meta name="theme-color" content="#fffaf2">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211d">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211e">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211d">
+<link rel="stylesheet" href="assets/site.css?v=1211e">
 </head>
 <body class="ev">
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211d" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1211e" alt="">Evanthe</a>
     <div class="links">
       <a href="./"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
@@ -58,6 +58,7 @@
 
   <div class="notice" id="offline"><span style="font-size:22px">🧾</span><div data-t="offline"></div></div>
 
+  <a class="cek-link" href="topup-selesai.html#cek"><span aria-hidden="true">🔎</span> <span data-t="cekBtn"></span> <span class="arr">→</span></a>
   <div class="tu-bar"><div class="cats" role="group" aria-label="Kategori" id="cats"></div>
     <div class="cur" role="group" aria-label="Mata uang" id="cur"><button type="button" data-cur="idr">IDR</button><button type="button" data-cur="rm">RM</button></div></div>
   <p class="legal-note cur-note" id="curNote"></p>
@@ -94,7 +95,6 @@
     <ul>
       <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
       <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
-      <li><a href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/latest" target="_blank" rel="noopener">Ziell Skills ↗</a></li>
     </ul>
   </div>
   <div class="big" aria-hidden="true">evanthe</div>
@@ -103,7 +103,7 @@
 <dialog class="co" id="co">
   <form method="dialog" id="coForm">
     <h3 data-t="coH"></h3>
-    <div class="sum"><span id="coItem"></span><b id="coPrice"></b></div>
+    <div class="lines" id="coLines"></div>
     <label><span data-t="coName"></span>
       <input id="coUser" name="user" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="nkList" aria-expanded="false">
     </label>
@@ -141,10 +141,12 @@
   </form>
 </dialog>
 
-<script src="assets/catalog.js?v=1211d"></script>
-<script src="assets/qris.js?v=1211d"></script>
-<script src="assets/vendor/qrcode.js?v=1211d"></script>
-<script src="assets/supa.js?v=1211d"></script>
+<button type="button" class="cart-fab" id="cartFab" hidden><span class="ico" aria-hidden="true">🛒</span><span data-t="cart"></span><b id="cartN">0</b></button>
+
+<script src="assets/catalog.js?v=1211e"></script>
+<script src="assets/qris.js?v=1211e"></script>
+<script src="assets/vendor/qrcode.js?v=1211e"></script>
+<script src="assets/supa.js?v=1211e"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
@@ -185,7 +187,7 @@ ms:{
   legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyediakan pembayaran…", payErr:"Pembayaran dalam talian sedang bermasalah.",
   q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan.",
-  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian muat naik di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Pesanan dihantar ke akaun kamu paling lambat 1 × 24 jam selepas bukti disemak.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali", curNote:"Harga RM ialah anggaran (RM1 ≈ Rp{kurs}, {tgl}). Bayaran dibuat dalam Rupiah melalui QRIS.", qrMy:"<b>Dari Malaysia?</b> Imbas dengan aplikasi bank atau e-dompet yang menyokong QR rentas sempadan (DuitNow ↔ QRIS). Jumlah ditukar ke RM secara automatik oleh aplikasi kamu, jadi angka akhir mungkin beza sedikit. Kalau tidak boleh imbas, chat admin di WhatsApp.", upH:"Muat naik bukti bayar", upSend:"Hantar bukti", upSending:"Menghantar…", upOk:"Bukti diterima ✓ Admin akan semak dan hantar pesanan kamu.", upStatus:"Lihat status pesanan", upErr:"Gagal muat naik. Cuba lagi, atau hantar melalui WhatsApp.", upPick:"Pilih tangkapan skrin bukti bayar dahulu.", upBig:"Gambar terlalu besar (maks 5 MB).", upAlt:"Tidak boleh muat naik?", waOnly:"Hantar bukti melalui WhatsApp:", nkHelp:"Lupa nama? Taip 2 huruf pertama, nanti keluar cadangan nama pemain yang pernah masuk server.", nkFound:"✓ Pernah main di Evanthe", nkUnknown:"Nama ini belum pernah masuk server Evanthe. Semak ejaan, atau masuk server sekali dulu.", nkAgain:"Tetap teruskan"
+  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian muat naik di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Pesanan dihantar ke akaun kamu paling lambat 1 × 24 jam selepas bukti disemak.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali", curNote:"Harga RM ialah anggaran (RM1 ≈ Rp{kurs}, {tgl}). Bayaran dibuat dalam Rupiah melalui QRIS.", qrMy:"<b>Dari Malaysia?</b> Imbas dengan aplikasi bank atau e-dompet yang menyokong QR rentas sempadan (DuitNow ↔ QRIS). Jumlah ditukar ke RM secara automatik oleh aplikasi kamu, jadi angka akhir mungkin beza sedikit. Kalau tidak boleh imbas, chat admin di WhatsApp.", upH:"Muat naik bukti bayar", upSend:"Hantar bukti", upSending:"Menghantar…", upOk:"Bukti diterima ✓ Admin akan semak dan hantar pesanan kamu.", upStatus:"Lihat status pesanan", upErr:"Gagal muat naik. Cuba lagi, atau hantar melalui WhatsApp.", upPick:"Pilih tangkapan skrin bukti bayar dahulu.", upBig:"Gambar terlalu besar (maks 5 MB).", upAlt:"Tidak boleh muat naik?", waOnly:"Hantar bukti melalui WhatsApp:", nkHelp:"Lupa nama? Taip 2 huruf pertama, nanti keluar cadangan nama pemain yang pernah masuk server.", nkFound:"✓ Pernah main di Evanthe", nkUnknown:"Nama ini belum pernah masuk server Evanthe. Semak ejaan, atau masuk server sekali dulu.", nkAgain:"Tetap teruskan", cekBtn:"Semak pesanan dengan nama Minecraft", addCart:"Tambah ke troli", added:"Ditambah ke troli ✓", cart:"Troli", total:"Jumlah", qtyMax:"Maks 10 setiap item.", cartCo:"Daftar keluar", each:"/ satu"
 },
 id:{
   eyebrow:"Dukung server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","titel & halo","terima kasih ♥"],
@@ -204,7 +206,7 @@ id:{
   legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyiapkan pembayaran…", payErr:"Pembayaran online lagi bermasalah.",
   q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan.",
-  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu upload di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Pesanan dikirim ke akunmu paling lambat 1 × 24 jam setelah bukti dicek.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali", curNote:"Harga RM adalah perkiraan (RM1 ≈ Rp{kurs}, {tgl}). Pembayaran tetap dalam Rupiah lewat QRIS.", qrMy:"<b>Dari Malaysia?</b> Scan pakai aplikasi bank atau e-wallet yang mendukung QR lintas negara (DuitNow ↔ QRIS). Nominal otomatis dikonversi ke RM oleh aplikasinya, jadi angka akhirnya bisa beda sedikit. Kalau nggak bisa scan, chat admin di WhatsApp.", upH:"Upload bukti bayar", upSend:"Kirim bukti", upSending:"Mengirim…", upOk:"Bukti diterima ✓ Admin bakal cek dan kirim pesananmu.", upStatus:"Lihat status pesanan", upErr:"Gagal upload. Coba lagi, atau kirim lewat WhatsApp.", upPick:"Pilih screenshot bukti bayar dulu.", upBig:"Gambarnya kegedean (maks 5 MB).", upAlt:"Nggak bisa upload?", waOnly:"Kirim bukti lewat WhatsApp:", nkHelp:"Lupa nama? Ketik 2 huruf awal, nanti muncul saran nama pemain yang pernah masuk server.", nkFound:"✓ Pernah main di Evanthe", nkUnknown:"Nama ini belum pernah masuk server Evanthe. Cek lagi ejaannya, atau masuk server sekali dulu.", nkAgain:"Tetap lanjut"
+  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu upload di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Pesanan dikirim ke akunmu paling lambat 1 × 24 jam setelah bukti dicek.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali", curNote:"Harga RM adalah perkiraan (RM1 ≈ Rp{kurs}, {tgl}). Pembayaran tetap dalam Rupiah lewat QRIS.", qrMy:"<b>Dari Malaysia?</b> Scan pakai aplikasi bank atau e-wallet yang mendukung QR lintas negara (DuitNow ↔ QRIS). Nominal otomatis dikonversi ke RM oleh aplikasinya, jadi angka akhirnya bisa beda sedikit. Kalau nggak bisa scan, chat admin di WhatsApp.", upH:"Upload bukti bayar", upSend:"Kirim bukti", upSending:"Mengirim…", upOk:"Bukti diterima ✓ Admin bakal cek dan kirim pesananmu.", upStatus:"Lihat status pesanan", upErr:"Gagal upload. Coba lagi, atau kirim lewat WhatsApp.", upPick:"Pilih screenshot bukti bayar dulu.", upBig:"Gambarnya kegedean (maks 5 MB).", upAlt:"Nggak bisa upload?", waOnly:"Kirim bukti lewat WhatsApp:", nkHelp:"Lupa nama? Ketik 2 huruf awal, nanti muncul saran nama pemain yang pernah masuk server.", nkFound:"✓ Pernah main di Evanthe", nkUnknown:"Nama ini belum pernah masuk server Evanthe. Cek lagi ejaannya, atau masuk server sekali dulu.", nkAgain:"Tetap lanjut", cekBtn:"Cek pesanan pakai nama Minecraft", addCart:"Tambah ke keranjang", added:"Masuk keranjang ✓", cart:"Keranjang", total:"Total", qtyMax:"Maks 10 per item.", cartCo:"Checkout", each:"/ pcs"
 },
 en:{
   eyebrow:"Support the server", h1:"Evanthe top up", rot:["Rex ✽","Battle Pass","titles & halos","thank you ♥"],
@@ -223,12 +225,12 @@ en:{
   legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
   wait:"Preparing payment…", payErr:"Online payment is having trouble.",
   q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded.",
-  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then upload it below.", qrSend:"Send proof on WhatsApp", qrNote:"Your order is sent to your account within 1 × 24 hours after the proof is checked.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back", curNote:"RM prices are estimates (RM1 ≈ Rp{kurs}, {tgl}). Payment is made in Rupiah via QRIS.", qrMy:"<b>Paying from Malaysia?</b> Scan with a bank or e-wallet app that supports cross-border QR (DuitNow ↔ QRIS). Your app converts the amount to RM, so the final figure may differ slightly. If it won't scan, message the admin on WhatsApp.", upH:"Upload payment proof", upSend:"Send proof", upSending:"Sending…", upOk:"Proof received ✓ The admin will check it and send your order.", upStatus:"View order status", upErr:"Upload failed. Try again, or send it on WhatsApp.", upPick:"Choose a screenshot of your payment first.", upBig:"Image too large (max 5 MB).", upAlt:"Can\'t upload?", waOnly:"Send your proof on WhatsApp:", nkHelp:"Forgot your name? Type the first 2 letters to see players who have joined the server.", nkFound:"✓ Has played on Evanthe", nkUnknown:"This name has never joined Evanthe. Check the spelling, or join the server once first.", nkAgain:"Continue anyway"
+  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then upload it below.", qrSend:"Send proof on WhatsApp", qrNote:"Your order is sent to your account within 1 × 24 hours after the proof is checked.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back", curNote:"RM prices are estimates (RM1 ≈ Rp{kurs}, {tgl}). Payment is made in Rupiah via QRIS.", qrMy:"<b>Paying from Malaysia?</b> Scan with a bank or e-wallet app that supports cross-border QR (DuitNow ↔ QRIS). Your app converts the amount to RM, so the final figure may differ slightly. If it won't scan, message the admin on WhatsApp.", upH:"Upload payment proof", upSend:"Send proof", upSending:"Sending…", upOk:"Proof received ✓ The admin will check it and send your order.", upStatus:"View order status", upErr:"Upload failed. Try again, or send it on WhatsApp.", upPick:"Choose a screenshot of your payment first.", upBig:"Image too large (max 5 MB).", upAlt:"Can\'t upload?", waOnly:"Send your proof on WhatsApp:", nkHelp:"Forgot your name? Type the first 2 letters to see players who have joined the server.", nkFound:"✓ Has played on Evanthe", nkUnknown:"This name has never joined Evanthe. Check the spelling, or join the server once first.", nkAgain:"Continue anyway", cekBtn:"Check an order by Minecraft name", addCart:"Add to cart", added:"Added to cart ✓", cart:"Cart", total:"Total", qtyMax:"Max 10 per item.", cartCo:"Checkout", each:"each"
 }
 };
 </script>
-<script src="assets/kontak.js?v=1211d"></script>
-<script src="assets/fx.js?v=1211d"></script>
+<script src="assets/kontak.js?v=1211e"></script>
+<script src="assets/fx.js?v=1211e"></script>
 <script>
 (function(){
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
@@ -269,9 +271,11 @@ en:{
         '<div class="art" style="background:'+esc(x.warna)+'">'+esc(x.ikon)+'<small>'+esc(x.kategori)+'</small></div>' +
         '<h3>'+esc(x.nama)+'</h3><p>'+esc(pick(x.isi))+'</p>' +
         '<div class="row"><span class="price">'+(coret(x) ? '<s>'+coret(x)+'</s>' : '')+main(x)+(alt(x) ? '<small class="alt">≈ '+alt(x)+'</small>' : '')+'</span>' +
-        '<button type="button" class="btn-ev"><span>'+esc(EV.t("buy"))+'</span></button></div>';
-      var btn = el.querySelector("button"); EV.letterSwap(btn.firstChild, EV.t("buy"));
+        '<span class="buys"><button type="button" class="add-cart" aria-label="'+esc(EV.t("addCart"))+'" title="'+esc(EV.t("addCart"))+'">🛒<b>+</b></button>' +
+        '<button type="button" class="btn-ev"><span>'+esc(EV.t("buy"))+'</span></button></span></div>';
+      var btn = el.querySelector(".btn-ev"); EV.letterSwap(btn.firstChild, EV.t("buy"));
       btn.onclick = function(){ open(x); };
+      el.querySelector(".add-cart").onclick = function(){ addCart(x, this); };
       grid.appendChild(el);
     });
   }
@@ -295,10 +299,65 @@ en:{
     document.getElementById("coCancel").textContent = EV.t(qr ? "back" : "cancel");
     form.querySelector("h3").textContent = EV.t(qr ? "qrH" : "coH");
   }
-  function open(x){
-    cur = x; order = null; msg.hidden = true; msg.innerHTML = "";
-    document.getElementById("coItem").textContent = x.nama;
-    document.getElementById("coPrice").textContent = main(x) + (alt(x) ? "  ·  " + alt(x) : "");
+  /* ---------- keranjang ---------- */
+  var MAXQ = 10, MAXU = 20, basket = null, fab = document.getElementById("cartFab");
+  function byId(id){ for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }
+  function loadCart(){
+    try { return (JSON.parse(localStorage.getItem("evCart") || "[]") || []).filter(function(l){ return byId(l.id) && l.qty > 0; }); }
+    catch(e){ return []; }
+  }
+  var cart = loadCart();
+  function saveCart(){ localStorage.setItem("evCart", JSON.stringify(cart)); renderFab(); }
+  function units(lines){ return lines.reduce(function(a, l){ return a + l.qty; }, 0); }
+  function renderFab(){
+    var n = units(cart); fab.hidden = !n; document.getElementById("cartN").textContent = n;
+  }
+  function addCart(x, btn){
+    var l = cart.filter(function(l){ return l.id === x.id; })[0];
+    if (l) { if (l.qty >= MAXQ || units(cart) >= MAXU) return flash(btn, EV.t("qtyMax")); l.qty++; }
+    else { if (units(cart) >= MAXU) return flash(btn, EV.t("qtyMax")); cart.push({ id: x.id, qty: 1 }); }
+    saveCart(); flash(btn, EV.t("added"));
+    fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump");
+  }
+  function flash(btn, t){
+    var p = document.createElement("span"); p.className = "pop"; p.textContent = t; p.setAttribute("role", "status");
+    btn.parentNode.appendChild(p); setTimeout(function(){ p.remove(); }, 1600);
+  }
+  /* ringkasan keranjang (dipakai QR, WA, dan server) */
+  function summary(lines){
+    var harga = 0, rmv = 0, parts = [];
+    lines.forEach(function(l){ var x = byId(l.id); harga += x.harga * l.qty; rmv += (x.rm || 0) * l.qty; parts.push(x.nama + (l.qty > 1 ? " ×" + l.qty : "")); });
+    var one = lines.length === 1 && lines[0].qty === 1 ? byId(lines[0].id) : null;
+    return { id: lines.map(function(l){ return l.id + "*" + l.qty; }).join(","), nama: parts.join(" + "), harga: harga,
+      rm: Math.round(rmv * 100) / 100, mod: one ? one.mod : "multi", single: !!one,
+      items: lines.map(function(l){ return { item: l.id, qty: l.qty }; }) };
+  }
+  function renderLines(){
+    var box = document.getElementById("coLines"), lines = basket.lines;
+    var h = lines.map(function(l, i){
+      var x = byId(l.id);
+      return '<div class="ln"><span class="ic" style="background:' + esc(x.warna) + '">' + esc(x.ikon) + '</span>' +
+        '<span class="nm"><b>' + esc(x.nama) + '</b><small>' + main(x) + ' ' + esc(EV.t("each")) + '</small></span>' +
+        '<span class="qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="−">−</button><output>' + l.qty + '</output>' +
+        '<button type="button" data-q="' + i + '" data-d="1" aria-label="+"' + (l.qty >= MAXQ || units(lines) >= MAXU ? ' disabled' : '') + '>+</button></span></div>';
+    }).join("");
+    var t = summary(lines), main2 = curSel === "rm" && t.rm ? rm(t.rm) : rp(t.harga), alt2 = curSel === "rm" ? rp(t.harga) : rm(t.rm);
+    h += '<div class="tot"><span>' + esc(EV.t("total")) + '</span><b>' + main2 + '<small>≈ ' + alt2 + '</small></b></div>';
+    box.innerHTML = h;
+  }
+  document.getElementById("coLines").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-q]"); if (!b) return;
+    var l = basket.lines[+b.dataset.q]; l.qty += +b.dataset.d;
+    if (l.qty <= 0) basket.lines.splice(+b.dataset.q, 1);
+    if (basket.mode === "cart") { cart = basket.lines; saveCart(); }
+    if (!basket.lines.length) return close();
+    cur = summary(basket.lines); renderLines();
+  });
+  fab.onclick = function(){ openBasket({ mode: "cart", lines: cart }); };
+  function open(x){ openBasket({ mode: "now", lines: [{ id: x.id, qty: 1 }] }); }
+  function openBasket(b){
+    basket = b; cur = summary(b.lines); msg.hidden = true; msg.innerHTML = "";
+    renderLines();
     setStep(false); nkReset();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     user.focus();
@@ -368,12 +427,15 @@ en:{
   }
   var go = document.getElementById("coGo");
   function showQris(u){
+    cur = summary(basket.lines);
     if (order && order.item === cur.id && order.user === u) return render();
     go.disabled = true; go.textContent = EV.t("wait");
     var finish = function(o){ order = o; order.item = cur.id; order.user = u; go.disabled = false; go.textContent = EV.t("pay"); render(); };
     if (!window.SUPA) return finish(newOrder());
-    SUPA.call("create", { item: cur.id, nick: u, cur: curSel }, 9000).then(function(j){
+    var fromCart = basket.mode === "cart";
+    SUPA.call("create", { items: cur.items, nick: u, cur: curSel }, 9000).then(function(j){
       finish({ id: j.order, amount: j.amount, claim: j.claim, server: true });
+      if (fromCart) { cart = []; saveCart(); }
       try {
         var list = JSON.parse(localStorage.getItem("evOrders") || "[]");
         list.unshift({ id: j.order, claim: j.claim, item: cur.nama, amount: j.amount, at: Date.now() });
@@ -388,7 +450,7 @@ en:{
     order.payload = payload; order.qr = g;
     document.getElementById("qBox").innerHTML = g.svg;
     document.getElementById("qBox").setAttribute("aria-label", "QRIS " + rp(order.amount));
-    document.getElementById("qMerch").textContent = QRIS.merchant;
+    document.getElementById("qMerch").textContent = "Evanthe";
     document.getElementById("qNmid").textContent = "NMID " + QRIS.nmid;
     document.getElementById("qAmt").textContent = rp(order.amount);
     var qRm = document.getElementById("qRm");
@@ -397,7 +459,8 @@ en:{
     document.getElementById("qOrd").textContent = EV.t("qrOrd") + " " + order.id;
     var txt = EV.t("orderTxt").replace("{order}", order.id).replace("{nama}", cur.nama)
       .replace("{harga}", rp(order.amount)).replace("{user}", u) + EV.t("qrWa") +
-      "\n\n" + EV.t("qrCmd") + ": topup kirim " + u + " " + cur.mod + " " + order.id;
+      (cur.single || !order.server ? "\n\n" + EV.t("qrCmd") + ": " + (cur.single ? "topup kirim " + u + " " + cur.mod + " " + order.id :
+        cur.items.map(function(l){ return l.qty + "× " + byId(l.item).mod; }).join(", ")) : "");
     var wa = document.getElementById("qWa"), num = waNum();
     wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
     document.getElementById("qAltWrap").hidden = !num;
@@ -447,14 +510,16 @@ en:{
     x.textAlign = "center"; x.fillStyle = "#2b1a10";
     x.font = "700 40px system-ui, sans-serif"; x.fillText(rp(order.amount), W / 2, W + 40);
     x.font = "500 22px system-ui, sans-serif"; x.fillStyle = "#5a3420";
-    x.fillText(QRIS.merchant + " · " + order.id, W / 2, W + 84);
+    x.fillText("Evanthe · " + order.id, W / 2, W + 84);
     var a = document.createElement("a"); a.download = "qris-evanthe-" + order.id + ".png";
     a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
   };
   EV.onLang(function(){ if (!pay.hidden && order) render(); });
-  EV.onLang(function(){ renderCats(); renderGrid(); renderCur(); });
-  renderCats(); renderGrid(); renderCur();
+  EV.onLang(function(){ renderCats(); renderGrid(); renderCur(); if (basket && pay.hidden && dlg.open) renderLines(); });
+  renderCats(); renderGrid(); renderCur(); renderFab();
+  window.addEventListener("storage", function(e){ if (e.key === "evCart") { cart = loadCart(); renderFab(); } });
 })();
 </script>
+<script src="assets/chat.js?v=1211e"></script>
 </body>
 </html>

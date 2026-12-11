@@ -4,7 +4,7 @@ Website server Evanthe (Bahasa Melayu / Indonesia / English), tema autumn cerah.
 
 | Halaman | Isi |
 |---|---|
-| `index.html` | **Beranda**: pengenalan fitur server dan mod Ziell Skills |
+| `index.html` | **Beranda**: pengenalan fitur server dan mod Evanthe Skills |
 | `tutorial.html` | **Cara masuk**: tutorial download & masuk server, file mod, changelog |
 | `topup.html` | **Top up**: katalog Rex & Battle Pass Premium |
 | `syarat.html`, `refund.html`, `faq.html`, `kontak.html` | Halaman wajib untuk daftar payment gateway |
@@ -28,7 +28,7 @@ Isi persis sama dengan data yang didaftarkan ke payment gateway.
 
 ## Upload file mod
 Taruh file di folder `files/` dengan nama persis:
-- `files/ziellskills.jar` — mod Ziell Skills terbaru
+- `files/ziellskills.jar` — mod Evanthe Skills terbaru
 - `files/farmersdelight.jar` — Farmer's Delight (mod wajib)
 
 Di GitHub: buka folder `files` → **Add file** → **Upload files** → seret file → **Commit changes**.

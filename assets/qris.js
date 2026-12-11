@@ -1,6 +1,6 @@
 /* QRIS Evanthe
    ---------------------------------------------------------------------
-   PAYLOAD = isi QRIS statis fal (ZIELL.CO, GAMING), hasil scan gambar
+   PAYLOAD = isi QRIS statis Evanthe, hasil scan gambar
    img/qris-statis.png. Kalau ganti QRIS, scan gambar barunya lalu tempel
    teksnya di sini.
 

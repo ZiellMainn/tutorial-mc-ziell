@@ -1,7 +1,9 @@
 // Edge function "topup" — pesanan Top up Evanthe (QRIS + bukti bayar + Acc admin)
 // ---------------------------------------------------------------------------
-// Aksi publik  : create, upload_url, submit, status, players
-// Aksi admin   : login, list, approve, reject, vapid, push_sub, push_test
+// Aksi publik  : create, upload_url, submit, status, players, lookup,
+//                chat_start, chat_send, chat_poll
+// Aksi admin   : login, list, approve, reject, vapid, push_sub, push_test,
+//                chat_list, chat_get, chat_reply, chat_close
 // Secrets (isi di dashboard Supabase → Edge Functions → Secrets):
 //   ADMIN_PASS   password halaman admin
 //   PANEL_KEY    API key client Pterodactyl (ptlc_...)
@@ -84,10 +86,18 @@ function panel(path: string, init: RequestInit = {}) {
     headers: { "Authorization": `Bearer ${key}`, "Accept": "application/json", "Content-Type": "application/json", ...(init.headers || {}) },
   });
 }
-async function readCodes(order: string) {
+async function readCodes(): Promise<Record<string, any> | null> {
   const r = await panel("/files/contents?file=" + encodeURIComponent("/world/ziellskills/gacha/codes.json"));
   if (!r.ok) return null;
-  try { const j = JSON.parse(await r.text()); return j[order] || null; } catch { return null; }
+  try { return JSON.parse(await r.text()); } catch { return null; }
+}
+type Unit = { sub: string; mod: string; nama: string; sent?: boolean; pass_code?: string | null };
+function unitsOf(o: Record<string, any>): Unit[] {
+  return (o.units as Unit[]) || [{ sub: o.id, mod: o.product, nama: o.item_name, sent: o.status === "sent", pass_code: o.pass_code }];
+}
+function itemsOf(o: Record<string, any>) {
+  return (o.items as { item: string; nama: string; qty: number; harga: number }[]) ||
+    [{ item: o.item_id, nama: o.item_name, qty: 1, harga: CATALOG[o.item_id]?.harga ?? o.amount }];
 }
 
 /* daftar pemain yang pernah join (usercache.json), di-cache 10 menit */
@@ -152,9 +162,33 @@ async function getOrder(id: string, claim: string) {
   if (!data || !same(data.claim_hash, await sha256(claim))) throw new Fail(404, "not_found");
   return data;
 }
-function publicView(o: Record<string, unknown>) {
-  return { order: o.id, status: o.status, nick: o.nick, item: o.item_name, amount: o.amount, amount_rm: o.amount_rm,
-    note: o.status === "rejected" ? o.note : null, pass_code: o.status === "sent" ? o.pass_code : null };
+function publicView(o: Record<string, any>, full = true) {
+  const v: Record<string, unknown> = { order: o.id, status: o.status, nick: o.nick, item: o.item_name, items: itemsOf(o),
+    amount: o.amount, amount_rm: o.amount_rm, created_at: o.created_at, submitted_at: o.submitted_at, decided_at: o.decided_at };
+  if (full) {
+    v.note = o.status === "rejected" ? o.note : null;
+    v.pass_code = o.status === "sent" ? o.pass_code : null;
+  }
+  return v;
+}
+const MAX_QTY = 10, MAX_UNITS = 20;
+async function chatAuth(id: string, claim: string) {
+  if (!/^CH-[A-Z2-9]{8}$/.test(id || "") || !claim) throw new Fail(404, "not_found");
+  const { data } = await db.from("chats").select("*").eq("id", id).maybeSingle();
+  if (!data || !same(data.claim_hash, await sha256(claim))) throw new Fail(404, "not_found");
+  return data;
+}
+function clean(t: unknown, max = 1000) {
+  const s = String(t ?? "").replace(/[\u0000-\u0008\u000B-\u001F]/g, "").trim().slice(0, max);
+  if (!s) throw new Fail(400, "empty");
+  return s;
+}
+async function chatPush(c: Record<string, any>, text: string, force = false) {
+  // satu notifikasi per chat tiap 3 menit, kecuali pesan pertama
+  if (!force && c.pushed_at && Date.now() - new Date(c.pushed_at).getTime() < 180000) return;
+  await db.from("chats").update({ pushed_at: new Date().toISOString() }).eq("id", c.id);
+  pushAll({ title: "Chat dari " + (c.nick || "pengunjung"), body: text.slice(0, 120), tag: c.id, url: "./#chat-" + c.id })
+    .catch((e) => console.error(e));
 }
 
 /* ---------------- aksi ---------------- */
@@ -162,10 +196,28 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
   switch (a) {
     case "create": {
       await limit(ip, "create", 15, 60);
-      const it = CATALOG[b.item];
       const nick = String(b.nick || "").trim();
-      if (!it) throw new Fail(400, "bad_item");
       if (!/^[A-Za-z0-9_.]{3,16}$/.test(nick)) throw new Fail(400, "bad_nick");
+      // keranjang: items [{item, qty}] (lama: satu item)
+      const raw: { item: string; qty: number }[] = Array.isArray(b.items) ? b.items : [{ item: b.item, qty: 1 }];
+      const merged = new Map<string, number>();
+      for (const r of raw) {
+        const q = Math.floor(Number(r?.qty) || 0);
+        if (!CATALOG[r?.item] || q < 1) throw new Fail(400, "bad_item");
+        merged.set(r.item, (merged.get(r.item) || 0) + q);
+      }
+      if (!merged.size || merged.size > 6) throw new Fail(400, "bad_item");
+      const items = [...merged].map(([item, qty]) => {
+        if (qty > MAX_QTY) throw new Fail(400, "too_many_qty");
+        return { item, nama: CATALOG[item].nama, qty, harga: CATALOG[item].harga };
+      });
+      const nUnits = items.reduce((a, x) => a + x.qty, 0);
+      if (nUnits > MAX_UNITS) throw new Fail(400, "too_many_qty");
+      const total = items.reduce((a, x) => a + x.qty * x.harga, 0);
+      const totalRm = Math.round(items.reduce((a, x) => a + x.qty * CATALOG[x.item].rm, 0) * 100) / 100;
+      const single = items.length === 1 && items[0].qty === 1;
+      const it = single ? CATALOG[items[0].item]
+        : { mod: "multi", nama: items.map((x) => x.nama + (x.qty > 1 ? " ×" + x.qty : "")).join(" + "), harga: total, rm: totalRm };
       const since = new Date(Date.now() - 3 * 864e5).toISOString();
       const { data: used } = await db.from("orders").select("amount")
         .in("status", ["waiting_proof", "pending"]).gte("created_at", since);
@@ -179,9 +231,12 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       const claim = b64u(rand(18));
       for (let i = 0; i < 5; i++) {
         const id = "EV-" + code(6);
+        const units: Unit[] = [];
+        for (const x of items) for (let k = 0; k < x.qty; k++)
+          units.push({ sub: units.length ? "EV-" + code(6) : id, mod: CATALOG[x.item].mod, nama: x.nama, sent: false, pass_code: null });
         const { error } = await db.from("orders").insert({
-          id, claim_hash: await sha256(claim), item_id: b.item, product: it.mod, item_name: it.nama, nick,
-          amount, amount_rm: it.rm, cur: b.cur === "rm" ? "rm" : "idr", ip,
+          id, claim_hash: await sha256(claim), item_id: single ? items[0].item : "multi", product: it.mod, item_name: it.nama, nick,
+          amount, amount_rm: it.rm, cur: b.cur === "rm" ? "rm" : "idr", ip, items, units,
         });
         if (!error) return { order: id, claim, amount, amount_rm: it.rm };
         if (error.code !== "23505") throw new Fail(500, "db");
@@ -216,6 +271,47 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
     }
     case "status":
       return publicView(await getOrder(b.order, b.claim));
+    case "lookup": {
+      // cek pesanan pakai nama Minecraft: tanpa bukti, catatan, atau kode
+      await limit(ip, "lookup", 20, 10);
+      const nick = String(b.nick || "").trim();
+      if (!/^[A-Za-z0-9_.]{3,16}$/.test(nick)) throw new Fail(400, "bad_nick");
+      const since = new Date(Date.now() - 60 * 864e5).toISOString();
+      const { data } = await db.from("orders").select("*").ilike("nick", nick.replace(/_/g, "\\_"))
+        .gte("created_at", since).order("created_at", { ascending: false }).limit(10);
+      return { orders: (data || []).map((o) => publicView(o, false)) };
+    }
+    case "chat_start": {
+      await limit(ip, "chat_start", 6, 60);
+      const text = clean(b.text);
+      const nick = /^[A-Za-z0-9_.]{3,16}$/.test(String(b.nick || "")) ? String(b.nick) : null;
+      const claim = b64u(rand(18));
+      const id = "CH-" + code(8);
+      await db.from("chats").insert({ id, claim_hash: await sha256(claim), nick, ip, admin_unread: 1 });
+      // riwayat dengan bot (maks 6 pasang) supaya admin tahu konteksnya
+      const hist = (Array.isArray(b.history) ? b.history : []).slice(-12)
+        .filter((m: any) => m && (m.from === "user" || m.from === "bot") && typeof m.text === "string")
+        .map((m: any) => ({ chat_id: id, sender: m.from, body: String(m.text).slice(0, 600) }));
+      if (hist.length) await db.from("chat_msgs").insert(hist);
+      await db.from("chat_msgs").insert({ chat_id: id, sender: "user", body: text });
+      chatPush({ id, nick }, text, true);
+      return { chat: id, claim };
+    }
+    case "chat_send": {
+      await limit(ip, "chat_send", 40, 10);
+      const c = await chatAuth(b.chat, b.claim);
+      const text = clean(b.text);
+      await db.from("chat_msgs").insert({ chat_id: c.id, sender: "user", body: text });
+      await db.from("chats").update({ last_at: new Date().toISOString(), admin_unread: (c.admin_unread || 0) + 1, closed: false }).eq("id", c.id);
+      await chatPush(c, text, (c.admin_unread || 0) === 0);
+      return { ok: true };
+    }
+    case "chat_poll": {
+      const c = await chatAuth(b.chat, b.claim);
+      const { data } = await db.from("chat_msgs").select("id, sender, body, at").eq("chat_id", c.id)
+        .gt("id", Number(b.after) || 0).order("id").limit(100);
+      return { msgs: data || [], closed: c.closed };
+    }
     case "players": {
       // saran nama: minimal 2 huruf, maks 6 hasil, supaya daftar pemain tidak bocor semua
       await limit(ip, "players", 80, 10);
@@ -245,37 +341,80 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         const { claim_hash: _c, ip: _i, ...rest } = o;
         return { ...rest, proof };
       }));
-      return { orders: rows, panel: !!Deno.env.get("PANEL_KEY") };
+      const { data: cu } = await db.from("chats").select("admin_unread").gt("admin_unread", 0);
+      return { orders: rows, panel: !!Deno.env.get("PANEL_KEY"), chat_unread: (cu || []).length };
     }
     case "approve": {
       await checkAdmin(b.token);
       const { data: o } = await db.from("orders").select("*").eq("id", b.order).maybeSingle();
       if (!o) throw new Fail(404, "not_found");
       if (o.status === "sent") return { ok: true, already: true, pass_code: o.pass_code };
-      const cmd = `topup kirim ${o.nick} ${o.product} ${o.id}`;
-      const r = await panel("/command", { method: "POST", body: JSON.stringify({ command: cmd }) });
-      if (r.status !== 204) {
-        const t = (await r.text()).slice(0, 300);
-        await db.from("orders").update({ status: "failed", panel_result: `HTTP ${r.status} ${t}` }).eq("id", o.id);
-        throw new Fail(502, r.status === 502 || r.status === 409 ? "server_offline" : "panel_" + r.status);
+      const units = unitsOf(o);
+      const todo = units.filter((u) => !u.sent);
+      const save = (extra: Record<string, unknown>) =>
+        db.from("orders").update({ units: o.units ? units : null, ...extra }).eq("id", o.id);
+      // kirim satu command per unit; mod idempoten per nomor (sub), jadi aman diulang
+      for (const u of todo) {
+        const r = await panel("/command", { method: "POST", body: JSON.stringify({ command: `topup kirim ${o.nick} ${u.mod} ${u.sub}` }) });
+        if (r.status !== 204) {
+          const t = (await r.text()).slice(0, 300);
+          await save({ status: "failed", panel_result: `HTTP ${r.status} ${t}` });
+          throw new Fail(502, r.status === 502 || r.status === 409 ? "server_offline" : "panel_" + r.status);
+        }
+        if (todo.length > 1) await new Promise((res) => setTimeout(res, 250));
       }
-      let entry = null;
-      for (let i = 0; i < 6 && !entry; i++) { await new Promise((res) => setTimeout(res, 1500)); entry = await readCodes(o.id); }
-      if (!entry) {
-        await db.from("orders").update({ status: "failed",
-          panel_result: "Server menerima command, tapi mod belum mencatat order ini. Pastikan mod 1.1.4 sudah terpasang, lalu coba lagi." }).eq("id", o.id);
+      for (let i = 0; i < 6 && units.some((u) => !u.sent); i++) {
+        await new Promise((res) => setTimeout(res, 1500));
+        const codes = await readCodes();
+        if (!codes) continue;
+        for (const u of units) if (!u.sent && codes[u.sub]) { u.sent = true; u.pass_code = codes[u.sub].passCode || null; }
+      }
+      const left = units.filter((u) => !u.sent).length;
+      if (left) {
+        await save({ status: "failed", panel_result: `Server menerima command, tapi mod belum mencatat ${left} dari ${units.length} item. ` +
+          "Pastikan mod 1.1.4 terpasang, lalu tekan Coba lagi (item yang sudah masuk tidak dikirim dua kali)." });
         throw new Fail(502, "not_confirmed");
       }
-      const pass_code = entry.passCode || null;
-      await db.from("orders").update({
-        status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: `codes.json: ${entry.status}`,
-      }).eq("id", o.id);
-      return { ok: true, entry, pass_code, cmd };
+      const pass_code = units.map((u) => u.pass_code).filter(Boolean).join(", ") || null;
+      await save({ status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: `${units.length} item tercatat di codes.json` });
+      return { ok: true, pass_code, units: units.length };
     }
     case "reject": {
       await checkAdmin(b.token);
       await db.from("orders").update({ status: "rejected", note: String(b.note || "").slice(0, 200), decided_at: new Date().toISOString() })
         .eq("id", b.order);
+      return { ok: true };
+    }
+    case "chat_list": {
+      await checkAdmin(b.token);
+      const { data } = await db.from("chats").select("id, nick, created_at, last_at, admin_unread, closed")
+        .order("last_at", { ascending: false }).limit(50);
+      const rows = await Promise.all((data || []).map(async (c) => {
+        const { data: m } = await db.from("chat_msgs").select("sender, body").eq("chat_id", c.id).order("id", { ascending: false }).limit(1);
+        return { ...c, last: m?.[0] || null };
+      }));
+      return { chats: rows };
+    }
+    case "chat_get": {
+      await checkAdmin(b.token);
+      const { data: c } = await db.from("chats").select("id, nick, created_at, closed").eq("id", b.chat).maybeSingle();
+      if (!c) throw new Fail(404, "not_found");
+      const { data } = await db.from("chat_msgs").select("id, sender, body, at").eq("chat_id", c.id).order("id").limit(300);
+      await db.from("chats").update({ admin_unread: 0 }).eq("id", c.id);
+      return { chat: c, msgs: data || [] };
+    }
+    case "chat_reply": {
+      await checkAdmin(b.token);
+      const text = clean(b.text);
+      const { data: c } = await db.from("chats").select("id").eq("id", b.chat).maybeSingle();
+      if (!c) throw new Fail(404, "not_found");
+      await db.from("chat_msgs").insert({ chat_id: c.id, sender: "admin", body: text });
+      await db.from("chats").update({ last_at: new Date().toISOString(), admin_unread: 0, pushed_at: null, closed: false }).eq("id", c.id);
+      return { ok: true };
+    }
+    case "chat_close": {
+      await checkAdmin(b.token);
+      await db.from("chats").update({ closed: true, admin_unread: 0 }).eq("id", b.chat);
       return { ok: true };
     }
     case "vapid": {

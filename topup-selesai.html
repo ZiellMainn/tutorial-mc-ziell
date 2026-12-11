@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Status pesanan · Evanthe</title>
+<title>Cek pesanan · Evanthe</title>
 <meta name="description" content="Cek status pesanan Top up Evanthe.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Evanthe">
@@ -14,19 +14,19 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fffaf2">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211d">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211e">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211d">
+<link rel="stylesheet" href="assets/site.css?v=1211e">
 </head>
 <body class="ev">
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211d" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1211e" alt="">Evanthe</a>
     <div class="links">
       <a href="./"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
@@ -41,19 +41,36 @@
 <div class="page">
 <header class="doc-hero wrap">
   <div class="kicker">Top up</div>
-  <h1 class="h-big" id="st-h">Mengecek <em>pembayaran</em>…</h1>
-  <p class="lead" id="st-p">Tunggu sebentar, halaman ini diperbarui sendiri.</p>
+  <h1 class="h-big" id="st-h">Cek <em>pesanan</em></h1>
+  <p class="lead" id="st-p">Lihat posisi pesananmu, dari bayar sampai hadiah masuk ke akun.</p>
 </header>
 <main class="wrap" style="padding:30px 24px 60px">
   <div class="prose">
     <div class="box st-card" id="st-box" hidden>
       <p class="st-row"><span>No. order</span><b id="st-ref"></b></p>
-      <p class="st-row"><span>Paket</span><b id="st-item"></b></p>
       <p class="st-row"><span>Nama Minecraft</span><b id="st-user"></b></p>
-      <p class="st-row"><span>Nominal</span><b id="st-amt"></b></p>
+      <div class="st-items" id="st-items"></div>
+      <p class="st-row"><span>Total bayar</span><b id="st-amt"></b></p>
+      <ol class="tl" id="st-tl"></ol>
       <div id="st-extra"></div>
     </div>
-    <p class="legal-note">Simpan halaman ini (bookmark) untuk cek status lagi. Ada masalah? <a href="kontak.html">Hubungi kami</a> dan sebutkan nomor order.</p>
+
+    <section class="cek" id="cek" aria-labelledby="cek-h">
+      <h2 id="cek-h">Cek pakai nama Minecraft</h2>
+      <p class="legal-note" style="margin-top:0">Ketik nama Minecraft yang dipakai waktu beli. Muncul pesanan 60 hari terakhir.</p>
+      <form id="cekForm" class="cek-form">
+        <input id="cekNick" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: Steve_123" aria-label="Nama Minecraft">
+        <button class="btn-ev hot" type="submit" id="cekGo">Cek</button>
+      </form>
+      <div id="cekOut" aria-live="polite"></div>
+    </section>
+
+    <section class="cek" id="mine" hidden>
+      <h2>Pesanan dari perangkat ini</h2>
+      <div id="mineList"></div>
+    </section>
+
+    <p class="legal-note">Ada masalah? Tekan <b>Live Chat</b> di pojok kanan bawah, atau <a href="kontak.html">hubungi kami</a> dan sebutkan nomor order.</p>
   </div>
 </main>
 </div><!-- /page -->
@@ -76,38 +93,64 @@
     <ul>
       <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
       <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
-      <li><a href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/latest" target="_blank" rel="noopener">Ziell Skills ↗</a></li>
     </ul>
   </div>
   <div class="big" aria-hidden="true">evanthe</div>
 </footer>
 
-<script src="assets/supa.js?v=1211d"></script>
+<script src="assets/supa.js?v=1211e"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search), id = q.get("o") || "", claim = q.get("c") || "", tries = 0;
   var $ = function(x){ return document.getElementById(x); };
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function when(t){ return t ? new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""; }
   function show(h, p){ $("st-h").innerHTML = h; $("st-p").textContent = p; }
+  /* timeline vertikal: done / now / todo / bad */
+  function timeline(o){
+    var st = o.status, s = [];
+    s.push({ k: "done", t: "Pesanan dibuat", d: "Nominal unik dan QRIS disiapkan.", at: o.created_at });
+    if (st === "waiting_proof") s.push({ k: "now", t: "Menunggu bukti bayar", d: "Bayar sesuai nominal, lalu upload screenshot bukti bayar." });
+    else s.push({ k: "done", t: "Bukti bayar dikirim", d: "Bukti bayar sudah diterima.", at: o.submitted_at });
+    if (st === "pending" || st === "failed") s.push({ k: "now", t: "Dicek admin", d: "Admin mencocokkan pembayaranmu. Paling lambat 1 × 24 jam." });
+    else if (st === "waiting_proof") s.push({ k: "todo", t: "Dicek admin" });
+    else s.push({ k: "done", t: "Dicek admin", at: o.decided_at });
+    if (st === "sent") s.push({ k: "done end", t: "Dikirim ke akun " + o.nick, d: "Hadiah masuk saat kamu online di server.", at: o.decided_at });
+    else if (st === "rejected") s.push({ k: "bad", t: "Pesanan ditolak", d: "Pembayaran tidak bisa dicocokkan.", at: o.decided_at });
+    else s.push({ k: "todo", t: "Dikirim ke akun " + o.nick });
+    return s.map(function(x){
+      return '<li class="' + x.k + '"><span class="dot" aria-hidden="true"></span><div><b>' + esc(x.t) + '</b>' +
+        (x.at ? '<time>' + esc(when(x.at)) + '</time>' : '') + (x.d && x.k !== "todo" ? '<p>' + esc(x.d) + '</p>' : '') + '</div></li>';
+    }).join("");
+  }
+  function itemsHtml(o){
+    return (o.items || [{ nama: o.item, qty: 1 }]).map(function(x){
+      return '<p class="st-row"><span>' + esc(x.nama) + '</span><b>× ' + esc(x.qty) + '</b></p>';
+    }).join("");
+  }
+  var LBL = { waiting_proof: "Menunggu bukti", pending: "Dicek admin", failed: "Dicek admin", sent: "Terkirim", rejected: "Ditolak" };
   function poll(){
-    if (!/^EV-[A-Z2-9]{6}$/.test(id) || !claim) return show("Pesanan <em>tidak ditemukan</em>", "Link ini tidak lengkap. Buka lagi dari halaman Top up, atau hubungi admin.");
+    if (!id) return;
+    if (!/^EV-[A-Z2-9]{6}$/.test(id) || !claim) return show("Pesanan <em>tidak ditemukan</em>", "Link ini tidak lengkap. Cek pakai nama Minecraft di bawah.");
     SUPA.call("status", { order: id, claim: claim }).then(function(o){
-      $("st-box").hidden = false; $("st-ref").textContent = o.order; $("st-item").textContent = o.item;
-      $("st-user").textContent = o.nick; $("st-amt").textContent = "Rp" + Number(o.amount).toLocaleString("id-ID");
+      $("st-box").hidden = false; $("st-ref").textContent = o.order; $("st-user").textContent = o.nick;
+      $("st-items").innerHTML = itemsHtml(o); $("st-amt").textContent = rp(o.amount);
+      $("st-tl").innerHTML = timeline(o);
       var ex = "", again = true;
       if (o.status === "waiting_proof") {
         show("Menunggu <em>bukti bayar</em>", "Pesanan sudah dibuat, tapi bukti bayarnya belum diupload.");
-        ex = '<p><a class="btn-ev hot" href="topup.html">Kembali ke Top up</a></p>';
+        ex = '<p><a class="btn-ev hot" style="color:#fff" href="topup.html">Kembali ke Top up</a></p>';
       } else if (o.status === "pending" || o.status === "failed") {
-        show("Bukti <em>diterima</em> ✓", "Admin lagi mengecek pembayaranmu. Paling lambat 1 × 24 jam, biasanya lebih cepat. Halaman ini berubah sendiri.");
+        show("Bukti <em>diterima</em> ✓", "Admin lagi mengecek pembayaranmu. Halaman ini berubah sendiri.");
       } else if (o.status === "sent") {
         again = false;
         show("Pesanan <em>dikirim</em> ✽", "Terima kasih sudah mendukung Evanthe!");
-        ex = "<p>Masuk ke server Evanthe. Hadiahnya langsung masuk ke akun <b>" + esc(o.nick) + "</b>. Kalau kamu sedang offline, hadiah diterima saat kamu join.</p>";
-        if (o.pass_code) ex += '<p>Battle Pass Premium-mu masih aktif, jadi bagian Pass diganti jadi kode. Simpan atau berikan ke teman:</p><p><code class="st-code">' + esc(o.pass_code) + '</code></p><p>Pakai dengan <code>/pass redeem ' + esc(o.pass_code) + '</code></p>';
+        if (o.pass_code) ex += '<p>Battle Pass Premium-mu sudah aktif, jadi Pass diganti jadi kode. Simpan atau berikan ke teman:</p><p><code class="st-code">' +
+          esc(o.pass_code) + '</code></p><p>Pakai dengan <code>/pass redeem &lt;kode&gt;</code></p>';
       } else if (o.status === "rejected") {
         again = false;
-        show("Pesanan <em>ditolak</em>", "Pembayaran tidak bisa dicocokkan. Hubungi admin kalau kamu merasa sudah bayar.");
+        show("Pesanan <em>ditolak</em>", "Hubungi admin lewat Live Chat kalau kamu merasa sudah bayar.");
         if (o.note) ex = "<p>Catatan admin: " + esc(o.note) + "</p>";
       }
       $("st-extra").innerHTML = ex;
@@ -118,9 +161,45 @@
     });
   }
   poll();
+
+  /* ---------- cek pakai nama ---------- */
+  var mine = {};
+  try { JSON.parse(localStorage.getItem("evOrders") || "[]").forEach(function(x){ mine[x.id] = x; }); } catch(e){}
+  $("cekForm").onsubmit = function(e){
+    e.preventDefault();
+    var nick = $("cekNick").value.trim(), out = $("cekOut"), go = $("cekGo");
+    go.disabled = true; go.textContent = "Mencari…"; out.innerHTML = "";
+    SUPA.call("lookup", { nick: nick }, 12000).then(function(j){
+      var list = j.orders || [];
+      if (!list.length) { out.innerHTML = '<p class="cek-empty">Belum ada pesanan atas nama <b>' + esc(nick) + '</b> dalam 60 hari terakhir.</p>'; return; }
+      out.innerHTML = list.map(function(o){
+        var m = mine[o.order];
+        return '<details class="oc"' + (list.length === 1 ? ' open' : '') + '><summary><span class="oid">' + esc(o.order) + '</span>' +
+          '<span class="ochip s-' + esc(o.status) + '">' + esc(LBL[o.status] || o.status) + '</span>' +
+          '<span class="osum">' + esc(o.item) + ' · ' + rp(o.amount) + '<small>' + esc(when(o.created_at)) + '</small></span></summary>' +
+          '<ol class="tl">' + timeline(o) + '</ol>' +
+          (m ? '<p><a href="topup-selesai.html?o=' + encodeURIComponent(m.id) + '&c=' + encodeURIComponent(m.claim) + '">Buka detail lengkap →</a></p>' : '') +
+          '</details>';
+      }).join("");
+    }).catch(function(e){
+      out.innerHTML = '<p class="cek-empty">' + (e.status === 429 ? "Terlalu sering mencari. Coba lagi 10 menit lagi." :
+        e.status === 400 ? "Nama Minecraft tidak valid (3–16 huruf, angka, _ atau .)." : "Gagal terhubung. Coba lagi sebentar.") + '</p>';
+    }).then(function(){ go.disabled = false; go.textContent = "Cek"; });
+  };
+  var ids = Object.keys(mine);
+  if (ids.length && !id) {
+    $("mine").hidden = false;
+    $("mineList").innerHTML = ids.slice(0, 8).map(function(k){
+      var m = mine[k];
+      return '<a class="mine" href="topup-selesai.html?o=' + encodeURIComponent(m.id) + '&c=' + encodeURIComponent(m.claim) + '"><span class="oid">' + esc(m.id) +
+        '</span><span>' + esc(m.item) + '</span><b>' + rp(m.amount) + '</b></a>';
+    }).join("");
+  }
+  if (id) { $("cek").querySelector("h2").textContent = "Cek pesanan lain"; }
 })();
 </script>
-<script src="assets/kontak.js?v=1211d"></script>
-<script src="assets/fx.js?v=1211d"></script>
+<script src="assets/chat.js?v=1211e"></script>
+<script src="assets/kontak.js?v=1211e"></script>
+<script src="assets/fx.js?v=1211e"></script>
 </body>
 </html>

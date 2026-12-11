@@ -18,13 +18,13 @@
 <meta name="twitter:image" content="https://evanthe.my.id/img/og.png">
 <meta name="theme-color" content="#fffaf2">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211d">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211e">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211d">
+<link rel="stylesheet" href="assets/site.css?v=1211e">
 <style>
 /* ===== Warna dan huruf ===== */
 :root{
@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--line)}
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211d" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1211e" alt="">Evanthe</a>
     <div class="links">
       <a href="./"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html" aria-current="page"><span data-t="tut" data-ls>Cara masuk</span></a>
@@ -388,8 +388,8 @@ footer{border-top:1px solid var(--line)}
         <div class="pop files" data-stage="3" hidden style="left:150px;top:90px;width:230px">
           <div class="lbl">mods</div>
           <div><span class="jar"></span>fabric-api.jar</div>
-          <div id="cf5-old" data-done="gone"><span class="jar"></span>ziellskills-old.jar</div>
-          <div data-stage="4" hidden><span class="jar"></span><b>ziellskills.jar</b> ✓</div>
+          <div id="cf5-old" data-done="gone"><span class="jar"></span>evanthe-skills-lama.jar</div>
+          <div data-stage="4" hidden><span class="jar"></span><b>evanthe-skills.jar</b> ✓</div>
           <div data-stage="4" hidden><span class="jar"></span><b>farmersdelight.jar</b> ✓</div>
         </div>
       </div>
@@ -518,7 +518,7 @@ footer{border-top:1px solid var(--line)}
   <ul>
     <li><b>Fabric API</b>: <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">modrinth.com/mod/fabric-api</a></li>
     <li><b>Simple Voice Chat</b>: <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">modrinth.com/plugin/simple-voice-chat</a></li>
-    <li><b>Ziell Skills</b>: <a data-file-link="ziellskills" href="files/ziellskills.jar" download data-i="fromHere"></a></li>
+    <li><b>Evanthe Skills</b>: <a data-file-link="ziellskills" href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.4/ziellskills-1.1.4.jar" download data-i="fromHere"></a></li>
     <li><b>Farmer's Delight</b>: <a data-file-link="farmersdelight" href="files/farmersdelight.jar" download data-i="fromHere"></a></li>
   </ul>
   <div class="note" data-i="m4n"></div>
@@ -641,15 +641,17 @@ footer{border-top:1px solid var(--line)}
 var FILES = [
   {
     id: "ziellskills",
-    nama: "Ziell Skills (.jar)",
+    nama: "Evanthe Skills (.jar)",
     fungsi: {
       ms: "Mod server ini versi terbaharu. Letak dalam folder mods, gantikan yang lama.",
       id: "Mod server ini versi terbaru. Taruh di folder mods, ganti yang lama.",
       en: "This server's mod, newest version. Put it in the mods folder and remove the old one."
     },
     untuk: "keduanya",
-    versi: "1.0.95",
-    url: "files/ziellskills.jar"
+    versi: "1.1.4",
+    // diambil dari GitHub Releases; saat halaman dibuka, link & versi otomatis diganti ke rilis terbaru
+    url: "https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.4/ziellskills-1.1.4.jar",
+    latest: "ZiellMainn/tutorial-mc-ziell"
   },
   {
     id: "farmersdelight",
@@ -731,20 +733,20 @@ ms: {
   cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, muat turun untuk Windows, jalankan fail itu dan ikut pemasangan sehingga selesai. Kemudian buka CurseForge.",
   cf2c:"Pada skrin utama, klik <b>Minecraft</b>.",
   cf3h:"Muat turun fail mod dari laman ini",
-  cf3p:"Di bahagian <a href=\"#files\">Fail yang diperlukan</a>, muat turun <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan sebagai .jar, jangan buka.",
+  cf3p:"Di bahagian <a href=\"#files\">Fail yang diperlukan</a>, muat turun <b>Evanthe Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan sebagai .jar, jangan buka.",
   cf4h:"Buat profil Fabric 26.3 di CurseForge",
   cf4p:"Klik <b>Create Custom Profile</b>, beri nama (contoh: Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaharu), kemudian <b>Create</b>. Selepas itu buka profil, klik <b>Add Content</b>, cari dan pasang <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
   cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
   cf4n:"Nama butang mungkin sedikit berbeza mengikut versi aplikasi. Farmer's Delight perlukan Fabric Loader <b>0.19.5</b> atau lebih baharu, jadi pilih versi Fabric terbaharu.",
-  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
+  cf5h:"Masukkan Evanthe Skills dan Farmer's Delight",
   cf5p:"Letak kedua-dua fail .jar tadi ke dalam folder mods profil:",
   cf5a:"Klik nama profil yang baru dibuat.",
   cf5b:"Klik ikon <b>⋮</b> di sebelah butang Play, pilih <b>Open Folder</b>.",
   cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"Kalau ada fail <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>padam</b> dahulu.",
-  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke dalam folder <b>mods</b>.",
+  cf5d:"Kalau ada fail <code>skills</code> atau <code>farmersdelight</code> versi lama, <b>padam</b> dahulu.",
+  cf5e:"Seret <b>file mod Evanthe Skills</b> dan <b>farmersdelight.jar</b> ke dalam folder <b>mods</b>.",
   cf5cap:"⋮ → Open Folder → mods → masukkan kedua-dua fail.",
-  cf5w:"Pastikan hanya ada <b>satu</b> fail <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> dalam folder mods.",
+  cf5w:"Pastikan hanya ada <b>satu</b> fail <code>skills</code> dan <b>satu</b> <code>farmersdelight</code> dalam folder mods.",
   cf6h:"Tetapkan RAM (disyorkan)",
   cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Tetapkan sekitar <b>4096 MB</b> (4 GB), atau lebih kalau komputer anda ada RAM yang besar.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -801,20 +803,20 @@ ms: {
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Kedua-duanya",
   download:"Muat turun", notYet:"Belum tersedia",
   filesNote:"Fabric API dan Simple Voice Chat dipasang melalui CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari laman ini.",
-  updH:"Cara kemas kini Ziell Skills",
+  updH:"Cara kemas kini Evanthe Skills",
   updLead:"Bila admin umumkan versi baharu (di bawah dan di Discord), ikut langkah ini.",
   upd1:"Baca <a href=\"#changelog\">changelog</a>: kemas kini untuk <b>Klien</b> sahaja atau <b>Server + klien</b>.",
   upd2:"<b>Tutup Minecraft</b> sepenuhnya.",
-  upd3:"Muat turun fail Ziell Skills terbaharu dari <a href=\"#files\">Fail yang diperlukan</a>.",
+  upd3:"Muat turun fail Evanthe Skills terbaharu dari <a href=\"#files\">Fail yang diperlukan</a>.",
   upd4:"Buka folder mods: CurseForge → profil → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Padam</b> fail <code>ziellskills</code> lama, masukkan yang baharu. Mesti tinggal <b>satu</b> sahaja.",
-  upd6:"Buka permainan. Semak versi di <b>Mod Menu</b> → Ziell Skills.",
+  upd5:"<b>Padam</b> fail <code>skills</code> lama, masukkan yang baharu. Mesti tinggal <b>satu</b> sahaja.",
+  upd6:"Buka permainan. Semak versi di <b>Mod Menu</b> → Evanthe Skills.",
   updN1:"<b>Klien sahaja</b>: server tidak perlu dikemas kini, terus main. <b>Server + klien</b>: tunggu admin restart server dahulu.",
   updN2:"Kalau <b>Farmer's Delight</b> dikemas kini, ganti failnya dengan cara yang sama.",
-  clH:"Changelog Ziell Skills", clClient:"Klien sahaja", clServer:"Server + klien",
+  clH:"Changelog Evanthe Skills", clClient:"Klien sahaja", clServer:"Server + klien",
   helpH:"Kalau ada masalah",
   h1q:"Tidak boleh join / “Incompatible mod” / versi tidak sepadan",
-  h1a:"Pastikan profil guna <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan hanya ada satu fail <code>ziellskills</code> dalam folder mods. Kalau ralat menyebut mod tertentu (contohnya farmersdelight), mod itu mesti dipasang dengan versi yang sama seperti di server.",
+  h1a:"Pastikan profil guna <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan hanya ada satu fail <code>skills</code> dalam folder mods. Kalau ralat menyebut mod tertentu (contohnya farmersdelight), mod itu mesti dipasang dengan versi yang sama seperti di server.",
   h2q:"Permainan tiba-tiba tutup atau crash",
   h2a:"Naikkan RAM (langkah RAM di atas). Kalau masih crash, hantar fail <code>logs/latest.log</code> dari folder profil kepada admin.",
   h3q:"“Can’t connect to server” di Bedrock",
@@ -840,20 +842,20 @@ id: {
   cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download untuk Windows, jalankan file-nya dan ikuti instalasi sampai selesai. Lalu buka CurseForge.",
   cf2c:"Di layar utama, klik <b>Minecraft</b>.",
   cf3h:"Download file mod dari halaman ini",
-  cf3p:"Di bagian <a href=\"#files\">File yang dibutuhkan</a>, download <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan tetap .jar, jangan dibuka.",
+  cf3p:"Di bagian <a href=\"#files\">File yang dibutuhkan</a>, download <b>Evanthe Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan tetap .jar, jangan dibuka.",
   cf4h:"Buat profil Fabric 26.3 di CurseForge",
   cf4p:"Klik <b>Create Custom Profile</b>, kasih nama (misalnya Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaru), lalu <b>Create</b>. Setelah itu buka profilnya, klik <b>Add Content</b>, cari dan install <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
   cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
   cf4n:"Nama tombol bisa sedikit beda tergantung versi aplikasinya. Farmer's Delight butuh Fabric Loader <b>0.19.5</b> atau lebih baru, jadi pilih versi Fabric terbaru.",
-  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
+  cf5h:"Masukkan Evanthe Skills dan Farmer's Delight",
   cf5p:"Taruh kedua file .jar tadi ke folder mods profil:",
   cf5a:"Klik nama profil yang baru dibuat.",
   cf5b:"Klik ikon <b>⋮</b> di sebelah tombol Play, pilih <b>Open Folder</b>.",
   cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"Kalau ada file <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>hapus</b> dulu.",
-  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke folder <b>mods</b>.",
+  cf5d:"Kalau ada file <code>skills</code> atau <code>farmersdelight</code> versi lama, <b>hapus</b> dulu.",
+  cf5e:"Seret <b>file mod Evanthe Skills</b> dan <b>farmersdelight.jar</b> ke folder <b>mods</b>.",
   cf5cap:"⋮ → Open Folder → mods → masukkan kedua file.",
-  cf5w:"Pastikan cuma ada <b>satu</b> file <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> di folder mods.",
+  cf5w:"Pastikan cuma ada <b>satu</b> file <code>skills</code> dan <b>satu</b> <code>farmersdelight</code> di folder mods.",
   cf6h:"Atur RAM (disarankan)",
   cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Atur sekitar <b>4096 MB</b> (4 GB), atau lebih kalau RAM komputermu besar.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -910,20 +912,20 @@ id: {
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Keduanya",
   download:"Download", notYet:"Belum tersedia",
   filesNote:"Fabric API dan Simple Voice Chat dipasang lewat CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari halaman ini.",
-  updH:"Cara update Ziell Skills",
+  updH:"Cara update Evanthe Skills",
   updLead:"Kalau admin mengumumkan versi baru (di bawah dan di Discord), ikuti langkah ini.",
   upd1:"Baca <a href=\"#changelog\">changelog</a>: update untuk <b>Client</b> saja atau <b>Server + client</b>.",
   upd2:"<b>Tutup Minecraft</b> sepenuhnya.",
-  upd3:"Download file Ziell Skills terbaru dari <a href=\"#files\">File yang dibutuhkan</a>.",
+  upd3:"Download file Evanthe Skills terbaru dari <a href=\"#files\">File yang dibutuhkan</a>.",
   upd4:"Buka folder mods: CurseForge → profil → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Hapus</b> file <code>ziellskills</code> yang lama, masukkan yang baru. Harus tinggal <b>satu</b>.",
-  upd6:"Buka game. Cek versinya di <b>Mod Menu</b> → Ziell Skills.",
+  upd5:"<b>Hapus</b> file <code>skills</code> yang lama, masukkan yang baru. Harus tinggal <b>satu</b>.",
+  upd6:"Buka game. Cek versinya di <b>Mod Menu</b> → Evanthe Skills.",
   updN1:"<b>Client saja</b>: server nggak perlu di-update, langsung main. <b>Server + client</b>: tunggu admin restart server dulu.",
   updN2:"Kalau <b>Farmer's Delight</b> di-update, ganti file-nya dengan cara yang sama.",
-  clH:"Changelog Ziell Skills", clClient:"Client saja", clServer:"Server + client",
+  clH:"Changelog Evanthe Skills", clClient:"Client saja", clServer:"Server + client",
   helpH:"Kalau ada masalah",
   h1q:"Nggak bisa join / “Incompatible mod” / versi nggak cocok",
-  h1a:"Pastikan profil pakai <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan cuma ada satu file <code>ziellskills</code> di folder mods. Kalau error menyebut mod tertentu (misalnya farmersdelight), mod itu harus dipasang dengan versi yang sama seperti di server.",
+  h1a:"Pastikan profil pakai <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan cuma ada satu file <code>skills</code> di folder mods. Kalau error menyebut mod tertentu (misalnya farmersdelight), mod itu harus dipasang dengan versi yang sama seperti di server.",
   h2q:"Game tiba-tiba tertutup atau crash",
   h2a:"Naikkan RAM (langkah RAM di atas). Kalau masih crash, kirim file <code>logs/latest.log</code> dari folder profil ke admin.",
   h3q:"“Can’t connect to server” di Bedrock",
@@ -949,20 +951,20 @@ en: {
   cf2p:"Go to <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download it for Windows, run the file and finish the setup. Then open CurseForge.",
   cf2c:"On the home screen, click <b>Minecraft</b>.",
   cf3h:"Download the mod files from this page",
-  cf3p:"In <a href=\"#files\">Files you need</a>, download <b>Ziell Skills (.jar)</b> and <b>Farmer's Delight (.jar)</b>. Keep them as .jar files, don't open them.",
+  cf3p:"In <a href=\"#files\">Files you need</a>, download <b>Evanthe Skills (.jar)</b> and <b>Farmer's Delight (.jar)</b>. Keep them as .jar files, don't open them.",
   cf4h:"Create a Fabric 26.3 profile in CurseForge",
   cf4p:"Click <b>Create Custom Profile</b>, give it a name (for example Evanthe), choose <b>Game Version 26.3</b> and <b>Modloader Fabric</b> (latest), then <b>Create</b>. Then open the profile, click <b>Add Content</b>, and search for and install <b>Fabric API</b> and <b>Simple Voice Chat</b>.",
   cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
   cf4n:"Button names can differ a little between app versions. Farmer's Delight needs Fabric Loader <b>0.19.5</b> or newer, so pick the latest Fabric version.",
-  cf5h:"Add Ziell Skills and Farmer's Delight",
+  cf5h:"Add Evanthe Skills and Farmer's Delight",
   cf5p:"Put both .jar files into the profile's mods folder:",
   cf5a:"Click the name of the profile you just made.",
   cf5b:"Click the <b>⋮</b> icon next to Play and choose <b>Open Folder</b>.",
   cf5c2:"Open the <b>mods</b> folder.",
-  cf5d:"If there is an older <code>ziellskills</code> or <code>farmersdelight</code> file, <b>delete</b> it first.",
-  cf5e:"Drag <b>ziellskills.jar</b> and <b>farmersdelight.jar</b> into the <b>mods</b> folder.",
+  cf5d:"If there is an older <code>skills</code> or <code>farmersdelight</code> file, <b>delete</b> it first.",
+  cf5e:"Drag <b>the Evanthe Skills mod file</b> and <b>farmersdelight.jar</b> into the <b>mods</b> folder.",
   cf5cap:"⋮ → Open Folder → mods → add both files.",
-  cf5w:"Make sure there is only <b>one</b> <code>ziellskills</code> and <b>one</b> <code>farmersdelight</code> file in the mods folder.",
+  cf5w:"Make sure there is only <b>one</b> <code>skills</code> and <b>one</b> <code>farmersdelight</code> file in the mods folder.",
   cf6h:"Set the RAM (recommended)",
   cf6p:"Click <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Set it to about <b>4096 MB</b> (4 GB), or more if your computer has plenty of RAM.",
   cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
@@ -1019,20 +1021,20 @@ en: {
   forEasy:"CurseForge", forMan:"Manual", forBoth:"Both",
   download:"Download", notYet:"Not uploaded yet",
   filesNote:"Fabric API and Simple Voice Chat come from CurseForge (<b>Add Content</b>) or Modrinth, not from this page.",
-  updH:"Updating Ziell Skills",
+  updH:"Updating Evanthe Skills",
   updLead:"When an admin announces a new version (below and on Discord), follow these steps.",
   upd1:"Read the <a href=\"#changelog\">changelog</a>: is the update <b>Client only</b> or <b>Server + client</b>?",
   upd2:"<b>Close Minecraft</b> completely.",
-  upd3:"Download the newest Ziell Skills file from <a href=\"#files\">Files you need</a>.",
+  upd3:"Download the newest Evanthe Skills file from <a href=\"#files\">Files you need</a>.",
   upd4:"Open the mods folder: CurseForge → profile → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Delete</b> the old <code>ziellskills</code> file and add the new one. There must be only <b>one</b>.",
-  upd6:"Start the game. Check the version in <b>Mod Menu</b> → Ziell Skills.",
+  upd5:"<b>Delete</b> the old <code>skills</code> file and add the new one. There must be only <b>one</b>.",
+  upd6:"Start the game. Check the version in <b>Mod Menu</b> → Evanthe Skills.",
   updN1:"<b>Client only</b>: the server doesn't change, just play. <b>Server + client</b>: wait for the admin to restart the server first.",
   updN2:"If <b>Farmer's Delight</b> is updated, swap its file the same way.",
-  clH:"Ziell Skills changelog", clClient:"Client only", clServer:"Server + client",
+  clH:"Evanthe Skills changelog", clClient:"Client only", clServer:"Server + client",
   helpH:"If something goes wrong",
   h1q:"Can't join / “Incompatible mod” / version mismatch",
-  h1a:"Make sure the profile uses <b>Minecraft 26.3</b> and <b>Fabric</b>, with only one <code>ziellskills</code> file in mods. If the error names a mod (like farmersdelight), install that mod in the same version as the server.",
+  h1a:"Make sure the profile uses <b>Minecraft 26.3</b> and <b>Fabric</b>, with only one <code>skills</code> file in mods. If the error names a mod (like farmersdelight), install that mod in the same version as the server.",
   h2q:"The game closes or crashes",
   h2a:"Give it more RAM (see the RAM step). If it still crashes, send <code>logs/latest.log</code> from the profile folder to an admin.",
   h3q:"“Can’t connect to server” on Bedrock",
@@ -1086,6 +1088,18 @@ en: {
   }
   if(location.protocol.indexOf('http')===0&&window.fetch){
     FILES.forEach(function(f){
+      if(f.latest){
+        /* rilis terbaru dari GitHub (jar mod skills terbaru) */
+        fetch('https://api.github.com/repos/'+f.latest+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+          .then(function(r){return r.ok?r.json():null;}).then(function(j){
+            if(!j||!j.assets)return;
+            var a=j.assets.filter(function(x){return /skills.*\.jar$/i.test(x.name);})[0];
+            if(!a)return;
+            f.url=a.browser_download_url;f.versi=String(j.tag_name||f.versi).replace(/^v/,'');renderFiles();
+          }).catch(function(){});
+        return;
+      }
+      if(/^https?:/.test(f.url))return;
       fetch(f.url,{method:'HEAD',cache:'no-store'}).then(function(r){exists[f.url]=r.ok;renderFiles();}).catch(function(){});
     });
   }
@@ -1236,6 +1250,7 @@ en: {
   applyLang(lang);
 })();
 </script>
-<script src="assets/fx.js?v=1211d"></script>
+<script src="assets/fx.js?v=1211e"></script>
+<script src="assets/chat.js?v=1211e"></script>
 </body>
 </html>

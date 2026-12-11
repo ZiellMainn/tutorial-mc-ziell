@@ -79,6 +79,20 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 30px);max-width:640px;
 .viewer img{max-width:100%;max-height:100%;border-radius:10px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--cream);
   padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw}
+.items{margin:4px 0 8px;padding:8px 10px;background:var(--sand);border-radius:12px;font-size:15px}
+.items div{display:flex;justify-content:space-between}
+.chat-row{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.chat-row.unread{box-shadow:0 0 0 2px var(--pumpkin)}
+.chat-row .t{display:flex;gap:8px;align-items:center}.chat-row .t b{flex:1}
+.chat-row p{margin:4px 0 0;color:var(--ink2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread{display:flex;flex-direction:column;gap:8px;padding-bottom:150px}
+.bub{max-width:85%;padding:9px 12px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.bub.user{background:#fff;box-shadow:0 0 0 1px var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.bot{background:var(--sand);color:var(--ink2);align-self:flex-start;font-size:13.5px;border-bottom-left-radius:6px}
+.bub.admin{background:var(--ink);color:var(--cream);align-self:flex-end;border-bottom-right-radius:6px}
+.bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.reply{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:6}
+.reply textarea{margin:0;flex:1;min-height:44px;max-height:140px}
 textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;resize:vertical}
 </style>
 </head>
@@ -104,6 +118,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     <div class="tabs">
       <button type="button" data-f="open" aria-pressed="true">Perlu dicek <span class="n" id="nOpen" hidden></span></button>
       <button type="button" data-f="all" aria-pressed="false">Semua</button>
+      <button type="button" data-f="chat" aria-pressed="false">Chat <span class="n" id="nChat" hidden></span></button>
     </div>
   </header>
   <main>
@@ -115,7 +130,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
 <div class="viewer" id="viewer" hidden><img id="vImg" alt="Bukti bayar"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="../assets/supa.js?v=1211d"></script>
+<script src="../assets/supa.js?v=1211e"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -207,7 +222,8 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     var h = '<article class="card" id="' + esc(o.id) + '"><div class="hd"><span class="oid">' + esc(o.id) + '</span>' +
       '<span class="chip s-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span><span class="time">' + esc(ago(o.submitted_at || o.created_at)) + '</span></div>' +
       '<div class="amt">' + rp(o.amount) + (o.cur === "rm" && o.amount_rm ? '<small>≈ RM' + Number(o.amount_rm).toFixed(2) + '</small>' : '') + '</div>' +
-      '<div class="meta"><span>Paket</span><b>' + esc(o.item_name) + '</b><span>Pemain</span><b>' + esc(o.nick) + '</b></div>';
+      '<div class="meta"><span>Paket</span><b>' + esc(o.item_name) + '</b><span>Pemain</span><b>' + esc(o.nick) + '</b></div>' +
+      (o.items && (o.items.length > 1 || o.items[0].qty > 1) ? '<div class="items">' + o.items.map(function(x){ return '<div><span>' + esc(x.nama) + '</span><b>× ' + esc(x.qty) + '</b></div>'; }).join("") + '</div>' : '');
     h += o.proof ? '<img class="proof" loading="lazy" src="' + esc(o.proof) + '" data-full="' + esc(o.proof) + '" alt="Bukti bayar">' : '<div class="noproof">Belum ada bukti bayar</div>';
     if (o.status === "pending" || o.status === "failed" || o.status === "waiting_proof") {
       h += '<div class="acts"><button class="btn no" data-rej="' + esc(o.id) + '">Tolak</button>' +
@@ -216,10 +232,49 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     if (o.status === "failed" && o.panel_result) h += '<div class="res">Terakhir: ' + esc(o.panel_result) + '</div>';
     if (o.status === "sent") h += '<div class="res">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
     if (o.status === "rejected" && o.note) h += '<div class="res">Catatan: ' + esc(o.note) + '</div>';
-    h += '<div class="cmd">topup kirim ' + esc(o.nick) + ' ' + esc(o.product) + ' ' + esc(o.id) + '</div></article>';
+    var us = o.units || [{ sub: o.id, mod: o.product }];
+    h += '<div class="cmd">' + us.map(function(u){ return (u.sent ? "✓ " : "") + 'topup kirim ' + esc(o.nick) + ' ' + esc(u.mod) + ' ' + esc(u.sub); }).join("<br>") + '</div></article>';
     return h;
   }
+  /* ---------- chat ---------- */
+  var chats = [], chatOpen = null, chatMsgs = [], chatUnread = 0;
+  function renderChatList(){
+    $("list").innerHTML = chats.length ? chats.map(function(c){
+      var last = c.last ? (c.last.sender === "admin" ? "Kamu: " : "") + c.last.body : "";
+      return '<button class="chat-row' + (c.admin_unread ? " unread" : "") + '" data-chat="' + esc(c.id) + '"><div class="t"><b>' + esc(c.nick || "Pengunjung") + '</b>' +
+        (c.admin_unread ? '<span class="chip s-pending">' + c.admin_unread + ' baru</span>' : (c.closed ? '<span class="chip s-waiting_proof">selesai</span>' : '')) +
+        '<span class="time" style="flex:0">' + esc(ago(c.last_at)) + '</span></div><p>' + esc(last) + '</p></button>';
+    }).join("") : '<div class="empty"><b>Sepi ✽</b>Belum ada chat dari pengunjung.</div>';
+  }
+  function renderThread(){
+    var c = chatOpen;
+    $("list").innerHTML = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><button class="btn sm ghost" id="cBack">← Semua chat</button>' +
+      '<b style="flex:1">' + esc(c.nick || "Pengunjung") + '</b><button class="btn sm no" id="cClose">Selesai</button></div><div class="thread">' +
+      chatMsgs.map(function(m){
+        return '<div class="bub ' + esc(m.sender) + '">' + (m.sender === "bot" ? "🤖 " : "") + esc(m.body) + '<small>' + esc(ago(m.at)) + '</small></div>';
+      }).join("") + '</div><form class="reply" id="cForm"><textarea id="cText" rows="1" placeholder="Balas…" required></textarea><button class="btn go" type="submit">Kirim</button></form>';
+    $("cBack").onclick = function(){ chatOpen = null; loadChats(); };
+    $("cClose").onclick = function(){ call("chat_close", { chat: c.id }).then(function(){ toast("Chat ditandai selesai"); chatOpen = null; loadChats(); }); };
+    $("cForm").onsubmit = function(e){
+      e.preventDefault(); var t = $("cText").value.trim(); if (!t) return;
+      var b = this.querySelector("button"); b.disabled = true;
+      call("chat_reply", { chat: c.id, text: t }).then(function(){ openChat(c.id); }).catch(function(e){ toast(msg(e)); b.disabled = false; });
+    };
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+  function openChat(id){
+    call("chat_get", { chat: id }).then(function(j){ chatOpen = j.chat; chatMsgs = j.msgs || []; if (filter === "chat") renderThread(); load(true); })
+      .catch(function(e){ toast(msg(e)); });
+  }
+  function loadChats(){
+    call("chat_list").then(function(j){
+      chats = j.chats || []; chatUnread = chats.filter(function(c){ return c.admin_unread; }).length; badge();
+      if (filter === "chat" && !chatOpen) renderChatList();
+    }).catch(function(){});
+  }
+  function badge(){ $("nChat").hidden = !chatUnread; $("nChat").textContent = chatUnread; }
   function render(){
+    if (filter === "chat") { if (chatOpen) renderThread(); else renderChatList(); return; }
     var open = orders.filter(function(o){ return o.status === "pending" || o.status === "failed"; });
     var show = filter === "open" ? open : orders;
     $("nOpen").hidden = !open.length; $("nOpen").textContent = open.length;
@@ -236,12 +291,16 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     call("list", { filter: "all" }).then(function(j){
       orders = j.orders || []; var p = j.panel !== false;
       if (p !== panelOk) { panelOk = p; renderBanners(); }
-      render();
+      if (typeof j.chat_unread === "number") { chatUnread = j.chat_unread; badge(); }
+      if (filter !== "chat") render();
+      else if (!chatOpen) loadChats();
     }).catch(function(e){ if (!quiet && e.status !== 401) toast(msg(e)); }).then(function(){ loading = false; });
   }
 
   $("list").addEventListener("click", function(e){
     var t = e.target;
+    var cr = t.closest && t.closest("[data-chat]");
+    if (cr) return openChat(cr.dataset.chat);
     if (t.dataset.full) { $("vImg").src = t.dataset.full; $("viewer").hidden = false; return; }
     var acc = t.dataset.acc, rej = t.dataset.rej;
     if (acc) {
@@ -252,7 +311,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
       }
       t.disabled = true; t.textContent = "Mengirim ke server…";
       call("approve", { order: acc }).then(function(j){
-        toast(j.pass_code ? "Terkirim. Kode Pass pengganti: " + j.pass_code : "Terkirim ke pemain ✓");
+        toast(j.pass_code ? "Terkirim. Kode Pass pengganti: " + j.pass_code : "Terkirim ke pemain ✓" + (j.units > 1 ? " (" + j.units + " item)" : ""));
         load(true);
       }).catch(function(e){ toast(msg(e)); load(true); });
     }
@@ -271,7 +330,8 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
   $("viewer").onclick = function(){ this.hidden = true; $("vImg").src = ""; };
   [].forEach.call(document.querySelectorAll(".tabs button"), function(b){
     b.onclick = function(){
-      filter = b.dataset.f;
+      filter = b.dataset.f; chatOpen = null;
+      if (filter === "chat") { $("list").innerHTML = '<div class="empty">Memuat…</div>'; loadChats(); }
       [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b); });
       render();
     };
@@ -282,10 +342,19 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
   function start(){
     $("vLogin").hidden = true; $("vApp").hidden = false;
     renderBanners(); load();
+    var m = /^#chat-(CH-[A-Z2-9]{8})$/.exec(location.hash);
+    if (m) { history.replaceState(null, "", location.pathname); goChat(m[1]); }
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(true); });
   setInterval(function(){ if (!document.hidden) load(true); }, 30000);
+  function goChat(id){
+    filter = "chat";
+    [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x.dataset.f === "chat"); });
+    openChat(id);
+  }
+  window.addEventListener("hashchange", function(){ var m = /^#chat-(CH-[A-Z2-9]{8})$/.exec(location.hash); if (m && token) { history.replaceState(null, "", location.pathname); goChat(m[1]); } });
+  setInterval(function(){ if (!document.hidden && filter === "chat" && chatOpen && !($("cText") && $("cText").value)) openChat(chatOpen.id); }, 8000);
   if (token) start(); else logout();
 })();
 </script>

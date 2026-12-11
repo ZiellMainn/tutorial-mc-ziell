@@ -1,7 +1,7 @@
 /* =====================================================================
    KATALOG TOP UP  (dipakai halaman topup.html DAN server pembayaran)
    Battle Pass 79K dari fal; Rex = 30 Rp/Rex + bonus.
-   mod      : ID produk di mod Ziell Skills (redeemcode add <KODE> <mod>)
+   mod      : ID produk di mod Evanthe Skills (redeemcode add <KODE> <mod>)
    kategori : "rex" | "pass" | "bundle"
    harga    : angka rupiah. hargaCoret: harga sebelum diskon (boleh null).
    rm       : harga dalam Ringgit (perkiraan, dibulatkan). rmCoret: versi coret.
