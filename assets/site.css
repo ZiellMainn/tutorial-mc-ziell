@@ -125,7 +125,7 @@ body.ev{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(
 .elastic path{fill:none;stroke:var(--ink);stroke-width:1.2}
 
 /* ---------- section umum ---------- */
-.sec{padding:40px 0 90px}
+.sec{padding-top:40px;padding-bottom:90px}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-variation-settings:"wght" 700;color:var(--pumpkin)}
 .h-big{font-size:clamp(38px,6vw,78px);font-variation-settings:"wght" 520;letter-spacing:-.035em;margin-top:12px}
 .h-big em{font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em;color:var(--rust)}
@@ -166,7 +166,8 @@ body.ev{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(
 @media(max-width:760px){
   .stack-item{top:110px;height:auto;min-height:0;position:sticky}
   .scard{grid-template-columns:1fr;height:auto}
-  .scard .vis{height:200px}
+  .scard .vis{height:220px}
+  .scard .vis img{width:auto;height:auto;max-width:100%;max-height:220px}
 }
 
 /* ---------- daftar variable font ---------- */
@@ -256,16 +257,17 @@ dialog.co .msg code{display:block;margin-top:8px;background:#fff;border:1px dash
 .item .row{flex-wrap:wrap}
 @media(max-width:720px){
   .hero-ev .fl img{width:78px;height:78px;border-radius:14px}
-  .hero-ev .copy{padding-top:120px}
+  .hero-ev .copy{padding-top:150px}
+  .hero-ev .fl img{max-width:72px;max-height:72px}
   .mega{margin-top:18px}
 }
 
 /* ---------- halaman dokumen (S&K, refund, FAQ, kontak) ---------- */
-.doc-hero{padding:64px 0 10px}
+.doc-hero{padding-top:64px;padding-bottom:10px}
 .doc-hero .h-big{max-width:900px}
 .doc-hero .lead{margin:18px 0 0;text-align:left}
 .doc-meta{margin-top:14px;color:var(--ink2);font-size:14px}
-.doc{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start;padding:20px 0 40px}
+.doc{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start;padding-top:20px;padding-bottom:40px}
 .doc nav.toc{position:sticky;top:96px;font-size:15px}
 .doc nav.toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
 .doc nav.toc a{display:block;padding:5px 0 5px 14px;text-decoration:none;color:var(--ink2);margin-left:-1px;border-left:2px solid transparent}
