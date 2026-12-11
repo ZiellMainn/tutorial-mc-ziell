@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evanthe · Top up</title>
+<meta name="description" content="Top up Rex dan Battle Pass Premium server Minecraft Evanthe. Bayar, dapat kode, ketik /redeem di game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evanthe">
+<meta property="og:title" content="Evanthe · Top up">
+<meta property="og:description" content="Rex & Battle Pass Premium. Bayar, dapat kode, /redeem di game.">
+<meta property="og:url" content="https://ziellmainn.github.io/tutorial-mc-ziell/topup.html">
+<meta property="og:image" content="https://ziellmainn.github.io/tutorial-mc-ziell/img/og.png">
+<meta name="theme-color" content="#fffaf2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="ev">
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <a class="logo" href="./"><img src="img/icon-64.png" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html" aria-current="page"><span data-t="shop" data-ls>Top up</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<header class="tu-hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i><span data-t="eyebrow"></span></span>
+    <h1 class="h-big"><span data-t="h1"></span><br><span class="rot" style="display:inline-flex;margin-top:10px"><span data-rotate="rot" data-interval="2000"></span></span></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+</header>
+
+<div class="elastic" aria-hidden="true"><svg><path/></svg></div>
+
+<main class="wrap">
+  <div class="steps-ev">
+    <div data-reveal="0"><b data-t="s1h"></b><span data-t="s1p"></span></div>
+    <div data-reveal="1"><b data-t="s2h"></b><span data-t="s2p"></span></div>
+    <div data-reveal="2"><b data-t="s3h"></b><span data-t="s3p"></span></div>
+  </div>
+
+  <div class="notice" id="offline" hidden><span style="font-size:22px">⏳</span><div data-t="offline"></div></div>
+
+  <div class="cats" role="group" aria-label="Kategori" id="cats"></div>
+  <div class="grid-tu" id="grid" aria-live="polite"></div>
+
+  <section class="sec faq" aria-labelledby="h-faq" style="padding-top:70px">
+    <div class="kicker" data-t="faqK">FAQ</div>
+    <h2 class="h-big" id="h-faq" style="margin-bottom:24px" data-t="faqH"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  </section>
+</main>
+
+</div><!-- /page -->
+
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+      <li><a href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/latest" target="_blank" rel="noopener">Ziell Skills ↗</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
+
+<dialog class="co" id="co">
+  <form method="dialog" id="coForm">
+    <h3 data-t="coH"></h3>
+    <div class="sum"><span id="coItem"></span><b id="coPrice"></b></div>
+    <label><span data-t="coName"></span>
+      <input id="coUser" name="user" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="nickname" spellcheck="false">
+    </label>
+    <div class="msg" id="coMsg" hidden></div>
+    <div class="acts">
+      <button type="button" class="btn-ev ghost" id="coCancel" data-t="cancel"></button>
+      <button type="submit" class="btn-ev hot" id="coGo" data-t="pay"></button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* =====================================================================
+   PENGATURAN TOP UP  (ubah di sini)
+   ---------------------------------------------------------------------
+   checkoutUrl : link pembayaran dari payment gateway. Kosong = belum aktif,
+                 tombol "Beli" menampilkan pesan untuk chat admin.
+                 Boleh pakai {id} {user} {harga}, contoh:
+                 "https://bayar.contoh.id/checkout?produk={id}&nick={user}"
+   kontak      : link chat admin (Discord / WhatsApp / Instagram). Boleh kosong.
+   ===================================================================== */
+var TOPUP = {
+  checkoutUrl: "",
+  kontak: ""
+};
+
+/* =====================================================================
+   KATALOG  (HARGA DI BAWAH MASIH CONTOH, ganti sebelum dipakai)
+   kategori : "rex" | "pass" | "bundle"
+   harga    : angka rupiah. hargaCoret: harga sebelum diskon (boleh null).
+   label    : pita kecil di pojok kartu (boleh "").
+   warna    : warna kotak gambar.
+   ===================================================================== */
+var CATALOG = [
+  { id:"rex-500",   kategori:"rex",    ikon:"500",  nama:"500 Rex",   harga:10000,  hargaCoret:null,   label:"",          warna:"#f6b52e",
+    isi:{ ms:"Pek kecil untuk wish dan kedai.", id:"Paket kecil buat wish dan toko.", en:"A small pack for wishes and the shop." } },
+  { id:"rex-1200",  kategori:"rex",    ikon:"1.2K", nama:"1.200 Rex", harga:20000,  hargaCoret:24000,  label:"+20%",      warna:"#f26a1b",
+    isi:{ ms:"1.000 Rex + 200 bonus.", id:"1.000 Rex + bonus 200.", en:"1,000 Rex + 200 bonus." } },
+  { id:"rex-3200",  kategori:"rex",    ikon:"3.2K", nama:"3.200 Rex", harga:50000,  hargaCoret:64000,  label:"Popular",   warna:"#d8432a",
+    isi:{ ms:"2.500 Rex + 700 bonus.", id:"2.500 Rex + bonus 700.", en:"2,500 Rex + 700 bonus." } },
+  { id:"rex-6800",  kategori:"rex",    ikon:"6.8K", nama:"6.800 Rex", harga:100000, hargaCoret:136000, label:"Best value", warna:"#b8324f",
+    isi:{ ms:"5.000 Rex + 1.800 bonus.", id:"5.000 Rex + bonus 1.800.", en:"5,000 Rex + 1,800 bonus." } },
+  { id:"pass-premium", kategori:"pass", ikon:"★",   nama:"Battle Pass Premium", harga:35000, hargaCoret:null, label:"Season", warna:"#6f9a3c",
+    isi:{ ms:"Buka laluan Premium musim ini: Astral & Rex setiap level, gelaran, halo, Echo Skull, Echo Warden Bow.",
+          id:"Buka jalur Premium season ini: Astral & Rex tiap level, titel, halo, Echo Skull, Echo Warden Bow.",
+          en:"Unlocks this season's Premium track: Astral & Rex every level, title, halo, Echo Skull, Echo Warden Bow." } },
+  { id:"bundle-start", kategori:"bundle", ikon:"✽", nama:"Starter Bundle", harga:45000, hargaCoret:55000, label:"Hemat", warna:"#5a3420",
+    isi:{ ms:"Battle Pass Premium + 1.200 Rex.", id:"Battle Pass Premium + 1.200 Rex.", en:"Premium Battle Pass + 1,200 Rex." } }
+];
+
+window.PAGE_T = {
+ms:{
+  eyebrow:"Sokong server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","gelaran & halo","terima kasih ♥"],
+  lead:"Setiap pembelian membantu bayar server. Yang dijual hanyalah rupa atau mata wang, tidak pernah kuasa tambahan.",
+  s1h:"Pilih pakej", s1p:"Pilih item dan tulis nama Minecraft kamu.",
+  s2h:"Bayar", s2p:"QRIS, e-wallet atau transfer bank melalui halaman pembayaran.",
+  s3h:"Tebus kod", s3p:"Kamu dapat satu kod. Dalam game taip <code>/redeem &lt;kod&gt;</code>.",
+  offline:"<b>Pembayaran dalam talian belum dibuka.</b> Pilih pakej dan tekan Beli untuk dapat teks pesanan, kemudian hantar kepada admin.",
+  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
+  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Teruskan bayar",
+  coManual:"Pembayaran dalam talian belum dibuka. Salin teks ini dan hantar kepada admin di Discord:", coContact:"Chat admin",
+  orderTxt:"Top up Evanthe\nPakej: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
+  faqK:"Soalan", faqH:"Soalan <em>lazim</em>",
+  q1:"Bila kod saya sampai?", a1:"Selepas pembayaran berjaya, kod dihantar terus. Kalau lebih 30 minit tiada kod, hubungi admin dengan bukti bayaran.",
+  q2:"Saya salah tulis nama Minecraft.", a2:"Tidak mengapa. Kod boleh ditebus oleh akaun mana-mana sekali sahaja, jadi jangan kongsi kod dengan orang lain.",
+  q3:"Apa yang dijual?", a3:"Rex (mata wang dalam game) dan Battle Pass Premium. Semua rupa atau mata wang, tidak menambah damage atau kuasa.",
+  q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan."
+},
+id:{
+  eyebrow:"Dukung server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","titel & halo","terima kasih ♥"],
+  lead:"Setiap pembelian bantu bayar server. Yang dijual cuma tampilan atau mata uang, nggak pernah nambah kekuatan.",
+  s1h:"Pilih paket", s1p:"Pilih item dan tulis nama Minecraft-mu.",
+  s2h:"Bayar", s2p:"QRIS, e-wallet, atau transfer bank lewat halaman pembayaran.",
+  s3h:"Tukar kode", s3p:"Kamu dapat satu kode. Di game ketik <code>/redeem &lt;kode&gt;</code>.",
+  offline:"<b>Pembayaran online belum dibuka.</b> Pilih paket lalu tekan Beli untuk dapat teks pesanan, terus kirim ke admin.",
+  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
+  coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal", pay:"Lanjut bayar",
+  coManual:"Pembayaran online belum dibuka. Salin teks ini dan kirim ke admin di Discord:", coContact:"Chat admin",
+  orderTxt:"Top up Evanthe\nPaket: {nama}\nHarga: {harga}\nNama Minecraft: {user}",
+  faqK:"Pertanyaan", faqH:"Yang sering <em>ditanya</em>",
+  q1:"Kapan kodenya datang?", a1:"Setelah pembayaran berhasil, kode langsung dikirim. Kalau lebih dari 30 menit belum ada, hubungi admin dengan bukti bayar.",
+  q2:"Aku salah tulis nama Minecraft.", a2:"Nggak apa-apa. Kode bisa dipakai akun mana pun, tapi cuma sekali, jadi jangan bagikan kodenya ke orang lain.",
+  q3:"Apa saja yang dijual?", a3:"Rex (mata uang di game) dan Battle Pass Premium. Semuanya tampilan atau mata uang, nggak nambah damage atau kekuatan.",
+  q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan."
+},
+en:{
+  eyebrow:"Support the server", h1:"Evanthe top up", rot:["Rex ✽","Battle Pass","titles & halos","thank you ♥"],
+  lead:"Every purchase helps pay for the server. Everything sold is a look or a currency, never extra power.",
+  s1h:"Pick a pack", s1p:"Choose an item and type your Minecraft name.",
+  s2h:"Pay", s2p:"QRIS, e-wallet or bank transfer on the payment page.",
+  s3h:"Redeem the code", s3p:"You get one code. In game, type <code>/redeem &lt;code&gt;</code>.",
+  offline:"<b>Online payment isn't open yet.</b> Pick a pack and press Buy to get an order message, then send it to an admin.",
+  catAll:"All", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundles", buy:"Buy",
+  coH:"Buy", coName:"Minecraft name (ign)", cancel:"Cancel", pay:"Continue to payment",
+  coManual:"Online payment isn't open yet. Copy this message and send it to an admin on Discord:", coContact:"Message admin",
+  orderTxt:"Evanthe top up\nPack: {nama}\nPrice: {harga}\nMinecraft name: {user}",
+  faqK:"Questions", faqH:"Frequently <em>asked</em>",
+  q1:"When does my code arrive?", a1:"Right after the payment goes through. If 30 minutes pass with no code, contact an admin with your payment proof.",
+  q2:"I typed the wrong Minecraft name.", a2:"That's fine. Any account can redeem the code, but only once, so don't share it.",
+  q3:"What do you sell?", a3:"Rex (the in-game currency) and the Premium Battle Pass. All looks or currency, never extra damage or power.",
+  q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded."
+}
+};
+</script>
+<script src="assets/fx.js"></script>
+<script>
+(function(){
+  var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
+  var dlg = document.getElementById("co"), form = document.getElementById("coForm"), user = document.getElementById("coUser");
+  var msg = document.getElementById("coMsg"), cur = null;
+  document.getElementById("offline").hidden = !!TOPUP.checkoutUrl;
+  function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function pick(v){ return typeof v === "object" ? (v[EV.lang()] || v.id || "") : v; }
+  function renderCats(){
+    var list = [["all","catAll"],["rex","catRex"],["pass","catPass"],["bundle","catBundle"]];
+    cats.innerHTML = "";
+    list.forEach(function(c){
+      if (c[0] !== "all" && !CATALOG.some(function(x){ return x.kategori === c[0]; })) return;
+      var b = document.createElement("button"); b.type = "button"; b.textContent = EV.t(c[1]);
+      b.setAttribute("aria-pressed", cat === c[0]);
+      b.onclick = function(){ cat = c[0]; renderCats(); renderGrid(); };
+      cats.appendChild(b);
+    });
+  }
+  function renderGrid(){
+    grid.innerHTML = "";
+    CATALOG.filter(function(x){ return cat === "all" || x.kategori === cat; }).forEach(function(x, i){
+      var el = document.createElement("article"); el.className = "item";
+      el.innerHTML = (x.label ? '<span class="badge-ev">'+esc(x.label)+'</span>' : '') +
+        '<div class="art" style="background:'+esc(x.warna)+'">'+esc(x.ikon)+'<small>'+esc(x.kategori)+'</small></div>' +
+        '<h3>'+esc(x.nama)+'</h3><p>'+esc(pick(x.isi))+'</p>' +
+        '<div class="row"><span class="price">'+(x.hargaCoret ? '<s>'+rp(x.hargaCoret)+'</s>' : '')+rp(x.harga)+'</span>' +
+        '<button type="button" class="btn-ev"><span>'+esc(EV.t("buy"))+'</span></button></div>';
+      var btn = el.querySelector("button"); EV.letterSwap(btn.firstChild, EV.t("buy"));
+      btn.onclick = function(){ open(x); };
+      grid.appendChild(el);
+    });
+  }
+  function open(x){
+    cur = x; msg.hidden = true; msg.innerHTML = "";
+    document.getElementById("coItem").textContent = x.nama;
+    document.getElementById("coPrice").textContent = rp(x.harga);
+    document.getElementById("coGo").hidden = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    user.focus();
+  }
+  document.getElementById("coCancel").onclick = function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!user.reportValidity()) return;
+    var u = user.value.trim();
+    if (TOPUP.checkoutUrl) {
+      location.href = TOPUP.checkoutUrl.replace(/\{id\}/g, encodeURIComponent(cur.id))
+        .replace(/\{user\}/g, encodeURIComponent(u)).replace(/\{harga\}/g, cur.harga);
+      return;
+    }
+    var txt = EV.t("orderTxt").replace("{nama}", cur.nama).replace("{harga}", rp(cur.harga)).replace("{user}", u);
+    msg.innerHTML = esc(EV.t("coManual")) + '<code>' + esc(txt) + '</code>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn-ev" style="padding:8px 16px;font-size:14px" id="coCopy">' + esc(EV.t("copy")) + '</button>' +
+      (TOPUP.kontak ? '<a class="btn-ev hot" style="padding:8px 16px;font-size:14px" target="_blank" rel="noopener" href="' + esc(TOPUP.kontak) + '">' + esc(EV.t("coContact")) + ' ↗</a>' : '') + '</div>';
+    msg.hidden = false; document.getElementById("coGo").hidden = true;
+    document.getElementById("coCopy").onclick = function(){
+      var b = this, done = function(){ b.textContent = EV.t("copied"); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
+    };
+  });
+  EV.onLang(function(){ renderCats(); renderGrid(); });
+  renderCats(); renderGrid();
+})();
+</script>
+</body>
+</html>

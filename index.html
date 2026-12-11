@@ -3,1192 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evanthe · Cara masuk server</title>
-<meta name="description" content="Evanthe: server Minecraft Java & Bedrock. Tutorial masuk lewat CurseForge, manual, atau Bedrock. BM / ID / EN.">
+<title>Evanthe · Server Minecraft Java & Bedrock</title>
+<meta name="description" content="Evanthe: server Minecraft survival dengan skill Lv 100, Guild, gacha skin, Battle Pass, Weekly Boss, dan hamster. Java & Bedrock.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Evanthe">
 <meta property="og:title" content="Evanthe · Minecraft server">
-<meta property="og:description" content="Java & Bedrock. Tutorial masuk server, file mod dan changelog. Alamat: sgp-3.zknesia.app">
+<meta property="og:description" content="Survival + skill Lv 100, Guild, Starfall Wish, Battle Pass, Weekly Boss, hamster. Java & Bedrock · sgp-3.zknesia.app">
 <meta property="og:url" content="https://ziellmainn.github.io/tutorial-mc-ziell/">
 <meta property="og:image" content="https://ziellmainn.github.io/tutorial-mc-ziell/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ziellmainn.github.io/tutorial-mc-ziell/img/og.png">
-<meta name="theme-color" content="#f2b33d">
+<meta name="theme-color" content="#fffaf2">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* ===== Warna dan huruf ===== */
-:root{
-  --sky:#1f2a44; --sky2:#2d3d63; --paper:#f3f6f1; --panel:#ffffff; --ink:#1b2230; --muted:#56637a;
-  --leaf:#3e8e5a; --leaf-d:#2c6b42; --sun:#f2b33d; --dirt:#8a5a3b; --line:#1b2230; --tint:#e6efe6;
-  --mock:#2a2f3a; --mock2:#353b48; --mockline:#4a5262; --mocktext:#e9edf5;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#141a26; --panel:#1c2432; --ink:#e9eef6; --muted:#a3afc4; --line:#0a0e15; --tint:#1a2a22; color-scheme:dark}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "Nunito",system-ui,Segoe UI,Roboto,sans-serif}
-h1,h2,h3{font-family:"Pixelify Sans","Courier New",monospace;line-height:1.15;margin:0;font-weight:700}
-h2{font-size:28px;margin:48px 0 14px}
-h3{font-size:20px}
-p{margin:.5em 0}
-a{color:var(--leaf);font-weight:800}
-@media (prefers-color-scheme:dark){a{color:#7fd39a}}
-code,.val{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;background:var(--tint);border:2px solid var(--line);padding:3px 8px;word-break:break-all}
-kbd{font:700 14px ui-monospace,Consolas,monospace;border:2px solid var(--line);border-bottom-width:4px;padding:1px 7px;background:var(--panel)}
-button{font:800 15px "Nunito",sans-serif;cursor:pointer;color:var(--ink)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-
-/* ===== Kepala halaman ===== */
-.top{position:sticky;top:0;z-index:20;background:var(--sky);color:#fff;border-bottom:3px solid var(--line)}
-.top .in{max-width:820px;margin:0 auto;padding:8px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.top b{font-family:"Pixelify Sans",monospace;font-size:18px;letter-spacing:.02em}
-.brand{display:flex;align-items:center;gap:8px}.brand img{image-rendering:pixelated;border:2px solid #fff}
-.lang{display:flex;border:2px solid #fff}
-.lang button{background:transparent;color:#fff;border:0;padding:4px 12px;font-size:14px}
-.lang button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 70%,#5b6f9a 100%);color:#fff;position:relative;overflow:hidden}
-.hero .in{max-width:820px;margin:0 auto;padding:44px 18px 92px;position:relative;z-index:2}
-.hero h1{font-size:clamp(36px,8vw,64px);letter-spacing:.01em;text-shadow:4px 4px 0 var(--line)}
-.hero p{max-width:560px;color:#dfe6f5;margin-top:12px}
-.stars span{position:absolute;width:3px;height:3px;background:#fff;opacity:.7}
-.ground{position:absolute;left:0;right:0;bottom:0;height:56px;z-index:1;
-  background:
-    linear-gradient(var(--leaf) 0 14px,var(--leaf-d) 14px 18px,var(--dirt) 18px 100%);
-}
-.ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;
-  background:repeating-linear-gradient(90deg,var(--leaf) 0 16px,transparent 16px 24px,var(--leaf) 24px 32px,transparent 32px 48px)}
-.ground::after{content:"";position:absolute;left:0;right:0;top:26px;bottom:0;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 8px,transparent 8px 32px),repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 6px,transparent 6px 16px)}
-
-main{max-width:820px;margin:0 auto;padding:0 18px 72px}
-
-/* ===== Alamat ===== */
-.addr{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:-56px;position:relative;z-index:5}
-@media(max-width:640px){.addr{grid-template-columns:1fr}}
-.card{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:14px 16px}
-.card small{display:block;color:var(--muted);font-weight:600}
-.copyrow{display:flex;gap:8px;align-items:stretch;margin-top:6px}
-.val{flex:1;min-width:0}
-.btn{background:var(--sun);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:4px 14px;color:#1b2230}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.btn.ok{background:var(--leaf);color:#fff}
-
-/* ===== Tab ===== */
-.tabs{display:flex;gap:10px;margin:40px 0 18px;flex-wrap:wrap}
-[role=tab]{font:700 20px "Pixelify Sans",monospace;background:var(--panel);padding:9px 20px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
-[role=tab][aria-selected=true]{background:var(--leaf);color:#fff}
-[role=tab].s{font:800 16px "Nunito",sans-serif;padding:7px 16px;box-shadow:3px 3px 0 var(--line)}
-.panel[hidden],.sub[hidden]{display:none}
-.badge{display:inline-block;background:var(--sun);color:#1b2230;border:2px solid var(--line);font:800 12px "Nunito",sans-serif;padding:0 7px;margin-left:6px;vertical-align:middle}
-
-/* ===== Langkah ===== */
-.progress{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;color:var(--muted)}
-.bar{flex:1;height:12px;border:3px solid var(--line);background:var(--panel)}
-.bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .4s}
-ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:18px}
-ol.steps>li{counter-increment:s;position:relative;padding:16px 18px 16px 66px;background:var(--panel);border:3px solid var(--line)}
-ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:38px;height:38px;display:grid;place-items:center;
-  font:700 20px "Pixelify Sans",monospace;background:var(--sun);color:#1b2230;border:3px solid var(--line)}
-ol.steps>li.done::before{content:"✓";background:var(--leaf);color:#fff}
-ol.steps>li.done{background:var(--tint)}
-ol.steps h3{margin-bottom:4px;padding-right:96px}
-.tick{position:absolute;right:12px;top:12px;font:800 13px "Nunito",sans-serif;background:var(--panel);border:2px solid var(--line);padding:2px 8px}
-li.done .tick{background:var(--leaf);color:#fff}
-ul,ol{padding-left:1.2em;margin:.5em 0}
-.note{background:var(--tint);border-left:6px solid var(--leaf);padding:10px 14px;margin:12px 0}
-.warn{background:#fdf0d2;border-left:6px solid var(--sun);padding:10px 14px;margin:12px 0;color:#3a2a0a}
-
-/* ===== Layar mini (ilustrasi buatan sendiri) ===== */
-.demo{margin:14px 0 4px}
-.scr{position:relative;background:var(--mock);color:var(--mocktext);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);
-  font:600 13px/1.3 "Nunito",system-ui,sans-serif;min-height:190px;overflow:hidden;user-select:none}
-.scr .tb{display:flex;align-items:center;gap:6px;background:#1a1e26;padding:6px 10px;color:#aab3c5;font-size:12px}
-.scr .tb i{width:9px;height:9px;border-radius:50%;background:#555e70;display:inline-block}
-.scr .bd{padding:12px;position:relative}
-.ui{display:inline-block;background:var(--mock2);border:1px solid var(--mockline);padding:5px 10px;border-radius:4px;margin:3px;color:var(--mocktext)}
-.ui.pri{background:#e0702f;border-color:#e0702f;color:#fff}
-.ui.go{background:#3e8e5a;border-color:#3e8e5a;color:#fff}
-.ui.mc{border-radius:0;background:#6f6f6f;border:2px solid #222;box-shadow:inset 2px 2px 0 #a8a8a8,inset -2px -2px 0 #4a4a4a;color:#fff;
-  font-family:"Pixelify Sans",monospace;font-weight:500;display:block;width:200px;text-align:center;margin:5px auto}
-.field{display:block;background:#11141a;border:1px solid var(--mockline);padding:5px 8px;margin:3px 0 8px;min-height:27px;font-family:ui-monospace,Consolas,monospace;color:#cfe3ff}
-.lbl{font-size:11px;color:#9aa4b6}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tile{aspect-ratio:1.2;background:var(--mock2);border:1px solid var(--mockline);border-radius:6px;display:grid;place-items:end center;padding:6px;font-size:11px}
-.tile.mcraft{background:linear-gradient(#5aa04f 0 45%,#8a5a3b 45%)}
-.pop{position:absolute;background:#232833;border:1px solid var(--mockline);box-shadow:0 6px 18px rgba(0,0,0,.5);padding:6px;border-radius:6px;z-index:3}
-.pop .it{padding:5px 10px;border-radius:4px}
-.files div{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px}
-.files .ic{width:14px;height:12px;background:#e0b84a;display:inline-block}
-.files .jar{width:12px;height:14px;background:#c9532f;display:inline-block}
-.gone{text-decoration:line-through;opacity:.35;transition:opacity .6s}
-.slider{height:8px;background:#11141a;border:1px solid var(--mockline);position:relative;margin:10px 0}
-.slider b{position:absolute;left:0;top:0;bottom:0;width:15%;background:#e0702f;transition:width 1s}
-.phone{width:250px;margin:0 auto;border:4px solid #0d1017;border-radius:22px;padding:12px 10px 16px;background:#3a5a8c;min-height:300px}
-.phone .ui.mc{width:auto}
-.ptabs{display:flex;gap:4px;margin-bottom:8px}
-.ptabs span{flex:1;text-align:center;background:#6f6f6f;border:2px solid #222;padding:4px 0;color:#fff;font-family:"Pixelify Sans",monospace;font-weight:500}
-[data-stage][hidden]{display:none!important}
-
-/* kursor */
-.ptr{position:absolute;left:50%;top:60%;width:22px;height:22px;z-index:10;pointer-events:none;
-  transition:left .75s cubic-bezier(.4,.1,.2,1),top .75s cubic-bezier(.4,.1,.2,1)}
-.ptr svg{width:22px;height:22px;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.6))}
-.ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--sun);border-radius:50%;opacity:0;pointer-events:none;z-index:9}
-.ring.go{animation:ring .55s ease-out}
-@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
-.hit{outline:3px solid var(--sun);outline-offset:2px}
-.demo .cap{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-top:8px}
-.replay{background:var(--panel);border:2px solid var(--line);padding:2px 10px;font-size:13px}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ptr,.ring{display:none}
-  .bar i,.slider b{transition:none}
-}
-
-/* ===== Tabel fail, changelog ===== */
-table{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid var(--line)}
-th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);vertical-align:top}
-th{font-family:"Pixelify Sans",monospace;font-size:17px;font-weight:700}
-tr:last-child td{border-bottom:0}
-.tblwrap{overflow-x:auto}
-.dl{display:inline-block;text-decoration:none;background:var(--sun);color:#1b2230;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:4px 14px;font-weight:800;white-space:nowrap}
-.dl.off{background:var(--panel);color:var(--muted);box-shadow:none;border-style:dashed;pointer-events:none}
-.cl{margin:12px 0}
-.cl h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.cl .tag{font:800 12px "Nunito",sans-serif;border:2px solid var(--line);padding:0 7px;background:var(--sun);color:#1b2230}
-.cl .tag.srv{background:var(--leaf);color:#fff}
-.cl time{color:var(--muted);font-size:14px}
-details{background:var(--panel);border:3px solid var(--line);margin:10px 0;padding:10px 16px}
-summary{cursor:pointer;font-weight:800}
-footer{color:var(--muted);font-size:14px;margin-top:40px}
-
-/* ===== Tema: clean cerah ala menu Minecraft (battle pass / Ore UI) ===== */
-:root{--paper:#eef0f3;--panel:#ffffff;--ink:#1e1e1f;--muted:#5f6168;--line:#c6c8cc;--edge:#b1b2b5;
-  --leaf:#3c8527;--leaf-d:#2a641c;--sun:#3c8527;--tint:#e9f5e3;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--paper:#eef0f3;--panel:#ffffff;--ink:#1e1e1f;--muted:#5f6168;--line:#c6c8cc;--tint:#e9f5e3;color-scheme:light}}
-body{background:var(--paper);color:var(--ink)}
-.hero{background:linear-gradient(180deg,#6ec2f0 0%,#a7dcf7 65%,#d9f0fb 100%)!important;color:#1e1e1f!important}
-.hero h1{color:#fff;text-shadow:0 3px 0 rgba(30,60,90,.35)}
-.hero p{color:#1f3b52}
-.stars{display:none}
-.top{background:#ffffff!important;color:#1e1e1f!important;border-bottom:2px solid var(--line)!important;box-shadow:0 2px 0 #e1e2e5}
-.top *{color:inherit}
-.lang{border-color:var(--line)!important}
-.lang button{color:#1e1e1f!important;background:#fff}
-.lang button[aria-pressed=true],.lang button.on,.lang [aria-current],.lang [aria-selected=true]{color:#fff!important;background:var(--leaf)}
-.card,details,table,ol.steps>li{background:var(--panel);border:2px solid var(--line);border-radius:0;box-shadow:0 4px 0 var(--edge)}
-ol.steps>li.done{background:#f1f9ec}
-.scr{border:2px solid #1e1e1f;box-shadow:0 4px 0 var(--edge);border-radius:0}
-.btn,.dl,[role=tab],.tick,.replay,.badge,.cl .tag{border:2px solid #1e1e1f;border-radius:0;color:#1e1e1f;background:#d0d1d4;
-  box-shadow:inset 0 -4px 0 #a5a6a9,inset 0 2px 0 #fff;text-shadow:none}
-.btn,.dl,.cl .tag.srv,[role=tab][aria-selected=true],li.done .tick{background:var(--leaf);color:#fff;
-  box-shadow:inset 0 -4px 0 #1d4d13,inset 0 2px 0 #6cc349}
-.badge,.cl .tag{background:#ffd447;box-shadow:none;color:#1e1e1f}
-.btn:hover,.dl:hover,[role=tab]:hover,.replay:hover,.tick:hover{filter:brightness(1.08)}
-.btn:active,.dl:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #1d4d13}
-.dl.off{background:#f2f3f5;color:var(--muted);border:2px dashed var(--line);box-shadow:none}
-[role=tab]{padding:8px 18px}
-[role=tab]:focus-visible,.btn:focus-visible,.dl:focus-visible{outline:3px solid #ffd447;outline-offset:2px}
-.bar{border:2px solid #1e1e1f;background:#e1e2e5}
-.bar i{background:var(--leaf)}
-ol.steps>li::before{border:2px solid #1e1e1f;background:#d0d1d4;color:#1e1e1f;box-shadow:inset 0 -3px 0 #a5a6a9}
-ol.steps>li.done::before{background:var(--leaf);color:#fff;box-shadow:inset 0 -3px 0 #1d4d13}
-th,td{border-bottom:1px solid #e1e2e5}
-th{background:#f5f6f7}
-.note{background:var(--tint);border-left:4px solid var(--leaf);color:#1e3a14}
-.warn{background:#fff6d6;border-left:4px solid #e8b400;color:#4a3800}
-a{color:#2a641c}
-.card .val,.copyrow .val{background:#f5f6f7!important;color:#1e1e1f!important;border:2px solid var(--line)!important}
-footer{border-top:2px solid var(--line);padding-top:16px}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* link lama (#files, #update, #changelog) sekarang ada di tutorial.html */
+if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.replace("tutorial.html" + location.hash);
+</script>
 </head>
-<body>
+<body class="ev">
 
-<div class="top"><div class="in">
-  <b class="brand"><img src="img/icon-32.png" alt="" width="22" height="22">Evanthe</b>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ms" aria-pressed="true">BM</button>
-    <button type="button" data-lang="id" aria-pressed="false">ID</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-  </div>
-</div></div>
-
-<header class="hero">
-  <div class="stars" aria-hidden="true"></div>
+<nav class="nav" aria-label="Menu">
   <div class="in">
-    <h1 data-i="title">Cara masuk Evanthe</h1>
-    <p data-i="lead"></p>
+    <a class="logo" href="./"><img src="img/icon-64.png" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./" aria-current="page"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
   </div>
-  <div class="ground" aria-hidden="true"></div>
+</nav>
+
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero-ev">
+  <canvas class="trail" aria-hidden="true" data-colors="#f26a1b,#f6b52e,#d8432a,#6f9a3c"></canvas>
+  <div class="float" aria-hidden="true" data-sensitivity="-1">
+    <div class="fl" data-depth="0.6" style="top:9%;left:6%"><img src="img/show/cupid-idle.webp" width="120" height="120" alt=""></div>
+    <div class="fl hide-sm" data-depth="1.2" style="top:12%;left:27%"><span class="chip" style="background:var(--moss)">Lv 100</span></div>
+    <div class="fl" data-depth="2" style="top:6%;right:7%"><img src="img/show/ult-3.webp" width="150" height="150" alt=""></div>
+    <div class="fl hide-sm" data-depth="1" style="top:44%;left:3%"><span class="chip" style="background:var(--berry)">★5</span></div>
+    <div class="fl hide-sm" data-depth="1.4" style="top:40%;right:4%"><span class="chip" style="background:var(--mustard);color:var(--ink)">+100 Rex</span></div>
+    <div class="fl hide-sm" data-depth="3" style="bottom:8%;left:12%"><img src="img/show/ult-4.webp" width="140" height="140" alt=""></div>
+    <div class="fl hide-sm" data-depth="1.6" style="bottom:10%;right:14%"><img src="img/show/ult-2.webp" width="128" height="128" alt=""></div>
+  </div>
+  <div class="copy">
+    <span class="eyebrow"><i></i><span data-t="eyebrow">Server Minecraft · Java & Bedrock</span></span>
+    <h1 class="mega">EVANTH<span>E</span></h1>
+    <p class="rot"><span data-t="rotPre">Survival yang</span><span data-rotate="rot" data-interval="2200"></span></p>
+    <p class="lead" data-t="lead"></p>
+    <div class="ctas">
+      <a class="btn-ev hot" href="tutorial.html"><span data-t="ctaJoin" data-ls>Cara masuk</span><span class="arr">→</span></a>
+      <a class="btn-ev ghost" href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+    </div>
+    <div class="addr-chip"><span>Java</span><code translate="no">sgp-3.zknesia.app:19156</code><button type="button" data-copytext="sgp-3.zknesia.app:19156" data-t="copy">Salin</button></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true" data-t="scroll">Skrol ↓</div>
 </header>
 
-<main>
+<div class="elastic" aria-hidden="true"><svg><path/></svg></div>
 
-<div class="addr" aria-label="Server address">
-  <div class="card">
-    <b>Java (PC)</b>
-    <small data-i="addrJava">Server Address</small>
-    <div class="copyrow"><span class="val" id="a1" translate="no">sgp-3.zknesia.app:19156</span><button class="btn" type="button" data-copy="a1" data-i="copy">Salin</button></div>
+<!-- ================= INTRO ================= -->
+<section class="sec wrap" aria-labelledby="h-intro">
+  <div class="intro">
+    <div class="star" aria-hidden="true">✽</div>
+    <div>
+      <div class="kicker" id="h-intro" data-t="introK">Apa itu Evanthe</div>
+      <p style="margin-top:14px" data-t="introP" data-reveal></p>
+    </div>
   </div>
-  <div class="card">
-    <b data-i="bedrockTitle">Bedrock</b>
-    <small data-i="addrBed"></small>
-    <div class="copyrow"><span class="val" id="a2" translate="no">sgp-3.zknesia.app</span><button class="btn" type="button" data-copy="a2" data-i="copy">Salin</button></div>
-    <div class="copyrow"><span class="val" id="a3" translate="no">19449</span><button class="btn" type="button" data-copy="a3" data-i="copy">Salin</button></div>
+  <div class="stats">
+    <div class="stat" data-reveal="0"><b>8×100</b><span data-t="st1"></span></div>
+    <div class="stat" data-reveal="1"><b>55</b><span data-t="st2"></span></div>
+    <div class="stat" data-reveal="2"><b>33</b><span data-t="st3"></span></div>
+    <div class="stat" data-reveal="3"><b>10</b><span data-t="st4"></span></div>
   </div>
-</div>
-
-<div class="tabs" role="tablist">
-  <button role="tab" id="t-java" aria-selected="true" aria-controls="p-java" type="button">Java (PC)</button>
-  <button role="tab" id="t-bed" aria-selected="false" aria-controls="p-bed" type="button" tabindex="-1" data-i="bedrockTab">Bedrock</button>
-</div>
-
-<!-- ===================== JAVA ===================== -->
-<section class="panel" id="p-java" role="tabpanel" aria-labelledby="t-java">
-<div class="tabs" role="tablist" style="margin-top:0">
-  <button role="tab" class="s" id="s-cf" aria-selected="true" aria-controls="m-cf" type="button"><span data-i="subCF">CurseForge</span><span class="badge" data-i="rec">disyorkan</span></button>
-  <button role="tab" class="s" id="s-man" aria-selected="false" aria-controls="m-man" type="button" tabindex="-1" data-i="subMan">Manual</button>
-</div>
-
-<!-- ---------- CURSEFORGE ---------- -->
-<div class="sub" id="m-cf" role="tabpanel" aria-labelledby="s-cf">
-<div class="progress"><span data-i="progress"></span><div class="bar"><i></i></div><span class="count"></span></div>
-<ol class="steps" data-track="cf">
-
-<li>
-  <h3 data-i="cf1h"></h3>
-  <p data-i="cf1p"></p>
-</li>
-
-<li>
-  <h3 data-i="cf2h"></h3>
-  <p data-i="cf2p"></p>
-  <figure class="demo">
-    <div class="scr" data-seq="#cf2-mc">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge</div>
-      <div class="bd">
-        <div class="lbl" style="margin-bottom:8px">Select a game</div>
-        <div class="tiles">
-          <div class="tile mcraft" id="cf2-mc">Minecraft</div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="cf2c"></span></figcaption>
-  </figure>
-</li>
-
-<li>
-  <h3 data-i="cf3h"></h3>
-  <p data-i="cf3p"></p>
-</li>
-
-<li>
-  <h3 data-i="cf4h"></h3>
-  <p data-i="cf4p"></p>
-  <figure class="demo">
-    <div class="scr" data-seq="#cf4-create|#cf4-load|#cf4-fab">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge · Minecraft</div>
-      <div class="bd" style="min-height:210px">
-        <div class="row" style="justify-content:space-between"><b>My Modpacks</b><span class="ui pri" id="cf4-create">+ Create Custom Profile</span></div>
-        <div class="pop" data-stage="1" hidden style="left:40px;top:44px;right:40px">
-          <b>Create Custom Profile</b>
-          <div class="lbl">Profile name</div><div class="field">Evanthe</div>
-          <div class="lbl">Game Version</div><div class="field">26.3</div>
-          <div class="lbl">Modloader</div><div class="field" id="cf4-load">Fabric ▾</div>
-        </div>
-        <div class="pop" data-stage="2" hidden style="left:120px;top:150px;width:170px">
-          <div class="it">Forge</div><div class="it">NeoForge</div><div class="it" id="cf4-fab"><b>Fabric</b> (latest)</div>
-        </div>
-        <div data-stage="3" hidden style="position:absolute;left:12px;right:12px;bottom:12px">
-          <div class="lbl">Creating profile… </div><div class="slider"><b style="width:100%"></b></div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="cf4c"></span></figcaption>
-  </figure>
-  <div class="note" data-i="cf4n"></div>
-</li>
-
-<li>
-  <h3 data-i="cf5h"></h3>
-  <p data-i="cf5p"></p>
-  <ol>
-    <li data-i="cf5a"></li>
-    <li data-i="cf5b"></li>
-    <li data-i="cf5c2"></li>
-    <li data-i="cf5d"></li>
-    <li data-i="cf5e"></li>
-  </ol>
-  <figure class="demo">
-    <div class="scr" data-seq="#cf5-dots|#cf5-open|#cf5-mods|#cf5-old">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge · Evanthe</div>
-      <div class="bd" style="min-height:220px">
-        <div class="row"><b style="flex:1">Evanthe</b><span class="ui go">▶ Play</span><span class="ui" id="cf5-dots">⋮</span></div>
-        <div class="pop" data-stage="1" hidden style="right:12px;top:44px;width:150px">
-          <div class="it" id="cf5-open">Open Folder</div><div class="it">Export Profile</div><div class="it">Delete</div>
-        </div>
-        <div class="pop files" data-stage="2" hidden style="left:14px;top:50px;width:230px">
-          <div class="lbl">Evanthe</div>
-          <div><span class="ic"></span>config</div><div id="cf5-mods"><span class="ic"></span>mods</div><div><span class="ic"></span>saves</div>
-        </div>
-        <div class="pop files" data-stage="3" hidden style="left:150px;top:90px;width:230px">
-          <div class="lbl">mods</div>
-          <div><span class="jar"></span>fabric-api.jar</div>
-          <div id="cf5-old" data-done="gone"><span class="jar"></span>ziellskills-old.jar</div>
-          <div data-stage="4" hidden><span class="jar"></span><b>ziellskills.jar</b> ✓</div>
-          <div data-stage="4" hidden><span class="jar"></span><b>farmersdelight.jar</b> ✓</div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="cf5cap"></span></figcaption>
-  </figure>
-  <div class="warn" data-i="cf5w"></div>
-</li>
-
-<li>
-  <h3 data-i="cf6h"></h3>
-  <p data-i="cf6p"></p>
-  <figure class="demo">
-    <div class="scr" data-seq="#cf6-gear|#cf6-mc|#cf6-slide">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;CurseForge<span style="flex:1"></span><span id="cf6-gear">⚙</span></div>
-      <div class="bd" style="min-height:190px">
-        <div data-stage="1" hidden class="row" style="align-items:flex-start;gap:14px">
-          <div style="width:110px"><div class="it ui" style="display:block">General</div><div class="ui" id="cf6-mc" style="display:block">Minecraft</div><div class="ui" style="display:block">Notifications</div></div>
-          <div data-stage="2" hidden style="flex:1">
-            <div class="lbl">Java Settings</div>
-            <b>Allocated Memory</b>
-            <div class="slider" id="cf6-slide" data-done="fill"><b></b></div>
-            <div class="row" style="justify-content:space-between"><span class="lbl">1024 MB</span><span data-stage="3" hidden><b>4096 MB</b></span><span class="lbl">16384 MB</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="cf6c"></span></figcaption>
-  </figure>
-</li>
-
-<li>
-  <h3 data-i="cf7h"></h3>
-  <ul>
-    <li data-i="cf7a"></li>
-    <li data-i="cf7b"></li>
-    <li data-i="cf7c"></li>
-    <li data-i="cf7d"></li>
-  </ul>
-  <figure class="demo">
-    <div class="scr" style="background:#3c5a3a" data-seq="#mc-multi|#mc-add|#mc-name|#mc-addr|#mc-done">
-      <div class="bd" style="min-height:250px;text-align:center">
-        <div data-stage="0" class="solo">
-          <div style="font:700 26px 'Pixelify Sans',monospace;margin:6px 0 12px;color:#fff;text-shadow:3px 3px 0 #222">MINECRAFT</div>
-          <span class="ui mc">Singleplayer</span><span class="ui mc" id="mc-multi">Multiplayer</span><span class="ui mc">Options…</span>
-        </div>
-        <div data-stage="1" class="solo" hidden>
-          <b>Play Multiplayer</b><div class="field" style="text-align:left;margin:10px 20px">…</div>
-          <div class="row" style="justify-content:center"><span class="ui mc" style="width:130px">Join Server</span><span class="ui mc" style="width:130px" id="mc-add">Add Server</span></div>
-        </div>
-        <div data-stage="2" class="solo" hidden style="text-align:left;max-width:320px;margin:0 auto">
-          <b style="display:block;text-align:center">Edit Server Info</b>
-          <div class="lbl">Server Name</div><div class="field" id="mc-name" data-type="Evanthe"></div>
-          <div class="lbl">Server Address</div><div class="field" id="mc-addr" data-type="sgp-3.zknesia.app:19156"></div>
-          <span class="ui mc" id="mc-done">Done</span>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="cf7cap"></span></figcaption>
-  </figure>
-  <p data-i="cf7rp"></p>
-</li>
-</ol>
-
-<h2 data-i="addModH"></h2>
-<div class="card">
-  <ol>
-    <li data-i="addMod1"></li>
-    <li data-i="addMod2"></li>
-    <li data-i="addMod3"></li>
-    <li data-i="addMod4"></li>
-  </ol>
-  <p class="note" data-i="addModN"></p>
-</div>
-</div>
-
-<!-- ---------- MANUAL ---------- -->
-<div class="sub" id="m-man" role="tabpanel" aria-labelledby="s-man" hidden>
-<div class="warn" data-i="manWarn"></div>
-<div class="progress"><span data-i="progress"></span><div class="bar"><i></i></div><span class="count"></span></div>
-<ol class="steps" data-track="man">
-<li>
-  <h3 data-i="m1h"></h3>
-  <p data-i="m1p"></p>
-</li>
-<li>
-  <h3 data-i="m2h"></h3>
-  <ul><li data-i="m2a"></li><li data-i="m2b"></li><li data-i="m2c"></li></ul>
-  <figure class="demo">
-    <div class="scr" data-seq="#fi-client|#fi-ver|#fi-inst">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;Fabric Installer</div>
-      <div class="bd" style="min-height:200px">
-        <div class="row"><span class="ui" id="fi-client">Client</span><span class="ui">Server</span></div>
-        <div class="lbl" style="margin-top:8px">Minecraft Version</div><div class="field" id="fi-ver" data-type="26.3"></div>
-        <div class="lbl">Loader Version</div><div class="field">latest</div>
-        <div class="row" style="justify-content:space-between"><span>☑ Create profile</span><span class="ui go" id="fi-inst">Install</span></div>
-        <div data-stage="3" hidden class="lbl" style="margin-top:6px">✓ Successfully installed</div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="m2cap"></span></figcaption>
-  </figure>
-</li>
-<li>
-  <h3 data-i="m3h"></h3>
-  <ol><li data-i="m3a"></li><li data-i="m3b"></li></ol>
-  <figure class="demo">
-    <div class="scr" data-seq="#run-in|#run-ok|#run-mods">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;Run</div>
-      <div class="bd" style="min-height:190px">
-        <div data-stage="0">
-          <div class="lbl">Open:</div><div class="field" id="run-in" data-type="%appdata%\.minecraft"></div>
-          <div class="row" style="justify-content:flex-end"><span class="ui" id="run-ok">OK</span><span class="ui">Cancel</span></div>
-        </div>
-        <div class="pop files" data-stage="2" hidden style="left:14px;top:14px;right:14px">
-          <div class="lbl">.minecraft</div>
-          <div><span class="ic"></span>config</div><div id="run-mods"><span class="ic"></span>mods</div><div><span class="ic"></span>resourcepacks</div><div><span class="ic"></span>saves</div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="m3cap"></span></figcaption>
-  </figure>
-</li>
-<li>
-  <h3 data-i="m4h"></h3>
-  <p data-i="m4p"></p>
-  <ul>
-    <li><b>Fabric API</b>: <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">modrinth.com/mod/fabric-api</a></li>
-    <li><b>Simple Voice Chat</b>: <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">modrinth.com/plugin/simple-voice-chat</a></li>
-    <li><b>Ziell Skills</b>: <a data-file-link="ziellskills" href="files/ziellskills.jar" download data-i="fromHere"></a></li>
-    <li><b>Farmer's Delight</b>: <a data-file-link="farmersdelight" href="files/farmersdelight.jar" download data-i="fromHere"></a></li>
-  </ul>
-  <div class="note" data-i="m4n"></div>
-</li>
-<li>
-  <h3 data-i="m5h"></h3>
-  <ul><li data-i="m5a"></li><li data-i="m5b"></li><li data-i="m5c"></li></ul>
-  <figure class="demo">
-    <div class="scr" data-seq="#ml-ver|#ml-fab|#ml-play">
-      <div class="tb"><i></i><i></i><i></i>&nbsp;Minecraft Launcher</div>
-      <div class="bd" style="min-height:170px;display:flex;flex-direction:column;justify-content:flex-end">
-        <div class="pop" data-stage="1" hidden style="left:12px;bottom:58px;width:210px">
-          <div class="it">Latest release</div><div class="it" id="ml-fab"><b>fabric-loader-26.3</b></div>
-        </div>
-        <div class="row" style="justify-content:space-between">
-          <span class="ui" id="ml-ver">Latest release ▾</span>
-          <span class="ui go" id="ml-play" style="padding:8px 34px">PLAY</span>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="m5cap"></span></figcaption>
-  </figure>
-</li>
-</ol>
-</div>
 </section>
 
-<!-- ===================== BEDROCK ===================== -->
-<section class="panel" id="p-bed" role="tabpanel" aria-labelledby="t-bed" hidden>
-<div class="progress"><span data-i="progress"></span><div class="bar"><i></i></div><span class="count"></span></div>
-<ol class="steps" data-track="bed">
-<li>
-  <h3 data-i="b1h"></h3>
-  <p data-i="b1p"></p>
-</li>
-<li>
-  <h3 data-i="b2h"></h3>
-  <ul><li data-i="b2a"></li><li data-i="b2b"></li><li data-i="b2c"></li></ul>
-  <figure class="demo">
-    <div class="scr" style="background:#232833;padding:14px 0" data-seq="#bp-play|#bp-servers|#bp-add|#bp-name|#bp-addr|#bp-port|#bp-save">
-      <div class="phone">
-        <div data-stage="0" class="solo" style="text-align:center">
-          <div style="font:700 20px 'Pixelify Sans',monospace;color:#fff;margin:10px 0 18px;text-shadow:2px 2px 0 #222">MINECRAFT</div>
-          <span class="ui mc" id="bp-play">Play</span><span class="ui mc">Settings</span>
-        </div>
-        <div data-stage="1" class="solo" hidden>
-          <div class="ptabs"><span>Worlds</span><span>Friends</span><span id="bp-servers">Servers</span></div>
-          <div data-stage="2" hidden><span class="ui mc" id="bp-add">Add Server</span></div>
-        </div>
-        <div data-stage="3" class="solo" hidden style="color:#fff">
-          <b>Add Server</b>
-          <div class="lbl" style="color:#dbe4f5">Server Name</div><div class="field" id="bp-name" data-type="Evanthe"></div>
-          <div class="lbl" style="color:#dbe4f5">Server Address</div><div class="field" id="bp-addr" data-type="sgp-3.zknesia.app"></div>
-          <div class="lbl" style="color:#dbe4f5">Port</div><div class="field" id="bp-port" data-type="19449"></div>
-          <span class="ui mc" id="bp-save">Save</span>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span data-i="b2cap"></span></figcaption>
-  </figure>
-  <div class="warn" data-i="b2w"></div>
-</li>
-<li>
-  <h3 data-i="b3h"></h3>
-  <p data-i="b3p"></p>
-  <p class="note" data-i="b3n"></p>
-</li>
-</ol>
-<details>
-  <summary data-i="consoleQ"></summary>
-  <p data-i="consoleA"></p>
-</details>
+<!-- ================= FITUR (stacking cards) ================= -->
+<section class="wrap" aria-labelledby="h-feat">
+  <div class="kicker" data-t="featK">Fitur utama</div>
+  <h2 class="h-big" id="h-feat" data-t="featH"></h2>
+  <div class="stack" style="margin-top:40px">
+    <div class="stack-item"><article class="scard c-mustard">
+      <div class="t"><div><span class="key"><kbd>K</kbd><span data-t="f1k"></span></span><h3 data-t="f1h"></h3><p data-t="f1p"></p></div>
+        <div class="tags"><span>Mining</span><span>Combat</span><span>Farming</span><span>Novice → Ascended</span></div></div>
+      <div class="vis"><span class="glyph" style="color:var(--bark)">100</span><span class="num">01</span></div>
+    </article></div>
+    <div class="stack-item"><article class="scard c-berry">
+      <div class="t"><div><span class="key"><kbd>J</kbd><span data-t="f2k"></span></span><h3 data-t="f2h"></h3><p data-t="f2p"></p></div>
+        <div class="tags"><span>Pity 90</span><span>★4 / 10</span><span>C1–C6</span></div></div>
+      <div class="vis"><img src="img/show/ult-3.webp" alt="" loading="lazy"><span class="num" style="color:var(--berry)">02</span></div>
+    </article></div>
+    <div class="stack-item"><article class="scard c-pumpkin">
+      <div class="t"><div><span class="key"><kbd>O</kbd><span data-t="f3k"></span></span><h3 data-t="f3h"></h3><p data-t="f3p"></p></div>
+        <div class="tags"><span>Free</span><span>Premium</span><span data-t="f3tag">30 hari</span></div></div>
+      <div class="vis"><img src="img/show/ult-2.webp" alt="" loading="lazy"><span class="num" style="color:var(--pumpkin)">03</span></div>
+    </article></div>
+    <div class="stack-item"><article class="scard c-moss">
+      <div class="t"><div><span class="key"><kbd>U</kbd><span data-t="f4k"></span></span><h3 data-t="f4h"></h3><p data-t="f4p"></p></div>
+        <div class="tags"><span>/home</span><span>/rtp</span><span>/guide</span><span>Quest</span></div></div>
+      <div class="vis"><img src="img/show/cupid-idle.webp" alt="" loading="lazy"><span class="num" style="color:var(--moss)">04</span></div>
+    </article></div>
+    <div class="stack-item"><article class="scard c-bark">
+      <div class="t"><div><span class="key"><kbd>⚔</kbd><span data-t="f5k"></span></span><h3 data-t="f5h"></h3><p data-t="f5p"></p></div>
+        <div class="tags"><span>Party ≤ 10</span><span>Ender Dragon</span><span data-t="f5tag">Reset Isnin</span></div></div>
+      <div class="vis"><img src="img/show/ult-4.webp" alt="" loading="lazy"><span class="num" style="color:var(--bark)">05</span></div>
+    </article></div>
+    <div class="stack-item"><article class="scard c-rust">
+      <div class="t"><div><span class="key"><kbd>♥</kbd><span data-t="f6k"></span></span><h3 data-t="f6h"></h3><p data-t="f6p"></p></div>
+        <div class="tags"><span data-t="f6tag">8 warna</span><span>Breeding</span><span>👑 🎀 🌼</span></div></div>
+      <div class="vis"><span class="glyph" aria-hidden="true">ʕ•ᴥ•ʔ</span><span class="num">06</span></div>
+    </article></div>
+  </div>
 </section>
 
-<!-- ===================== FAIL ===================== -->
-<h2 id="files" data-i="filesH"></h2>
-<p data-i="filesLead"></p>
-<div class="tblwrap">
-<table>
-  <thead><tr><th data-i="thFile"></th><th data-i="thWhat"></th><th data-i="thFor"></th><th data-i="thLink"></th></tr></thead>
-  <tbody id="filesBody"></tbody>
-</table>
-</div>
-<div class="note" data-i="filesNote"></div>
+<!-- ================= MASIH ADA LAGI ================= -->
+<section class="sec wrap" aria-labelledby="h-more">
+  <div class="kicker" data-t="moreK">Dan masih ada lagi ✽</div>
+  <h2 class="h-big" id="h-more" style="margin-bottom:34px" data-t="moreH"></h2>
+  <div class="more"><ul>
+    <li><span data-t="m1" data-vf></span><small data-t="m1d"></small></li>
+    <li><span data-t="m2" data-vf data-stagger="last"></span><small data-t="m2d"></small></li>
+    <li><span data-t="m3" data-vf data-stagger="center"></span><small data-t="m3d"></small></li>
+    <li><span data-t="m4" data-vf></span><small data-t="m4d"></small></li>
+    <li><span data-t="m5" data-vf data-stagger="last"></span><small data-t="m5d"></small></li>
+    <li><span data-t="m6" data-vf data-stagger="center"></span><small data-t="m6d"></small></li>
+    <li><span data-t="m7" data-vf></span><small data-t="m7d"></small></li>
+    <li><span data-t="m8" data-vf data-stagger="last"></span><small data-t="m8d"></small></li>
+  </ul></div>
+</section>
 
-<!-- ===================== KEMAS KINI ===================== -->
-<h2 id="update" data-i="updH"></h2>
-<p data-i="updLead"></p>
-<div class="card">
-  <ol>
-    <li data-i="upd1"></li><li data-i="upd2"></li><li data-i="upd3"></li>
-    <li data-i="upd4"></li><li data-i="upd5"></li><li data-i="upd6"></li>
-  </ol>
-  <div class="note" data-i="updN1"></div>
-  <div class="note" data-i="updN2"></div>
-</div>
+<!-- ================= CTA ================= -->
+<section class="wrap" style="padding-bottom:30px">
+  <div class="band">
+    <h2 data-t="bandH"></h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn-ev hot" href="tutorial.html"><span data-t="ctaJoin" data-ls data-stagger="center">Cara masuk</span><span class="arr">→</span></a>
+      <a class="btn-ev" href="topup.html"><span data-t="shop" data-ls data-stagger="center">Top up</span></a>
+    </div>
+  </div>
+</section>
 
-<h2 id="changelog" data-i="clH"></h2>
-<div id="clBody"></div>
+</div><!-- /page -->
 
-<h2 data-i="helpH"></h2>
-<details><summary data-i="h1q"></summary><p data-i="h1a"></p></details>
-<details><summary data-i="h2q"></summary><p data-i="h2a"></p></details>
-<details><summary data-i="h3q"></summary><p data-i="h3a"></p></details>
-<details><summary data-i="h4q"></summary><p data-i="h4a"></p></details>
-<details><summary data-i="h5q"></summary><p data-i="h5a"></p></details>
-<details><summary data-i="h6q"></summary><p data-i="h6a"></p></details>
-
-<footer data-i="foot"></footer>
-</main>
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+      <li><a href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/latest" target="_blank" rel="noopener">Ziell Skills ↗</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
 
 <script>
-/* =====================================================================
-   SENARAI FAIL / DAFTAR FILE / FILE LIST  (edit di sini sahaja)
-   - "untuk": "mudah" (CurseForge), "manual", atau "keduanya".
-   - "fungsi" boleh satu teks, atau { ms:"...", id:"...", en:"..." }.
-   - Fail yang belum dimuat naik ke folder files/ dipaparkan sebagai "Belum tersedia".
-   ===================================================================== */
-var FILES = [
-  {
-    id: "ziellskills",
-    nama: "Ziell Skills (.jar)",
-    fungsi: {
-      ms: "Mod server ini versi terbaharu. Letak dalam folder mods, gantikan yang lama.",
-      id: "Mod server ini versi terbaru. Taruh di folder mods, ganti yang lama.",
-      en: "This server's mod, newest version. Put it in the mods folder and remove the old one."
-    },
-    untuk: "keduanya",
-    versi: "1.0.95",
-    url: "files/ziellskills.jar"
-  },
-  {
-    id: "farmersdelight",
-    nama: "Farmer's Delight (.jar)",
-    fungsi: {
-      ms: "Mod masakan dan ladang yang dipakai server. Wajib. Letak dalam folder mods.",
-      id: "Mod masak dan pertanian yang dipakai server. Wajib. Taruh di folder mods.",
-      en: "Cooking and farming mod the server uses. Required. Put it in the mods folder."
-    },
-    untuk: "keduanya",
-    versi: "26.3-3.6.30",
-    url: "files/farmersdelight.jar"
-  }
-  // contoh: ,{ id:"shader", nama:"Shader (.zip)", fungsi:"Opsional", untuk:"keduanya", versi:"", url:"files/shader.zip" }
-];
-
-/* =====================================================================
-   CHANGELOG  (versi baharu di PALING ATAS)
-   - "jenis": "klien" atau "server".
-   - "perkara": senarai ayat, atau { ms:[...], id:[...], en:[...] }.
-   ===================================================================== */
-var CHANGELOG = [
-  { versi: "1.0.53", tarikh: "2026-11-29", jenis: "server", perkara: {
-      ms: ["Duduk di tangga atau slab bawah: klik kanan dengan tangan kosong, tekan Shift untuk berdiri. /sit untuk duduk di tempat. Ciri ini di server, jadi pemain v1.0.51 pun boleh duduk.",
-           "Pilihan (klien): theme tidak lagi bertukar sendiri.",
-           "Pilihan (klien): 16 warna theme (baharu: Maple, Meadow, Lavender, Moonlit, Mint, Peach, Lemon, Cloudy Sky, Cherry, Bubblegum), setiap satu dengan hiasan comel: sakura, kerang, awan, ceri dan lain-lain.",
-           "Pilihan (klien): bentuk GUI baharu \"Shaped\" untuk semua warna: peti bertudung, inventori berbentuk beg, crafting berbentuk meja, relau bercerobong.",
-           "Pilihan (klien): menu ESC → ✿ GUI settings untuk theme, hiasan (on/off, saiz), menu di tepi.",
-           "Pilihan (klien): butang Side membetulkan bingkai peti yang tertinggal di tengah.",
-           "Pemain v1.0.51 masih boleh masuk dan main. Kemas kini klien hanya untuk dapat theme baharu.",
-           "Mahu menu 3D terapung? Pasang mod Spatial GUI (Fabric 26.3) + YACL + Mod Menu dari Modrinth. Tidak wajib."],
-      id: ["Duduk di tangga atau slab bawah: klik kanan dengan tangan kosong, tekan Shift untuk berdiri. /sit untuk duduk di tempat. Fitur ini di server, jadi pemain v1.0.51 juga bisa duduk.",
-           "Opsional (client): theme tidak lagi ganti sendiri.",
-           "Opsional (client): 16 warna theme (baru: Maple, Meadow, Lavender, Moonlit, Mint, Peach, Lemon, Cloudy Sky, Cherry, Bubblegum), masing-masing dengan ornamen lucu: sakura, kerang, awan, ceri, dan lainnya.",
-           "Opsional (client): bentuk GUI baru \"Shaped\" untuk semua warna: chest bertutup, inventory berbentuk tas, crafting berbentuk meja, furnace bercerobong.",
-           "Opsional (client): menu ESC → ✿ GUI settings untuk theme, ornamen (on/off, ukuran), menu di samping.",
-           "Opsional (client): tombol Side sekarang memindahkan frame chest juga, bukan cuma slotnya.",
-           "Pemain v1.0.51 tetap bisa masuk dan main. Update client cuma untuk dapat theme baru.",
-           "Mau menu 3D melayang? Pasang mod Spatial GUI (Fabric 26.3) + YACL + Mod Menu dari Modrinth. Tidak wajib."],
-      en: ["Sit on stairs or bottom slabs: right-click with an empty hand, press Shift to stand up. /sit sits where you are. This runs on the server, so v1.0.51 players can sit too.",
-           "Optional (client): your theme no longer resets by itself.",
-           "Optional (client): 16 theme colours (new: Maple, Meadow, Lavender, Moonlit, Mint, Peach, Lemon, Cloudy Sky, Cherry, Bubblegum), each with cute ornaments: sakura, shells, clouds, cherries and more.",
-           "Optional (client): new \"Shaped\" GUI in every colour: chest with a lid, backpack inventory, table-shaped crafting, furnace with a chimney.",
-           "Optional (client): ESC menu → ✿ GUI settings for theme, ornaments (on/off, size), menus on the side.",
-           "Optional (client): the Side button now moves the chest frame along with its slots.",
-           "v1.0.51 players can still join and play. Update the client only to get the new themes.",
-           "Want floating 3D menus? Install Spatial GUI (Fabric 26.3) + YACL + Mod Menu from Modrinth. Optional."] } },
-  { versi: "1.0.51", tarikh: "2026-11-28", jenis: "klien", perkara: {
-      ms: ["Kekunci G untuk hidup/mati Auto pada Interact in world, walaupun menu disembunyikan.",
-           "Grid 3x3 mini di skrin untuk crafting table, sama susunan dengan item sebenar di atas meja."],
-      id: ["Tombol G untuk menyalakan/mematikan Auto pada Interact in world, walaupun menu disembunyikan.",
-           "Grid 3x3 mini di layar untuk crafting table, susunannya sama dengan item asli di atas meja."],
-      en: ["G key turns Auto for Interact in world on or off, even while the menu is hidden.",
-           "Small 3x3 grid on screen for the crafting table, laid out like the real items on the table."] } },
-  { versi: "1.0.50", tarikh: "2026-11-28", jenis: "klien", perkara: {
-      ms: ["Klik kanan pada meja tidak lagi membuka semula menu vanilla semasa Interact in world aktif."],
-      id: ["Klik kanan pada meja tidak lagi membuka ulang menu vanilla saat Interact in world aktif."],
-      en: ["Right-clicking the table no longer reopens the vanilla menu while Interact in world is active."] } },
-  { versi: "1.0.49", tarikh: "", jenis: "server", perkara: {
-      ms: ["Ciri baharu: butang Interact in world pada crafting table, enchanting table, anvil dan smithing table."],
-      id: ["Fitur baru: tombol Interact in world pada crafting table, enchanting table, anvil, dan smithing table."],
-      en: ["New: Interact in world button on the crafting table, enchanting table, anvil and smithing table."] } }
-];
-
-/* =====================================================================
-   TEKS HALAMAN / PAGE TEXT
-   ===================================================================== */
-var T = {
+window.PAGE_T = {
 ms: {
-  title:"Cara masuk Evanthe",
-  lead:"Ikut langkah satu demi satu. Pilih <b>Java</b> kalau main di PC, atau <b>Bedrock</b> kalau main di telefon. Untuk Java, cara paling mudah ialah melalui <b>CurseForge</b>.",
-  addrJava:"Server Address", addrBed:"Address dan Port diisi berasingan", bedrockTitle:"Bedrock (telefon)", bedrockTab:"Bedrock (telefon)",
-  copy:"Salin", copied:"Disalin!",
-  subCF:"Cara mudah: CurseForge", rec:"disyorkan", subMan:"Cara manual",
-  progress:"Kemajuan", tick:"Siap", ticked:"Siap ✓", replay:"Main semula",
-  cf1h:"Sediakan akaun Minecraft Java",
-  cf1p:"Anda perlukan <b>Minecraft Java Edition yang asli</b> (akaun Microsoft). Kalau belum ada, beli di <a href=\"https://www.minecraft.net\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>. Server ini guna versi <b>26.3</b> dengan <b>Fabric</b>.",
-  cf2h:"Pasang aplikasi CurseForge",
-  cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, muat turun untuk Windows, jalankan fail itu dan ikut pemasangan sehingga selesai. Kemudian buka CurseForge.",
-  cf2c:"Pada skrin utama, klik <b>Minecraft</b>.",
-  cf3h:"Muat turun fail mod dari laman ini",
-  cf3p:"Di bahagian <a href=\"#files\">Fail yang diperlukan</a>, muat turun <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan sebagai .jar, jangan buka.",
-  cf4h:"Buat profil Fabric 26.3 di CurseForge",
-  cf4p:"Klik <b>Create Custom Profile</b>, beri nama (contoh: Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaharu), kemudian <b>Create</b>. Selepas itu buka profil, klik <b>Add Content</b>, cari dan pasang <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
-  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
-  cf4n:"Nama butang mungkin sedikit berbeza mengikut versi aplikasi. Farmer's Delight perlukan Fabric Loader <b>0.19.5</b> atau lebih baharu, jadi pilih versi Fabric terbaharu.",
-  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
-  cf5p:"Letak kedua-dua fail .jar tadi ke dalam folder mods profil:",
-  cf5a:"Klik nama profil yang baru dibuat.",
-  cf5b:"Klik ikon <b>⋮</b> di sebelah butang Play, pilih <b>Open Folder</b>.",
-  cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"Kalau ada fail <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>padam</b> dahulu.",
-  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke dalam folder <b>mods</b>.",
-  cf5cap:"⋮ → Open Folder → mods → masukkan kedua-dua fail.",
-  cf5w:"Pastikan hanya ada <b>satu</b> fail <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> dalam folder mods.",
-  cf6h:"Tetapkan RAM (disyorkan)",
-  cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Tetapkan sekitar <b>4096 MB</b> (4 GB), atau lebih kalau komputer anda ada RAM yang besar.",
-  cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
-  cf7h:"Main dan masuk server",
-  cf7a:"Klik <b>Play</b> pada profil anda. Log masuk dengan akaun Microsoft kalau diminta.",
-  cf7b:"Di menu utama, klik <b>Multiplayer</b> → <b>Add Server</b>.",
-  cf7c:"Isi <b>Server Name</b> sesuka hati, dan <b>Server Address</b>: <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  cf7d:"Klik <b>Done</b>, pilih server itu, kemudian <b>Join Server</b>.",
-  cf7cap:"Multiplayer → Add Server → isi alamat → Done.",
-  cf7rp:"Kalau server bertanya tentang <b>resource pack</b>, pilih <b>Yes</b>.",
-  addModH:"Cara menambah mod baharu",
-  addMod1:"Muat turun mod berformat <b>.jar</b> untuk <b>Minecraft 26.3</b> dan <b>Fabric</b>.",
-  addMod2:"Di CurseForge, klik profil anda → <b>⋮</b> → <b>Open Folder</b>.",
-  addMod3:"Masuk folder <b>mods</b>, seret fail .jar ke dalamnya.",
-  addMod4:"Tutup permainan kalau sedang berjalan, kemudian <b>Play</b> semula.",
-  addModN:"Untuk membuang mod, padam fail .jar itu dari folder yang sama.",
-  manWarn:"Cara manual guna Minecraft Launcher biasa. Hasilnya sama dengan CurseForge, cuma langkahnya lebih banyak.",
-  m1h:"Sediakan Minecraft Launcher",
-  m1p:"Pasang <b>Minecraft Launcher</b> dari <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, log masuk, jalankan versi <b>26.3</b> sekali sehingga menu utama, kemudian tutup.",
-  m2h:"Pasang Fabric",
-  m2a:"Muat turun <b>Fabric Installer</b> dari <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">fabricmc.net/use/installer</a> dan jalankan.",
-  m2b:"Pilih tab <b>Client</b>, isi <b>Minecraft Version</b> dengan <b>26.3</b>.",
-  m2c:"Pastikan <b>Create profile</b> ditanda, klik <b>Install</b>.",
-  m2cap:"Client → 26.3 → Install.",
-  m3h:"Buka folder mods",
-  m3a:"Tekan <kbd>Win</kbd> + <kbd>R</kbd>, taip <code translate=\"no\">%appdata%\\.minecraft</code>, tekan Enter.",
-  m3b:"Buka folder <b>mods</b>. Kalau belum ada, buat folder baharu bernama <code>mods</code>.",
-  m3cap:"Win + R → %appdata%\\.minecraft → mods.",
-  m4h:"Masukkan mod",
-  m4p:"Masukkan keempat-empat fail .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke dalam folder <b>mods</b>:",
-  fromHere:"muat turun dari laman ini",
-  m4n:"Di halaman mod, buka tab <b>Versions</b>, pilih versi untuk <b>26.3</b> + <b>Fabric</b>, kemudian Download.",
-  m5h:"Main dan masuk server",
-  m5a:"Di Minecraft Launcher, klik pilihan versi di kiri bawah, pilih <b>fabric-loader-26.3</b>, kemudian <b>Play</b>.",
-  m5b:"<b>Multiplayer</b> → <b>Add Server</b> → Server Address: <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  m5c:"<b>Done</b> → pilih server → <b>Join Server</b>. Kalau ditanya resource pack, pilih <b>Yes</b>.",
-  m5cap:"Pilih fabric-loader-26.3 → PLAY.",
-  b1h:"Buka Minecraft Bedrock",
-  b1p:"Guna Minecraft Bedrock di telefon (Android/iOS) atau Windows. Tidak perlu CurseForge atau mod.",
-  b2h:"Tambah server",
-  b2a:"Menu utama → <b>Play</b> → tab <b>Servers</b> → tatal ke bawah → <b>Add Server</b>.",
-  b2b:"<b>Server Address</b>: <code translate=\"no\">sgp-3.zknesia.app</code>",
-  b2c:"<b>Port</b>: <code translate=\"no\">19449</code>",
-  b2cap:"Play → Servers → Add Server → isi → Save.",
-  b2w:"Jangan tulis <code>:19156</code> di sini. Itu port Java. Untuk Bedrock guna <b>19449</b>.",
-  b3h:"Simpan dan masuk",
-  b3p:"Klik <b>Save</b>, pilih server yang baru dibuat, kemudian join.",
-  b3n:"Nama anda di server mungkin bermula dengan titik (contohnya <code>.NamaAnda</code>). Itu biasa bagi pemain Bedrock.",
-  consoleQ:"Main di konsol (Xbox, PlayStation, Switch)?",
-  consoleA:"Konsol biasanya tiada butang Add Server. Anda perlukan cara tambahan seperti BedrockConnect. Tanya admin kalau perlukan bantuan.",
-  filesH:"Fail yang diperlukan",
-  filesLead:"Lajur <b>Untuk cara</b> menunjukkan fail mana dipakai dalam cara CurseForge atau manual. Pemain Bedrock tidak perlu muat turun apa-apa.",
-  thFile:"Fail", thWhat:"Fungsi", thFor:"Untuk cara", thLink:"Pautan",
-  forEasy:"CurseForge", forMan:"Manual", forBoth:"Kedua-duanya",
-  download:"Muat turun", notYet:"Belum tersedia",
-  filesNote:"Fabric API dan Simple Voice Chat dipasang melalui CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari laman ini.",
-  updH:"Cara kemas kini Ziell Skills",
-  updLead:"Bila admin umumkan versi baharu (di bawah dan di Discord), ikut langkah ini.",
-  upd1:"Baca <a href=\"#changelog\">changelog</a>: kemas kini untuk <b>Klien</b> sahaja atau <b>Server + klien</b>.",
-  upd2:"<b>Tutup Minecraft</b> sepenuhnya.",
-  upd3:"Muat turun fail Ziell Skills terbaharu dari <a href=\"#files\">Fail yang diperlukan</a>.",
-  upd4:"Buka folder mods: CurseForge → profil → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Padam</b> fail <code>ziellskills</code> lama, masukkan yang baharu. Mesti tinggal <b>satu</b> sahaja.",
-  upd6:"Buka permainan. Semak versi di <b>Mod Menu</b> → Ziell Skills.",
-  updN1:"<b>Klien sahaja</b>: server tidak perlu dikemas kini, terus main. <b>Server + klien</b>: tunggu admin restart server dahulu.",
-  updN2:"Kalau <b>Farmer's Delight</b> dikemas kini, ganti failnya dengan cara yang sama.",
-  clH:"Changelog Ziell Skills", clClient:"Klien sahaja", clServer:"Server + klien",
-  helpH:"Kalau ada masalah",
-  h1q:"Tidak boleh join / “Incompatible mod” / versi tidak sepadan",
-  h1a:"Pastikan profil guna <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan hanya ada satu fail <code>ziellskills</code> dalam folder mods. Kalau ralat menyebut mod tertentu (contohnya farmersdelight), mod itu mesti dipasang dengan versi yang sama seperti di server.",
-  h2q:"Permainan tiba-tiba tutup atau crash",
-  h2a:"Naikkan RAM (langkah RAM di atas). Kalau masih crash, hantar fail <code>logs/latest.log</code> dari folder profil kepada admin.",
-  h3q:"“Can’t connect to server” di Bedrock",
-  h3a:"Semak ejaan address (<code>sgp-3.zknesia.app</code>) dan port <code>19449</code>. Pastikan tiada ruang kosong.",
-  h5q:"Bedrock: “This server requires Fabric Loader and Fabric API…” (farmersdelight)",
-  h5a:"Ini bukan salah telefon anda. Mod <b>Farmer's Delight</b> di server perlu dipasang di klien, dan Bedrock tidak boleh memasang mod. <b>Untuk admin:</b> pasang <a href=\"https://modrinth.com/mod/farmers-delight-polymer\" target=\"_blank\" rel=\"noopener\">Polymer Patch for Farmer's Delight</a> (versi 26.3) ke folder <code>mods</code> server, di sebelah Farmer's Delight dan Polymer, kemudian restart. Selepas itu pemain Bedrock dan Java tanpa mod boleh masuk.",
-  h6q:"Bedrock: ralat “Terracotta” atau tidak dapat sambung",
-  h6a:"Semak: <b>Server Address</b> hanya <code>sgp-3.zknesia.app</code> (tanpa <code>:19156</code>), <b>Port</b> <code>19449</code>. Padam server lama dari senarai dan tambah semula, kemas kini Minecraft, cuba data mudah alih jika WiFi menyekat. Jika masih gagal, hantar tangkapan skrin “Show details” kepada admin.",
-  h4q:"Permainan lag atau FPS rendah",
-  h4a:"Options → Video Settings: kurangkan <b>Render Distance</b> ke 10–12 dan <b>Particles</b> ke Decreased.",
-  foot:"Ada soalan? Tanya di Discord server."
+  eyebrow:"Server Minecraft · Java & Bedrock",
+  rotPre:"Survival yang",
+  rot:["seronok ✽","santai","penuh skill","bersama kawan","bukan pay-to-win"],
+  lead:"Survival biasa, tapi dengan banyak bonus: skill sampai Lv 100, quest Guild, gacha skin, Battle Pass, Weekly Boss dan hamster peliharaan. Semuanya dari satu mod, dan mod itu dikemas kini sendiri.",
+  ctaJoin:"Cara masuk", scroll:"Skrol ↓",
+  introK:"Apa itu Evanthe",
+  introP:"Main, naik level, kumpul Rex dan Astral, lepas tu tayang skin baharu. Semua yang dijual hanyalah <b>rupa atau mata wang</b>, tidak pernah kuasa tambahan.",
+  st1:"8 skill, setiap satu sampai Lv 100", st2:"achievement Ziell Skills", st3:"enchant baharu dengan kegunaan sendiri", st4:"pemain satu party Weekly Boss",
+  featK:"Ciri utama", featH:"Satu mod, <em>banyak</em> keseronokan.",
+  f1k:"Skills", f1h:"Skill <em>Lv 100</em>", f1p:"8 skill: menggali, bertarung, bertani dan lain-lain. Perk makin kuat setiap level, dan jumlah level menjadi gelaran kamu, dari Novice sampai Ascended.",
+  f2k:"Gacha", f2h:"Starfall <em>Wish</em>", f2p:"1 Astral = 1 wish. Tuah kamu disimpan (pity): setiap 10 wish sekurang-kurangnya ★4, dan wish ke-90 pasti skin ★5. Skin hanya kosmetik, tidak menambah damage.",
+  f3k:"Battle Pass", f3h:"Battle <em>Pass</em>", f3p:"Musim 30 hari. Misi harian dan mingguan beri Pass XP. Laluan Free dapat item setiap level; Premium dapat Astral, Rex, gelaran, halo, Echo Skull dan Echo Warden Bow.", f3tag:"30 hari",
+  f4k:"Guild", f4h:"Guild & <em>quest</em>", f4p:"Pangkalan semua pemain. Ambil kit percuma, 3 Astral dan 100 Rex pertama, quest harian, /home, /rtp, dan menu Weekly Boss. Bila-bila masa boleh balik ke sini.",
+  f5k:"Weekly Boss", f5h:"Weekly <em>Boss</em>", f5p:"Bentuk party sampai 10 orang dan terus dibawa ke arena End khas untuk lawan Ender Dragon. Mati tidak hilang barang. Ganjaran setiap minggu, reset Isnin 00:00 WIB.", f5tag:"Reset Isnin",
+  f6k:"Haiwan peliharaan", f6h:"Hamster <em>comel</em>", f6p:"8 warna, jinakkan dengan seeds, bawa di tangan, bahu atau kepala. Boleh membiak, simpan biji dalam pipi, dan pakai aksesori kepala.", f6tag:"8 warna",
+  moreK:"Dan banyak lagi ✽", moreH:"Benda kecil yang buat <em>hidup senang</em>.",
+  m1:"Copper Golem", m1d:"Kemas bilik stor sendiri, 20 kategori peti",
+  m2:"Enchant baharu", m2d:"33 enchant: Vampiric, Stormcaller, Quarry dan lain-lain",
+  m3:"Claim tanah", m3d:"Lindungi rumah percuma, sampai 2 kawasan 48 × 48",
+  m4:"Party Games", m4d:"Minigame beramai-ramai dengan kawan",
+  m5:"PvP Arena", m5d:"Arena khas untuk beradu kemahiran dengan pemain lain",
+  m6:"Achievements", m6d:"55 cabaran dengan ganjaran Rex dan Astral",
+  m7:"Timber & Vein", m7d:"Tebang satu pokok atau gali satu urat bijih sekaligus",
+  m8:"Auto update", m8d:"Mod muat turun versi baharu sendiri, tak perlu tukar fail",
+  bandH:"Sedia <em>main?</em>"
 },
 id: {
-  title:"Cara masuk Evanthe",
-  lead:"Ikuti langkahnya satu per satu. Pilih <b>Java</b> kalau main di PC, atau <b>Bedrock</b> kalau main di HP. Untuk Java, cara paling gampang lewat <b>CurseForge</b>.",
-  addrJava:"Server Address", addrBed:"Address dan Port diisi terpisah", bedrockTitle:"Bedrock (HP)", bedrockTab:"Bedrock (HP)",
-  copy:"Salin", copied:"Tersalin!",
-  subCF:"Cara gampang: CurseForge", rec:"disarankan", subMan:"Cara manual",
-  progress:"Progres", tick:"Selesai", ticked:"Selesai ✓", replay:"Putar ulang",
-  cf1h:"Siapkan akun Minecraft Java",
-  cf1p:"Kamu butuh <b>Minecraft Java Edition asli</b> (akun Microsoft). Kalau belum punya, beli di <a href=\"https://www.minecraft.net\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>. Server ini pakai versi <b>26.3</b> dengan <b>Fabric</b>.",
-  cf2h:"Pasang aplikasi CurseForge",
-  cf2p:"Buka <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download untuk Windows, jalankan file-nya dan ikuti instalasi sampai selesai. Lalu buka CurseForge.",
-  cf2c:"Di layar utama, klik <b>Minecraft</b>.",
-  cf3h:"Download file mod dari halaman ini",
-  cf3p:"Di bagian <a href=\"#files\">File yang dibutuhkan</a>, download <b>Ziell Skills (.jar)</b> dan <b>Farmer's Delight (.jar)</b>. Biarkan tetap .jar, jangan dibuka.",
-  cf4h:"Buat profil Fabric 26.3 di CurseForge",
-  cf4p:"Klik <b>Create Custom Profile</b>, kasih nama (misalnya Evanthe), pilih <b>Game Version 26.3</b> dan <b>Modloader Fabric</b> (terbaru), lalu <b>Create</b>. Setelah itu buka profilnya, klik <b>Add Content</b>, cari dan install <b>Fabric API</b> dan <b>Simple Voice Chat</b>.",
-  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
-  cf4n:"Nama tombol bisa sedikit beda tergantung versi aplikasinya. Farmer's Delight butuh Fabric Loader <b>0.19.5</b> atau lebih baru, jadi pilih versi Fabric terbaru.",
-  cf5h:"Masukkan Ziell Skills dan Farmer's Delight",
-  cf5p:"Taruh kedua file .jar tadi ke folder mods profil:",
-  cf5a:"Klik nama profil yang baru dibuat.",
-  cf5b:"Klik ikon <b>⋮</b> di sebelah tombol Play, pilih <b>Open Folder</b>.",
-  cf5c2:"Masuk ke folder <b>mods</b>.",
-  cf5d:"Kalau ada file <code>ziellskills</code> atau <code>farmersdelight</code> versi lama, <b>hapus</b> dulu.",
-  cf5e:"Seret <b>ziellskills.jar</b> dan <b>farmersdelight.jar</b> ke folder <b>mods</b>.",
-  cf5cap:"⋮ → Open Folder → mods → masukkan kedua file.",
-  cf5w:"Pastikan cuma ada <b>satu</b> file <code>ziellskills</code> dan <b>satu</b> <code>farmersdelight</code> di folder mods.",
-  cf6h:"Atur RAM (disarankan)",
-  cf6p:"Klik ikon <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Atur sekitar <b>4096 MB</b> (4 GB), atau lebih kalau RAM komputermu besar.",
-  cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
-  cf7h:"Main dan masuk server",
-  cf7a:"Klik <b>Play</b> di profilmu. Login dengan akun Microsoft kalau diminta.",
-  cf7b:"Di menu utama, klik <b>Multiplayer</b> → <b>Add Server</b>.",
-  cf7c:"Isi <b>Server Name</b> bebas, dan <b>Server Address</b>: <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  cf7d:"Klik <b>Done</b>, pilih server-nya, lalu <b>Join Server</b>.",
-  cf7cap:"Multiplayer → Add Server → isi alamat → Done.",
-  cf7rp:"Kalau server menanyakan <b>resource pack</b>, pilih <b>Yes</b>.",
-  addModH:"Cara menambah mod baru",
-  addMod1:"Download mod berformat <b>.jar</b> untuk <b>Minecraft 26.3</b> dan <b>Fabric</b>.",
-  addMod2:"Di CurseForge, klik profilmu → <b>⋮</b> → <b>Open Folder</b>.",
-  addMod3:"Masuk folder <b>mods</b>, seret file .jar ke dalamnya.",
-  addMod4:"Tutup game kalau sedang jalan, lalu <b>Play</b> lagi.",
-  addModN:"Untuk menghapus mod, hapus file .jar-nya dari folder yang sama.",
-  manWarn:"Cara manual pakai Minecraft Launcher biasa. Hasilnya sama dengan CurseForge, cuma langkahnya lebih banyak.",
-  m1h:"Siapkan Minecraft Launcher",
-  m1p:"Pasang <b>Minecraft Launcher</b> dari <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, login, jalankan versi <b>26.3</b> sekali sampai menu utama, lalu tutup.",
-  m2h:"Pasang Fabric",
-  m2a:"Download <b>Fabric Installer</b> dari <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">fabricmc.net/use/installer</a> lalu jalankan.",
-  m2b:"Pilih tab <b>Client</b>, isi <b>Minecraft Version</b> dengan <b>26.3</b>.",
-  m2c:"Pastikan <b>Create profile</b> dicentang, klik <b>Install</b>.",
-  m2cap:"Client → 26.3 → Install.",
-  m3h:"Buka folder mods",
-  m3a:"Tekan <kbd>Win</kbd> + <kbd>R</kbd>, ketik <code translate=\"no\">%appdata%\\.minecraft</code>, tekan Enter.",
-  m3b:"Buka folder <b>mods</b>. Kalau belum ada, buat folder baru bernama <code>mods</code>.",
-  m3cap:"Win + R → %appdata%\\.minecraft → mods.",
-  m4h:"Masukkan mod",
-  m4p:"Masukkan keempat file .jar ini (untuk <b>26.3</b> + <b>Fabric</b>) ke folder <b>mods</b>:",
-  fromHere:"download dari halaman ini",
-  m4n:"Di halaman mod, buka tab <b>Versions</b>, pilih versi untuk <b>26.3</b> + <b>Fabric</b>, lalu Download.",
-  m5h:"Main dan masuk server",
-  m5a:"Di Minecraft Launcher, klik pilihan versi di kiri bawah, pilih <b>fabric-loader-26.3</b>, lalu <b>Play</b>.",
-  m5b:"<b>Multiplayer</b> → <b>Add Server</b> → Server Address: <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  m5c:"<b>Done</b> → pilih server → <b>Join Server</b>. Kalau ditanya resource pack, pilih <b>Yes</b>.",
-  m5cap:"Pilih fabric-loader-26.3 → PLAY.",
-  b1h:"Buka Minecraft Bedrock",
-  b1p:"Pakai Minecraft Bedrock di HP (Android/iOS) atau Windows. Nggak perlu CurseForge atau mod.",
-  b2h:"Tambah server",
-  b2a:"Menu utama → <b>Play</b> → tab <b>Servers</b> → scroll ke bawah → <b>Add Server</b>.",
-  b2b:"<b>Server Address</b>: <code translate=\"no\">sgp-3.zknesia.app</code>",
-  b2c:"<b>Port</b>: <code translate=\"no\">19449</code>",
-  b2cap:"Play → Servers → Add Server → isi → Save.",
-  b2w:"Jangan tulis <code>:19156</code> di sini. Itu port Java. Untuk Bedrock pakai <b>19449</b>.",
-  b3h:"Simpan dan masuk",
-  b3p:"Klik <b>Save</b>, pilih server yang baru dibuat, lalu join.",
-  b3n:"Namamu di server mungkin diawali titik (misalnya <code>.NamaKamu</code>). Itu normal untuk pemain Bedrock.",
-  consoleQ:"Main di konsol (Xbox, PlayStation, Switch)?",
-  consoleA:"Konsol biasanya nggak punya tombol Add Server. Kamu butuh cara tambahan seperti BedrockConnect. Tanya admin kalau butuh bantuan.",
-  filesH:"File yang dibutuhkan",
-  filesLead:"Kolom <b>Untuk cara</b> menunjukkan file mana yang dipakai di cara CurseForge atau manual. Pemain Bedrock nggak perlu download apa pun.",
-  thFile:"File", thWhat:"Fungsi", thFor:"Untuk cara", thLink:"Link",
-  forEasy:"CurseForge", forMan:"Manual", forBoth:"Keduanya",
-  download:"Download", notYet:"Belum tersedia",
-  filesNote:"Fabric API dan Simple Voice Chat dipasang lewat CurseForge (<b>Add Content</b>) atau Modrinth, bukan dari halaman ini.",
-  updH:"Cara update Ziell Skills",
-  updLead:"Kalau admin mengumumkan versi baru (di bawah dan di Discord), ikuti langkah ini.",
-  upd1:"Baca <a href=\"#changelog\">changelog</a>: update untuk <b>Client</b> saja atau <b>Server + client</b>.",
-  upd2:"<b>Tutup Minecraft</b> sepenuhnya.",
-  upd3:"Download file Ziell Skills terbaru dari <a href=\"#files\">File yang dibutuhkan</a>.",
-  upd4:"Buka folder mods: CurseForge → profil → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Hapus</b> file <code>ziellskills</code> yang lama, masukkan yang baru. Harus tinggal <b>satu</b>.",
-  upd6:"Buka game. Cek versinya di <b>Mod Menu</b> → Ziell Skills.",
-  updN1:"<b>Client saja</b>: server nggak perlu di-update, langsung main. <b>Server + client</b>: tunggu admin restart server dulu.",
-  updN2:"Kalau <b>Farmer's Delight</b> di-update, ganti file-nya dengan cara yang sama.",
-  clH:"Changelog Ziell Skills", clClient:"Client saja", clServer:"Server + client",
-  helpH:"Kalau ada masalah",
-  h1q:"Nggak bisa join / “Incompatible mod” / versi nggak cocok",
-  h1a:"Pastikan profil pakai <b>Minecraft 26.3</b> dan <b>Fabric</b>, dan cuma ada satu file <code>ziellskills</code> di folder mods. Kalau error menyebut mod tertentu (misalnya farmersdelight), mod itu harus dipasang dengan versi yang sama seperti di server.",
-  h2q:"Game tiba-tiba tertutup atau crash",
-  h2a:"Naikkan RAM (langkah RAM di atas). Kalau masih crash, kirim file <code>logs/latest.log</code> dari folder profil ke admin.",
-  h3q:"“Can’t connect to server” di Bedrock",
-  h3a:"Cek ejaan address (<code>sgp-3.zknesia.app</code>) dan port <code>19449</code>. Pastikan nggak ada spasi.",
-  h5q:"Bedrock: “This server requires Fabric Loader and Fabric API…” (farmersdelight)",
-  h5a:"Ini bukan salah HP kamu. Mod <b>Farmer's Delight</b> di server butuh dipasang di client, sedangkan Bedrock tidak bisa pasang mod. <b>Untuk admin:</b> pasang <a href=\"https://modrinth.com/mod/farmers-delight-polymer\" target=\"_blank\" rel=\"noopener\">Polymer Patch for Farmer's Delight</a> (versi 26.3) ke folder <code>mods</code> server, di samping Farmer's Delight dan Polymer, lalu restart. Setelah itu pemain Bedrock dan Java tanpa mod bisa masuk.",
-  h6q:"Bedrock: error “Terracotta” atau tidak bisa terhubung",
-  h6a:"Cek: <b>Server Address</b> cuma <code>sgp-3.zknesia.app</code> (tanpa <code>:19156</code>), <b>Port</b> <code>19449</code>. Hapus server lama dari daftar lalu tambah ulang, update Minecraft, coba pakai data seluler kalau WiFi memblokir. Kalau masih gagal, kirim screenshot “Show details” ke admin.",
-  h4q:"Game lag atau FPS rendah",
-  h4a:"Options → Video Settings: turunkan <b>Render Distance</b> ke 10–12 dan <b>Particles</b> ke Decreased.",
-  foot:"Ada pertanyaan? Tanya di Discord server."
+  eyebrow:"Server Minecraft · Java & Bedrock",
+  rotPre:"Survival yang",
+  rot:["seru ✽","santai","penuh skill","bareng teman","bukan pay-to-win"],
+  lead:"Survival biasa, tapi dengan banyak bonus: skill sampai Lv 100, quest Guild, gacha skin, Battle Pass, Weekly Boss, sampai hamster peliharaan. Semuanya dari satu mod, dan mod-nya update sendiri.",
+  ctaJoin:"Cara masuk", scroll:"Scroll ↓",
+  introK:"Apa itu Evanthe",
+  introP:"Main, naik level, kumpulin Rex dan Astral, terus pamerin skin baru. Semua yang dijual cuma <b>tampilan atau mata uang</b>, nggak pernah nambah kekuatan.",
+  st1:"8 skill, masing-masing sampai Lv 100", st2:"achievement Ziell Skills", st3:"enchant baru dengan kegunaannya sendiri", st4:"pemain per party Weekly Boss",
+  featK:"Fitur utama", featH:"Satu mod, <em>banyak</em> keseruan.",
+  f1k:"Skills", f1h:"Skill <em>Lv 100</em>", f1p:"8 skill: nambang, bertarung, bertani, dan lainnya. Perk makin kuat tiap level, dan total level jadi titelmu, dari Novice sampai Ascended.",
+  f2k:"Gacha", f2h:"Starfall <em>Wish</em>", f2p:"1 Astral = 1 wish. Hokimu tersimpan (pity): tiap 10 wish minimal ★4, dan wish ke-90 pasti skin ★5. Skin cuma kosmetik, nggak nambah damage.",
+  f3k:"Battle Pass", f3h:"Battle <em>Pass</em>", f3p:"Season 30 hari. Misi harian dan mingguan kasih Pass XP. Jalur Free dapat item tiap level; Premium dapat Astral, Rex, titel, halo, Echo Skull, dan Echo Warden Bow.", f3tag:"30 hari",
+  f4k:"Guild", f4h:"Guild & <em>quest</em>", f4p:"Markas semua pemain. Ambil kit gratis, 3 Astral dan 100 Rex pertama, quest harian, /home, /rtp, dan menu Weekly Boss. Kapan pun bisa balik ke sini.",
+  f5k:"Weekly Boss", f5h:"Weekly <em>Boss</em>", f5p:"Bentuk party sampai 10 orang, langsung di-teleport ke arena End khusus buat lawan Ender Dragon. Mati nggak bikin barang hilang. Hadiah tiap minggu, reset Senin 00.00 WIB.", f5tag:"Reset Senin",
+  f6k:"Peliharaan", f6h:"Hamster <em>gemes</em>", f6p:"8 warna, dijinakkan pakai seeds, dibawa di tangan, bahu, atau kepala. Bisa breeding, nyimpen biji di pipi, dan pakai aksesori kepala.", f6tag:"8 warna",
+  moreK:"Dan masih banyak lagi ✽", moreH:"Hal kecil yang bikin <em>hidup gampang</em>.",
+  m1:"Copper Golem", m1d:"Rapiin gudang sendiri, 20 kategori chest",
+  m2:"Enchant baru", m2d:"33 enchant: Vampiric, Stormcaller, Quarry, dan lainnya",
+  m3:"Claim tanah", m3d:"Lindungi rumah gratis, sampai 2 area 48 × 48",
+  m4:"Party Games", m4d:"Minigame rame-rame bareng teman",
+  m5:"PvP Arena", m5d:"Arena khusus buat adu skill sama pemain lain",
+  m6:"Achievements", m6d:"55 tantangan dengan hadiah Rex dan Astral",
+  m7:"Timber & Vein", m7d:"Tebang satu pohon atau gali satu urat ore sekaligus",
+  m8:"Auto update", m8d:"Mod unduh versi baru sendiri, nggak perlu ganti file",
+  bandH:"Siap <em>main?</em>"
 },
 en: {
-  title:"How to join Evanthe",
-  lead:"Follow the steps one by one. Pick <b>Java</b> if you play on PC, or <b>Bedrock</b> if you play on a phone. On Java, the easiest way is through <b>CurseForge</b>.",
-  addrJava:"Server Address", addrBed:"Address and Port go in separate boxes", bedrockTitle:"Bedrock (phone)", bedrockTab:"Bedrock (phone)",
-  copy:"Copy", copied:"Copied!",
-  subCF:"Easy way: CurseForge", rec:"recommended", subMan:"Manual way",
-  progress:"Progress", tick:"Done", ticked:"Done ✓", replay:"Replay",
-  cf1h:"Get a Minecraft Java account",
-  cf1p:"You need the <b>real Minecraft Java Edition</b> (Microsoft account). If you don't have it, buy it at <a href=\"https://www.minecraft.net\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>. This server runs <b>26.3</b> with <b>Fabric</b>.",
-  cf2h:"Install the CurseForge app",
-  cf2p:"Go to <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com/download/app</a>, download it for Windows, run the file and finish the setup. Then open CurseForge.",
-  cf2c:"On the home screen, click <b>Minecraft</b>.",
-  cf3h:"Download the mod files from this page",
-  cf3p:"In <a href=\"#files\">Files you need</a>, download <b>Ziell Skills (.jar)</b> and <b>Farmer's Delight (.jar)</b>. Keep them as .jar files, don't open them.",
-  cf4h:"Create a Fabric 26.3 profile in CurseForge",
-  cf4p:"Click <b>Create Custom Profile</b>, give it a name (for example Evanthe), choose <b>Game Version 26.3</b> and <b>Modloader Fabric</b> (latest), then <b>Create</b>. Then open the profile, click <b>Add Content</b>, and search for and install <b>Fabric API</b> and <b>Simple Voice Chat</b>.",
-  cf4c:"Create Custom Profile → 26.3 → Fabric → Create.",
-  cf4n:"Button names can differ a little between app versions. Farmer's Delight needs Fabric Loader <b>0.19.5</b> or newer, so pick the latest Fabric version.",
-  cf5h:"Add Ziell Skills and Farmer's Delight",
-  cf5p:"Put both .jar files into the profile's mods folder:",
-  cf5a:"Click the name of the profile you just made.",
-  cf5b:"Click the <b>⋮</b> icon next to Play and choose <b>Open Folder</b>.",
-  cf5c2:"Open the <b>mods</b> folder.",
-  cf5d:"If there is an older <code>ziellskills</code> or <code>farmersdelight</code> file, <b>delete</b> it first.",
-  cf5e:"Drag <b>ziellskills.jar</b> and <b>farmersdelight.jar</b> into the <b>mods</b> folder.",
-  cf5cap:"⋮ → Open Folder → mods → add both files.",
-  cf5w:"Make sure there is only <b>one</b> <code>ziellskills</code> and <b>one</b> <code>farmersdelight</code> file in the mods folder.",
-  cf6h:"Set the RAM (recommended)",
-  cf6p:"Click <b>⚙ Settings</b> → <b>Minecraft</b> → <b>Allocated Memory</b>. Set it to about <b>4096 MB</b> (4 GB), or more if your computer has plenty of RAM.",
-  cf6c:"⚙ → Minecraft → Allocated Memory: 4096 MB.",
-  cf7h:"Play and join the server",
-  cf7a:"Click <b>Play</b> on your profile. Sign in with your Microsoft account if asked.",
-  cf7b:"In the main menu, click <b>Multiplayer</b> → <b>Add Server</b>.",
-  cf7c:"Give it any <b>Server Name</b>, and set <b>Server Address</b> to <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  cf7d:"Click <b>Done</b>, select the server, then <b>Join Server</b>.",
-  cf7cap:"Multiplayer → Add Server → type the address → Done.",
-  cf7rp:"If the server asks about a <b>resource pack</b>, choose <b>Yes</b>.",
-  addModH:"Adding another mod",
-  addMod1:"Download the mod as a <b>.jar</b> for <b>Minecraft 26.3</b> and <b>Fabric</b>.",
-  addMod2:"In CurseForge, click your profile → <b>⋮</b> → <b>Open Folder</b>.",
-  addMod3:"Open the <b>mods</b> folder and drag the .jar into it.",
-  addMod4:"Close the game if it's running, then press <b>Play</b> again.",
-  addModN:"To remove a mod, delete its .jar from the same folder.",
-  manWarn:"The manual way uses the normal Minecraft Launcher. You end up with the same setup as CurseForge, just with more steps.",
-  m1h:"Get the Minecraft Launcher",
-  m1p:"Install the <b>Minecraft Launcher</b> from <a href=\"https://www.minecraft.net/download\" target=\"_blank\" rel=\"noopener\">minecraft.net</a>, sign in, run version <b>26.3</b> once until the main menu, then close it.",
-  m2h:"Install Fabric",
-  m2a:"Download the <b>Fabric Installer</b> from <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">fabricmc.net/use/installer</a> and run it.",
-  m2b:"Choose the <b>Client</b> tab and set <b>Minecraft Version</b> to <b>26.3</b>.",
-  m2c:"Keep <b>Create profile</b> ticked and click <b>Install</b>.",
-  m2cap:"Client → 26.3 → Install.",
-  m3h:"Open the mods folder",
-  m3a:"Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code translate=\"no\">%appdata%\\.minecraft</code>, press Enter.",
-  m3b:"Open the <b>mods</b> folder. If it isn't there, create a new folder named <code>mods</code>.",
-  m3cap:"Win + R → %appdata%\\.minecraft → mods.",
-  m4h:"Add the mods",
-  m4p:"Put these four .jar files (for <b>26.3</b> + <b>Fabric</b>) into the <b>mods</b> folder:",
-  fromHere:"download from this page",
-  m4n:"On the mod's page, open <b>Versions</b>, pick the one for <b>26.3</b> + <b>Fabric</b>, then Download.",
-  m5h:"Play and join the server",
-  m5a:"In the Minecraft Launcher, click the version picker at the bottom left, choose <b>fabric-loader-26.3</b>, then <b>Play</b>.",
-  m5b:"<b>Multiplayer</b> → <b>Add Server</b> → Server Address: <code translate=\"no\">sgp-3.zknesia.app:19156</code>",
-  m5c:"<b>Done</b> → select the server → <b>Join Server</b>. If asked about a resource pack, choose <b>Yes</b>.",
-  m5cap:"Choose fabric-loader-26.3 → PLAY.",
-  b1h:"Open Minecraft Bedrock",
-  b1p:"Use Minecraft Bedrock on your phone (Android/iOS) or Windows. No CurseForge or mods needed.",
-  b2h:"Add the server",
-  b2a:"Main menu → <b>Play</b> → <b>Servers</b> tab → scroll down → <b>Add Server</b>.",
-  b2b:"<b>Server Address</b>: <code translate=\"no\">sgp-3.zknesia.app</code>",
-  b2c:"<b>Port</b>: <code translate=\"no\">19449</code>",
-  b2cap:"Play → Servers → Add Server → fill in → Save.",
-  b2w:"Don't add <code>:19156</code> here, that's the Java port. Bedrock uses <b>19449</b>.",
-  b3h:"Save and join",
-  b3p:"Click <b>Save</b>, pick the new server, and join.",
-  b3n:"Your name on the server may start with a dot (like <code>.YourName</code>). That's normal for Bedrock players.",
-  consoleQ:"Playing on a console (Xbox, PlayStation, Switch)?",
-  consoleA:"Consoles usually have no Add Server button. You need a workaround such as BedrockConnect. Ask an admin if you need help.",
-  filesH:"Files you need",
-  filesLead:"The <b>For</b> column shows which files the CurseForge or manual way uses. Bedrock players don't need to download anything.",
-  thFile:"File", thWhat:"What it is", thFor:"For", thLink:"Link",
-  forEasy:"CurseForge", forMan:"Manual", forBoth:"Both",
-  download:"Download", notYet:"Not uploaded yet",
-  filesNote:"Fabric API and Simple Voice Chat come from CurseForge (<b>Add Content</b>) or Modrinth, not from this page.",
-  updH:"Updating Ziell Skills",
-  updLead:"When an admin announces a new version (below and on Discord), follow these steps.",
-  upd1:"Read the <a href=\"#changelog\">changelog</a>: is the update <b>Client only</b> or <b>Server + client</b>?",
-  upd2:"<b>Close Minecraft</b> completely.",
-  upd3:"Download the newest Ziell Skills file from <a href=\"#files\">Files you need</a>.",
-  upd4:"Open the mods folder: CurseForge → profile → <b>⋮</b> → <b>Open Folder</b> → <b>mods</b>. (Manual: <kbd>Win</kbd> + <kbd>R</kbd> → <code translate=\"no\">%appdata%\\.minecraft\\mods</code>.)",
-  upd5:"<b>Delete</b> the old <code>ziellskills</code> file and add the new one. There must be only <b>one</b>.",
-  upd6:"Start the game. Check the version in <b>Mod Menu</b> → Ziell Skills.",
-  updN1:"<b>Client only</b>: the server doesn't change, just play. <b>Server + client</b>: wait for the admin to restart the server first.",
-  updN2:"If <b>Farmer's Delight</b> is updated, swap its file the same way.",
-  clH:"Ziell Skills changelog", clClient:"Client only", clServer:"Server + client",
-  helpH:"If something goes wrong",
-  h1q:"Can't join / “Incompatible mod” / version mismatch",
-  h1a:"Make sure the profile uses <b>Minecraft 26.3</b> and <b>Fabric</b>, with only one <code>ziellskills</code> file in mods. If the error names a mod (like farmersdelight), install that mod in the same version as the server.",
-  h2q:"The game closes or crashes",
-  h2a:"Give it more RAM (see the RAM step). If it still crashes, send <code>logs/latest.log</code> from the profile folder to an admin.",
-  h3q:"“Can’t connect to server” on Bedrock",
-  h3a:"Check the address (<code>sgp-3.zknesia.app</code>) and port <code>19449</code>. Make sure there are no spaces.",
-  h5q:"Bedrock: “This server requires Fabric Loader and Fabric API…” (farmersdelight)",
-  h5a:"This isn't your phone's fault. The server's <b>Farmer's Delight</b> mod needs a client install, and Bedrock can't install mods. <b>For the admin:</b> add <a href=\"https://modrinth.com/mod/farmers-delight-polymer\" target=\"_blank\" rel=\"noopener\">Polymer Patch for Farmer's Delight</a> (26.3) to the server's <code>mods</code> folder next to Farmer's Delight and Polymer, then restart. Bedrock players and Java players without mods can join after that.",
-  h6q:"Bedrock: “Terracotta” error or can't connect",
-  h6a:"Check: <b>Server Address</b> is only <code>sgp-3.zknesia.app</code> (no <code>:19156</code>), <b>Port</b> is <code>19449</code>. Delete the old server from the list and add it again, update Minecraft, and try mobile data if your WiFi blocks it. Still failing? Send the “Show details” screenshot to an admin.",
-  h4q:"Lag or low FPS",
-  h4a:"Options → Video Settings: lower <b>Render Distance</b> to 10–12 and <b>Particles</b> to Decreased.",
-  foot:"Questions? Ask in the server's Discord."
+  eyebrow:"Minecraft server · Java & Bedrock",
+  rotPre:"Survival that's",
+  rot:["fun ✽","chill","full of skills","better with friends","never pay-to-win"],
+  lead:"Plain survival with lots of extras: skills up to Lv 100, Guild quests, skin gacha, a Battle Pass, a Weekly Boss and pet hamsters. It all comes from one mod, and that mod updates itself.",
+  ctaJoin:"How to join", scroll:"Scroll ↓",
+  introK:"What is Evanthe",
+  introP:"Play, level up, collect Rex and Astral, then show off a new skin. Everything for sale is <b>a look or a currency</b>, never extra power.",
+  st1:"8 skills, each up to Lv 100", st2:"Ziell Skills achievements", st3:"new enchants, each with its own use", st4:"players per Weekly Boss party",
+  featK:"Main features", featH:"One mod, <em>lots</em> of fun.",
+  f1k:"Skills", f1h:"Skills to <em>Lv 100</em>", f1p:"8 skills: mining, combat, farming and more. Perks get stronger every level, and your total level becomes your title, from Novice to Ascended.",
+  f2k:"Gacha", f2h:"Starfall <em>Wish</em>", f2p:"1 Astral = 1 wish. Your luck is saved (pity): at least a ★4 every 10 wishes, and wish 90 is a sure ★5 skin. Skins are cosmetic only, never extra damage.",
+  f3k:"Battle Pass", f3h:"Battle <em>Pass</em>", f3p:"30-day seasons. Daily and weekly missions give Pass XP. The Free track gives an item every level; Premium adds Astral, Rex, a title, halo, Echo Skull and Echo Warden Bow.", f3tag:"30 days",
+  f4k:"Guild", f4h:"Guild & <em>quests</em>", f4p:"Everyone's home base. Grab a free kit, your first 3 Astral and 100 Rex, daily quests, /home, /rtp and the Weekly Boss menu. Come back any time.",
+  f5k:"Weekly Boss", f5h:"Weekly <em>Boss</em>", f5p:"Form a party of up to 10 and get sent to a private End arena to fight the Ender Dragon. Dying doesn't lose your items. Weekly rewards, reset Monday 00:00 WIB.", f5tag:"Monday reset",
+  f6k:"Pets", f6h:"Cute <em>hamsters</em>", f6p:"8 colours, tamed with seeds, carried in your hand, on your shoulder or on your head. They breed, stash seeds in their cheeks and wear head accessories.", f6tag:"8 colours",
+  moreK:"And there's more ✽", moreH:"Little things that make <em>life easy</em>.",
+  m1:"Copper Golem", m1d:"Tidies your storage room, 20 chest categories",
+  m2:"New enchants", m2d:"33 enchants: Vampiric, Stormcaller, Quarry and more",
+  m3:"Land claims", m3d:"Protect your house for free, up to 2 areas of 48 × 48",
+  m4:"Party Games", m4d:"Group minigames with friends",
+  m5:"PvP Arena", m5d:"A dedicated arena to test your skill against other players",
+  m6:"Achievements", m6d:"55 challenges with Rex and Astral rewards",
+  m7:"Timber & Vein", m7d:"Fell a whole tree or mine a whole ore vein at once",
+  m8:"Auto update", m8d:"The mod downloads new versions itself, no file swapping",
+  bandH:"Ready to <em>play?</em>"
 }
 };
-
-(function(){
-  var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pick(v,lang){return (v&&typeof v==='object'&&!Array.isArray(v))?(v[lang]||v.ms||''):v;}
-
-  /* ---------- bahasa ---------- */
-  var lang=store.get('lang');
-  if(!T[lang]){var n=(navigator.language||'ms').toLowerCase();lang=n.indexOf('id')===0?'id':(n.indexOf('en')===0?'en':'ms');}
-  function applyLang(l){
-    lang=l;store.set('lang',l);
-    document.documentElement.lang=l;
-    document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.getAttribute('data-i')];if(v!==undefined)el.innerHTML=v;});
-    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l);});
-    document.title=T[l].title;
-    renderFiles();renderChangelog();refreshTicks();
-    document.querySelectorAll('.replay').forEach(function(b){b.textContent=T[l].replay;});
-  }
-  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});});
-
-  /* ---------- fail ---------- */
-  var exists={};
-  function renderFiles(){
-    var body=document.getElementById('filesBody');if(!body)return;
-    body.innerHTML='';
-    var label={mudah:T[lang].forEasy,manual:T[lang].forMan,keduanya:T[lang].forBoth};
-    FILES.forEach(function(f){
-      var tr=document.createElement('tr');
-      var td1=document.createElement('td');var b=document.createElement('b');b.textContent=f.nama+(f.versi?' v'+f.versi:'');td1.appendChild(b);tr.appendChild(td1);
-      var td2=document.createElement('td');td2.textContent=pick(f.fungsi,lang);tr.appendChild(td2);
-      var td3=document.createElement('td');td3.textContent=label[f.untuk]||f.untuk||'';tr.appendChild(td3);
-      var td4=document.createElement('td');var a=document.createElement('a');a.className='dl';a.href=f.url;a.setAttribute('download','');
-      a.textContent=T[lang].download;
-      if(exists[f.url]===false){a.className='dl off';a.textContent=T[lang].notYet;a.removeAttribute('href');a.setAttribute('aria-disabled','true');}
-      td4.appendChild(a);tr.appendChild(td4);body.appendChild(tr);
-    });
-    document.querySelectorAll('[data-file-link]').forEach(function(a){FILES.forEach(function(f){if(f.id===a.getAttribute('data-file-link'))a.href=f.url;});});
-  }
-  if(location.protocol.indexOf('http')===0&&window.fetch){
-    FILES.forEach(function(f){
-      fetch(f.url,{method:'HEAD',cache:'no-store'}).then(function(r){exists[f.url]=r.ok;renderFiles();}).catch(function(){});
-    });
-  }
-
-  /* ---------- changelog ---------- */
-  function renderChangelog(){
-    var cl=document.getElementById('clBody');if(!cl)return;cl.innerHTML='';
-    CHANGELOG.forEach(function(c){
-      var box=document.createElement('div');box.className='card cl';
-      var h=document.createElement('h3');h.textContent='v'+c.versi;
-      var tg=document.createElement('span');tg.className='tag'+(c.jenis==='server'?' srv':'');
-      tg.textContent=c.jenis==='server'?T[lang].clServer:T[lang].clClient;h.appendChild(tg);
-      if(c.tarikh){var t=document.createElement('time');t.textContent=c.tarikh;h.appendChild(t);}
-      box.appendChild(h);
-      var ul=document.createElement('ul');
-      (pick(c.perkara,lang)||[]).forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
-      box.appendChild(ul);cl.appendChild(box);
-    });
-  }
-
-  /* ---------- tab ---------- */
-  function tabset(ids,pids){
-    var tabs=ids.map(function(i){return document.getElementById(i);}),panels=pids.map(function(i){return document.getElementById(i);});
-    function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;});panels.forEach(function(p,k){p.hidden=k!==i;});wakeDemos();}
-    tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){show(i);});
-      t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+1)%tabs.length;show(n);tabs[n].focus();}});
-    });
-  }
-  tabset(['t-java','t-bed'],['p-java','p-bed']);
-  tabset(['s-cf','s-man'],['m-cf','m-man']);
-
-  /* ---------- salin ---------- */
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var txt=document.getElementById(b.getAttribute('data-copy')).textContent.trim();
-      var done=function(){b.textContent=T[lang].copied;b.classList.add('ok');setTimeout(function(){b.textContent=T[lang].copy;b.classList.remove('ok');},1400);};
-      try{
-        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){});}
-        else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
-      }catch(e){}
-    });
-  });
-
-  /* ---------- tanda siap per langkah ---------- */
-  function refreshTicks(){
-    document.querySelectorAll('ol.steps[data-track]').forEach(function(ol){
-      var key='done-'+ol.getAttribute('data-track');var saved=(store.get(key)||'').split(',');
-      var items=Array.prototype.filter.call(ol.children,function(li){return li.tagName==='LI';});
-      items.forEach(function(li,i){
-        var b=li.querySelector(':scope > .tick');
-        if(!b){b=document.createElement('button');b.type='button';b.className='tick';li.appendChild(b);
-          b.addEventListener('click',function(){
-            var s=(store.get(key)||'').split(',').filter(Boolean);var k=String(i);var at=s.indexOf(k);
-            if(at<0)s.push(k);else s.splice(at,1);store.set(key,s.join(','));refreshTicks();
-          });}
-        var on=saved.indexOf(String(i))>=0;li.classList.toggle('done',on);
-        b.textContent=on?T[lang].ticked:T[lang].tick;b.setAttribute('aria-pressed',on);
-      });
-      var box=ol.previousElementSibling;while(box&&!box.classList.contains('progress'))box=box.previousElementSibling;
-      if(box){var c=items.filter(function(li){return li.classList.contains('done');}).length;
-        box.querySelector('.bar i').style.width=(items.length?c/items.length*100:0)+'%';box.querySelector('.count').textContent=c+'/'+items.length;}
-    });
-  }
-
-  /* ---------- bintang di langit ---------- */
-  var stars=document.querySelector('.stars');
-  for(var s=0;s<40;s++){var d=document.createElement('span');d.style.left=(Math.random()*100)+'%';d.style.top=(Math.random()*70)+'%';d.style.opacity=(.3+Math.random()*.6).toFixed(2);stars.appendChild(d);}
-
-  /* ---------- layar mini: kursor yang menunjukkan apa yang harus ditekan ---------- */
-  var SVG='<svg viewBox="0 0 22 22"><path d="M2 1 L2 18 L7 13.5 L10.5 21 L13.5 19.5 L10 12.5 L17 12.5 Z" fill="#fff" stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  function Demo(scr){
-    this.scr=scr;this.seq=(scr.getAttribute('data-seq')||'').split('|').filter(Boolean);
-    this.run=0;this.visible=false;
-    var cap=scr.parentNode.querySelector('.cap');
-    if(cap&&!reduce){var rb=document.createElement('button');rb.type='button';rb.className='replay';rb.textContent=T[lang].replay;var me=this;rb.addEventListener('click',function(){me.start();});cap.appendChild(rb);}
-    if(reduce){this.finalState();return;}
-    this.ptr=document.createElement('div');this.ptr.className='ptr';this.ptr.innerHTML=SVG;scr.appendChild(this.ptr);
-    this.ring=document.createElement('div');this.ring.className='ring';scr.appendChild(this.ring);
-  }
-  Demo.prototype.reset=function(){
-    var scr=this.scr;
-    scr.querySelectorAll('[data-stage]').forEach(function(el){el.hidden=el.getAttribute('data-stage')!=='0';});
-    scr.querySelectorAll('[data-type]').forEach(function(el){el.textContent='';});
-    scr.querySelectorAll('.hit').forEach(function(el){el.classList.remove('hit');});
-    scr.querySelectorAll('[data-done=gone]').forEach(function(el){el.classList.remove('gone');});
-    scr.querySelectorAll('.slider b').forEach(function(el){if(!el.style.width||el.parentNode.getAttribute('data-done')==='fill')el.style.width='15%';});
-    if(this.ptr){this.ptr.style.left='60%';this.ptr.style.top='85%';}
-  };
-  Demo.prototype.finalState=function(){
-    var scr=this.scr;
-    scr.querySelectorAll('[data-stage]').forEach(function(el){el.hidden=false;});
-    var solos=scr.querySelectorAll('.solo');solos.forEach(function(el,k){el.hidden=k!==solos.length-1;});
-    scr.querySelectorAll('[data-type]').forEach(function(el){el.textContent=el.getAttribute('data-type');});
-    var last=this.seq.length?scr.querySelector(this.seq[this.seq.length-1]):null;if(last)last.classList.add('hit');
-    scr.querySelectorAll('[data-done=gone]').forEach(function(el){el.classList.add('gone');});
-    scr.querySelectorAll('[data-done=fill] b').forEach(function(el){el.style.width='60%';});
-  };
-  Demo.prototype.moveTo=function(el){
-    var a=this.scr.getBoundingClientRect(),b=el.getBoundingClientRect();
-    var x=b.left-a.left+Math.min(b.width/2,40),y=b.top-a.top+b.height/2;
-    this.ptr.style.left=(x-3)+'px';this.ptr.style.top=(y-2)+'px';
-    return {x:x,y:y};
-  };
-  Demo.prototype.start=async function(){
-    if(reduce)return;
-    var id=++this.run,me=this;
-    this.reset();await sleep(500);
-    for(var i=0;i<this.seq.length;i++){
-      if(id!==me.run)return;
-      var el=me.scr.querySelector(me.seq[i]);if(!el)continue;
-      if(el.offsetParent===null){await sleep(50);}
-      var p=me.moveTo(el);await sleep(850);if(id!==me.run)return;
-      me.ring.style.left=p.x+'px';me.ring.style.top=p.y+'px';me.ring.classList.remove('go');void me.ring.offsetWidth;me.ring.classList.add('go');
-      el.classList.add('hit');
-      if(el.hasAttribute('data-type')){var txt=el.getAttribute('data-type');for(var c=1;c<=txt.length;c++){if(id!==me.run)return;el.textContent=txt.slice(0,c);await sleep(55);}}
-      if(el.getAttribute('data-done')==='gone')el.classList.add('gone');
-      if(el.getAttribute('data-done')==='fill'){var bb=el.querySelector('b');if(bb)bb.style.width='60%';}
-      await sleep(350);
-      var shown=me.scr.querySelectorAll('[data-stage="'+(i+1)+'"]');
-      if(Array.prototype.some.call(shown,function(x){return x.classList.contains('solo');}))me.scr.querySelectorAll('.solo').forEach(function(x){x.hidden=true;});
-      shown.forEach(function(x){x.hidden=false;});
-      el.classList.remove('hit');
-      await sleep(400);
-    }
-    if(id!==me.run)return;
-    await sleep(2200);
-    if(id===me.run&&me.visible)me.start();
-  };
-  var demos=[];
-  document.querySelectorAll('.scr[data-seq]').forEach(function(s){demos.push(new Demo(s));});
-  function wakeDemos(){
-    demos.forEach(function(d){
-      var r=d.scr.getBoundingClientRect();var vis=d.scr.offsetParent!==null&&r.bottom>0&&r.top<innerHeight;
-      if(vis&&!d.visible){d.visible=true;d.start();}
-      if(!vis&&d.visible){d.visible=false;d.run++;}
-    });
-  }
-  if(!reduce){
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(){wakeDemos();},{threshold:.35});
-      demos.forEach(function(d){io.observe(d.scr);});
-    }
-    addEventListener('scroll',function(){clearTimeout(wakeDemos.t);wakeDemos.t=setTimeout(wakeDemos,150);},{passive:true});
-  }
-
-  applyLang(lang);
-})();
 </script>
+<script src="assets/fx.js"></script>
 </body>
 </html>
