@@ -17,13 +17,13 @@
 <meta name="twitter:image" content="https://evanthe.my.id/img/og.png">
 <meta name="theme-color" content="#fffaf2">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211c">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211d">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211c">
+<link rel="stylesheet" href="assets/site.css?v=1211d">
 <script>
 /* link lama (#files, #update, #changelog) sekarang ada di tutorial.html */
 if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.replace("tutorial.html" + location.hash);
@@ -33,7 +33,7 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211c" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1211d" alt="">Evanthe</a>
     <div class="links">
       <a href="./" aria-current="page"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
@@ -51,13 +51,13 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
 <header class="hero-ev">
   <canvas class="trail" aria-hidden="true" data-colors="#f26a1b,#f6b52e,#d8432a,#6f9a3c"></canvas>
   <div class="float" aria-hidden="true" data-sensitivity="-1">
-    <div class="fl" data-depth="0.6" style="top:9%;left:6%"><img src="img/show/cupid-idle.webp" width="120" height="120" alt=""></div>
+    <div class="fl" data-depth="0.6" style="top:9%;left:6%"><img class="shotf" src="img/shots/hamster-sm.webp" width="200" height="113" alt=""></div>
     <div class="fl hide-sm" data-depth="1.2" style="top:12%;left:27%"><span class="chip" style="background:var(--moss)">Lv 100</span></div>
-    <div class="fl" data-depth="2" style="top:6%;right:7%"><img src="img/show/ult-3.webp" width="150" height="150" alt=""></div>
+    <div class="fl" data-depth="2" style="top:6%;right:7%"><img class="shotf" src="img/shots/gacha-sm.webp" width="230" height="129" alt=""></div>
     <div class="fl hide-sm" data-depth="1" style="top:44%;left:3%"><span class="chip" style="background:var(--berry)">★5</span></div>
     <div class="fl hide-sm" data-depth="1.4" style="top:40%;right:4%"><span class="chip" style="background:var(--mustard);color:var(--ink)">+100 Rex</span></div>
-    <div class="fl hide-sm" data-depth="3" style="bottom:8%;left:12%"><img src="img/show/ult-4.webp" width="140" height="140" alt=""></div>
-    <div class="fl hide-sm" data-depth="1.6" style="bottom:10%;right:14%"><img src="img/show/ult-2.webp" width="128" height="128" alt=""></div>
+    <div class="fl hide-sm" data-depth="3" style="bottom:8%;left:12%"><img class="shotf" src="img/shots/pass-sm.webp" width="210" height="118" alt=""></div>
+    <div class="fl hide-sm" data-depth="1.6" style="bottom:10%;right:14%"><img class="shotf" src="img/shots/skills-sm.webp" width="200" height="113" alt=""></div>
   </div>
   <div class="copy">
     <span class="eyebrow"><i></i><span data-t="eyebrow">Server Minecraft · Java & Bedrock</span></span>
@@ -100,35 +100,48 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
     <div class="stack-item"><article class="scard c-mustard">
       <div class="t"><div><span class="key"><kbd>K</kbd><span data-t="f1k"></span></span><h3 data-t="f1h"></h3><p data-t="f1p"></p></div>
         <div class="tags"><span>Mining</span><span>Combat</span><span>Farming</span><span>Novice → Ascended</span></div></div>
-      <div class="vis"><span class="glyph" style="color:var(--bark)">100</span><span class="num">01</span></div>
+      <div class="vis shot"><img src="img/shots/skills.webp" alt="Screenshot Skills di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">01</span></div>
     </article></div>
     <div class="stack-item"><article class="scard c-berry">
       <div class="t"><div><span class="key"><kbd>J</kbd><span data-t="f2k"></span></span><h3 data-t="f2h"></h3><p data-t="f2p"></p></div>
         <div class="tags"><span>Pity 90</span><span>★4 / 10</span><span>C1–C6</span></div></div>
-      <div class="vis"><img src="img/show/ult-3.webp" alt="" loading="lazy"><span class="num" style="color:var(--berry)">02</span></div>
+      <div class="vis shot"><img src="img/shots/gacha-anim.webp" alt="Screenshot Starfall Wish di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">02</span></div>
     </article></div>
     <div class="stack-item"><article class="scard c-pumpkin">
       <div class="t"><div><span class="key"><kbd>O</kbd><span data-t="f3k"></span></span><h3 data-t="f3h"></h3><p data-t="f3p"></p></div>
         <div class="tags"><span>Free</span><span>Premium</span><span data-t="f3tag">30 hari</span></div></div>
-      <div class="vis"><img src="img/show/ult-2.webp" alt="" loading="lazy"><span class="num" style="color:var(--pumpkin)">03</span></div>
+      <div class="vis shot"><img src="img/shots/pass.webp" alt="Screenshot Battle Pass di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">03</span></div>
     </article></div>
     <div class="stack-item"><article class="scard c-moss">
       <div class="t"><div><span class="key"><kbd>U</kbd><span data-t="f4k"></span></span><h3 data-t="f4h"></h3><p data-t="f4p"></p></div>
         <div class="tags"><span>/home</span><span>/rtp</span><span>/guide</span><span>Quest</span></div></div>
-      <div class="vis"><img src="img/show/cupid-idle.webp" alt="" loading="lazy"><span class="num" style="color:var(--moss)">04</span></div>
+      <div class="vis shot"><img src="img/shots/guild.webp" alt="Screenshot Guild di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">04</span></div>
     </article></div>
     <div class="stack-item"><article class="scard c-bark">
       <div class="t"><div><span class="key"><kbd>⚔</kbd><span data-t="f5k"></span></span><h3 data-t="f5h"></h3><p data-t="f5p"></p></div>
         <div class="tags"><span>Party ≤ 10</span><span>Ender Dragon</span><span data-t="f5tag">Reset Isnin</span></div></div>
-      <div class="vis"><img src="img/show/ult-4.webp" alt="" loading="lazy"><span class="num" style="color:var(--bark)">05</span></div>
+      <div class="vis shot"><img src="img/shots/boss.webp" alt="Screenshot Weekly Boss di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">05</span></div>
     </article></div>
     <div class="stack-item"><article class="scard c-rust">
       <div class="t"><div><span class="key"><kbd>♥</kbd><span data-t="f6k"></span></span><h3 data-t="f6h"></h3><p data-t="f6p"></p></div>
         <div class="tags"><span data-t="f6tag">8 warna</span><span>Breeding</span><span>👑 🎀 🌼</span></div></div>
-      <div class="vis"><span class="glyph" aria-hidden="true">ʕ•ᴥ•ʔ</span><span class="num">06</span></div>
+      <div class="vis shot"><img src="img/shots/hamster-anim.webp" alt="Screenshot Hamster di Evanthe" width="1280" height="720" loading="lazy" decoding="async" data-zoom><span class="num">06</span></div>
     </article></div>
   </div>
 </section>
+
+<!-- ================= GALERI ================= -->
+<section class="sec wrap" aria-labelledby="h-gal" style="padding-bottom:30px">
+  <div class="kicker" data-t="galK">Langsung dari game</div>
+  <h2 class="h-big" id="h-gal" data-t="galH"></h2>
+  <div class="gal">
+    <figure data-reveal="0"><img src="img/shots/daily.webp" width="1280" height="720" alt="Daily Quest" loading="lazy" decoding="async" data-zoom><figcaption data-t="g1"></figcaption></figure>
+    <figure data-reveal="1"><img src="img/shots/wardrobe.webp" width="1280" height="720" alt="Wardrobe" loading="lazy" decoding="async" data-zoom><figcaption data-t="g2"></figcaption></figure>
+    <figure data-reveal="2"><img src="img/shots/gacha.webp" width="1280" height="720" alt="Starfall Wish" loading="lazy" decoding="async" data-zoom><figcaption data-t="g3"></figcaption></figure>
+    <figure data-reveal="3"><img src="img/shots/hamster.webp" width="1280" height="720" alt="Hamster" loading="lazy" decoding="async" data-zoom><figcaption data-t="g4"></figcaption></figure>
+  </div>
+</section>
+<div class="zoom" id="zoom" hidden><img alt=""></div>
 
 <!-- ================= MASIH ADA LAGI ================= -->
 <section class="sec wrap" aria-labelledby="h-more">
@@ -210,7 +223,7 @@ ms: {
   m6:"Achievements", m6d:"55 cabaran dengan ganjaran Rex dan Astral",
   m7:"Timber & Vein", m7d:"Tebang satu pokok atau gali satu urat bijih sekaligus",
   m8:"Auto update", m8d:"Mod muat turun versi baharu sendiri, tak perlu tukar fail",
-  bandH:"Sedia <em>main?</em>"
+  bandH:"Sedia <em>main?</em>", galK:"Terus dari dalam game", galH:"Begini <em>rupanya</em>", g1:"Daily Quest: 5 misi sehari, ganjaran Rex & EXP", g2:"Wardrobe: tukar skin kosmetik bila-bila masa", g3:"Starfall Wish: banner rate-up & pity tersimpan", g4:"Hamster: bawa di tangan, bahu atau kepala"
 },
 id: {
   eyebrow:"Server Minecraft · Java & Bedrock",
@@ -237,7 +250,7 @@ id: {
   m6:"Achievements", m6d:"55 tantangan dengan hadiah Rex dan Astral",
   m7:"Timber & Vein", m7d:"Tebang satu pohon atau gali satu urat ore sekaligus",
   m8:"Auto update", m8d:"Mod unduh versi baru sendiri, nggak perlu ganti file",
-  bandH:"Siap <em>main?</em>"
+  bandH:"Siap <em>main?</em>", galK:"Langsung dari game", galH:"Begini <em>tampilannya</em>", g1:"Daily Quest: 5 misi sehari, hadiah Rex & EXP", g2:"Wardrobe: ganti skin kosmetik kapan aja", g3:"Starfall Wish: banner rate-up & pity tersimpan", g4:"Hamster: dibawa di tangan, bahu, atau kepala"
 },
 en: {
   eyebrow:"Minecraft server · Java & Bedrock",
@@ -264,10 +277,21 @@ en: {
   m6:"Achievements", m6d:"55 challenges with Rex and Astral rewards",
   m7:"Timber & Vein", m7d:"Fell a whole tree or mine a whole ore vein at once",
   m8:"Auto update", m8d:"The mod downloads new versions itself, no file swapping",
-  bandH:"Ready to <em>play?</em>"
+  bandH:"Ready to <em>play?</em>", galK:"Straight from the game", galH:"What it <em>looks like</em>", g1:"Daily Quests: 5 missions a day for Rex & EXP", g2:"Wardrobe: swap cosmetic skins any time", g3:"Starfall Wish: rate-up banners, pity is saved", g4:"Hamsters: carry them in hand, on your shoulder or head"
 }
 };
 </script>
-<script src="assets/fx.js?v=1211c"></script>
+<script src="assets/fx.js?v=1211d"></script>
+<script>
+(function(){
+  var z = document.getElementById("zoom"), zi = z.querySelector("img");
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest("img[data-zoom]"); if (!t) return;
+    zi.src = t.currentSrc || t.src; zi.alt = t.alt; z.hidden = false;
+  });
+  z.onclick = function(){ z.hidden = true; zi.src = ""; };
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") z.onclick(); });
+})();
+</script>
 </body>
 </html>

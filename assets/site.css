@@ -357,3 +357,22 @@ dialog.co form.is-pay > label,dialog.co form.is-pay > .legal-note,dialog.co form
 .nk-hint.ok{color:#3d5a1e}
 .nk-hint.warn{color:#8a2a1a;background:#fde8e4;border-radius:10px;padding:8px 10px}
 dialog.co form.is-pay > .nk{display:none}
+
+/* ---------- screenshot fitur ---------- */
+.scard .vis.shot{background:#1d140d;padding:0}
+.scard .vis.shot img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;cursor:zoom-in;transition:transform .5s ease}
+.scard:hover .vis.shot img{transform:scale(1.03)}
+.scard .vis.shot .num{background:rgba(255,250,242,.92);color:var(--ink);border-radius:999px;padding:4px 9px 3px;top:12px;right:12px}
+.hero-ev .fl img.shotf{object-fit:cover;border:3px solid #fff;border-radius:18px;background:#1d140d}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.gal figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 20px 40px -26px rgba(90,52,32,.5)}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+.gal figcaption{padding:12px 16px 14px;font-size:15px;color:var(--ink2)}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(20,12,6,.9);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px}
+@media(max-width:760px){
+  .scard .vis.shot{height:auto;aspect-ratio:16/9}
+  .scard .vis.shot img{max-height:none}
+  .gal{grid-template-columns:1fr}
+  .hero-ev .fl img.shotf{width:110px;height:62px;max-width:none;max-height:none}
+}
