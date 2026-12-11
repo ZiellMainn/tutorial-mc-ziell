@@ -38,7 +38,7 @@ body.ev{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(
   -webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .nav .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
 .nav .logo{text-transform:uppercase;display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px var(--pixel);letter-spacing:.02em;color:var(--ink)}
-.nav .logo img{width:26px;height:26px;image-rendering:pixelated;border-radius:6px}
+.nav .logo img{width:30px;height:30px}
 .nav .links{display:flex;gap:4px;margin-left:auto}
 .nav .links a{text-decoration:none;font-variation-settings:"wght" 560;font-size:16px;padding:8px 14px;border-radius:999px;color:var(--ink)}
 .nav .links a:hover{background:var(--sand)}
