@@ -135,6 +135,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
   function toast(m){ var el = $("toast"); el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ el.hidden = true; }, 3200); }
   var ERR = {
     server_offline: "Server Minecraft lagi mati atau restart. Coba lagi nanti.",
+    not_confirmed: "Server nerima command, tapi mod belum mencatat pesanan ini. Mod 1.1.4 udah dipasang? Coba lagi nanti.",
     panel_key_missing: "Kunci panel belum diisi di Supabase (PANEL_KEY).",
     panel_401: "Kunci panel ditolak. Cek PANEL_KEY di Supabase.",
     panel_403: "Kunci panel nggak punya izin ke server ini.",

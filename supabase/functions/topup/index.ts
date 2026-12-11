@@ -261,10 +261,14 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       }
       let entry = null;
       for (let i = 0; i < 6 && !entry; i++) { await new Promise((res) => setTimeout(res, 1500)); entry = await readCodes(o.id); }
-      const pass_code = entry?.passCode || null;
+      if (!entry) {
+        await db.from("orders").update({ status: "failed",
+          panel_result: "Server menerima command, tapi mod belum mencatat order ini. Pastikan mod 1.1.4 sudah terpasang, lalu coba lagi." }).eq("id", o.id);
+        throw new Fail(502, "not_confirmed");
+      }
+      const pass_code = entry.passCode || null;
       await db.from("orders").update({
-        status: "sent", decided_at: new Date().toISOString(), pass_code,
-        panel_result: entry ? `codes.json: ${entry.status}` : "command terkirim (codes.json belum terbaca)",
+        status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: `codes.json: ${entry.status}`,
       }).eq("id", o.id);
       return { ok: true, entry, pass_code, cmd };
     }
