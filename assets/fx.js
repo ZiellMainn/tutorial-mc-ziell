@@ -99,8 +99,17 @@
     this.box = document.createElement("span"); this.box.className = "tr"; el.appendChild(this.box);
     var me = this;
     this.render(true);
-    if (!reduce) setInterval(function(){ me.next(); }, +(el.getAttribute("data-interval") || 2200));
+    if (!reduce) setInterval(function(){ if (!document.hidden && !me.busy) me.next(); }, +(el.getAttribute("data-interval") || 2200));
+    /* ukur ulang setelah font web selesai dimuat / layar berubah, biar kata nggak kepotong */
+    var fit = function(){ var cur = me.box.querySelector(".w:last-child"); if (cur) me.box.style.width = me.measure(cur) + "px"; };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("resize", fit);
   }
+  TextRotate.prototype.measure = function(node){
+    var clone = this.box.cloneNode(false); clone.style.cssText = "position:absolute;visibility:hidden;width:auto;transition:none;white-space:nowrap";
+    clone.appendChild(node.cloneNode(true)); this.el.appendChild(clone);
+    var r = clone.getBoundingClientRect().width; clone.remove(); return Math.ceil(r) + 2;
+  };
   TextRotate.prototype.list = function(){ var v = t(this.key); return Array.isArray(v) ? v : [String(v||"")]; };
   TextRotate.prototype.build = function(text){
     var w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden","true");
@@ -116,21 +125,18 @@
     var w = this.build(text), box = this.box, me = this;
     this.el.setAttribute("aria-label", text);
     var old = box.querySelector(".w");
-    var measure = function(node){
-      var clone = box.cloneNode(false); clone.style.cssText = "position:absolute;visibility:hidden;width:auto;transition:none";
-      clone.appendChild(node.cloneNode(true)); me.el.appendChild(clone);
-      var r = clone.getBoundingClientRect().width; clone.remove(); return r;
-    };
+    var measure = function(node){ return me.measure(node); };
     if (first || reduce || !old) {
       box.innerHTML = ""; box.appendChild(w); box.style.width = measure(w) + "px";
       requestAnimationFrame(function(){ w.querySelectorAll(".c").forEach(function(c){ c.classList.add("in"); }); });
       return;
     }
     old.querySelectorAll(".c").forEach(function(c){ c.classList.remove("in"); c.classList.add("out"); });
+    this.busy = true;
     setTimeout(function(){
       box.style.width = measure(w) + "px";
-      if (old.parentNode) old.remove();
-      box.appendChild(w);
+      box.querySelectorAll(".w").forEach(function(x){ x.remove(); });   // buang semua kata lama
+      box.appendChild(w); me.busy = false;
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
         w.querySelectorAll(".c").forEach(function(c){ c.classList.add("in"); });
       }); });

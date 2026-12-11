@@ -153,7 +153,7 @@
   function supa(){
     if (window.SUPA) return Promise.resolve(window.SUPA);
     return new Promise(function(ok, no){
-      var s = document.createElement("script"); s.src = ROOT + "assets/supa.js?v=1211e";
+      var s = document.createElement("script"); s.src = ROOT + "assets/supa.js?v=1211f";
       s.onload = function(){ ok(window.SUPA); }; s.onerror = no; document.head.appendChild(s);
     });
   }
