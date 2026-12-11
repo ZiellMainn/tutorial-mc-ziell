@@ -15,15 +15,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://evanthe.my.id/img/og.png">
-<meta name="theme-color" content="#fffaf2">
+<meta name="theme-color" content="#fffafd">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211f">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1212a">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211f">
+<link rel="stylesheet" href="assets/site.css?v=1212a">
 <script>
 /* link lama (#files, #update, #changelog) sekarang ada di tutorial.html */
 if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.replace("tutorial.html" + location.hash);
@@ -33,11 +33,12 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211f" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1212a" alt="">Evanthe</a>
     <div class="links">
       <a href="./" aria-current="page"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
       <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+      <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
     </div>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
@@ -49,7 +50,7 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
 
 <!-- ================= HERO ================= -->
 <header class="hero-ev">
-  <canvas class="trail" aria-hidden="true" data-colors="#f26a1b,#f6b52e,#d8432a,#6f9a3c"></canvas>
+  <canvas class="trail" aria-hidden="true" data-colors="#f07fb2,#b99cf0,#e0679b,#6cc4a1"></canvas>
   <div class="float" aria-hidden="true" data-sensitivity="-1">
     <div class="fl" data-depth="0.6" style="top:9%;left:6%"><img class="shotf" src="img/shots/hamster-sm.webp" width="200" height="113" alt=""></div>
     <div class="fl hide-sm" data-depth="1.2" style="top:12%;left:27%"><span class="chip" style="background:var(--moss)">Lv 100</span></div>
@@ -166,6 +167,7 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn-ev hot" href="tutorial.html"><span data-t="ctaJoin" data-ls data-stagger="center">Cara masuk</span><span class="arr">→</span></a>
       <a class="btn-ev" href="topup.html"><span data-t="shop" data-ls data-stagger="center">Top up</span></a>
+      <a class="btn-ev" href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dcJoin" data-ls data-stagger="center">Join Discord</span></a>
     </div>
   </div>
 </section>
@@ -179,6 +181,7 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
       <li><a href="./" data-t="home">Utama</a></li>
       <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
       <li><a href="topup.html" data-t="shop">Top up</a></li>
+      <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
     </ul>
     <ul>
       <li><a href="faq.html" data-t="faq">FAQ</a></li>
@@ -280,7 +283,7 @@ en: {
 }
 };
 </script>
-<script src="assets/fx.js?v=1211f"></script>
+<script src="assets/fx.js?v=1212a"></script>
 <script>
 (function(){
   var z = document.getElementById("zoom"), zi = z.querySelector("img");
@@ -292,6 +295,6 @@ en: {
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") z.onclick(); });
 })();
 </script>
-<script src="assets/chat.js?v=1211f"></script>
+<script src="assets/chat.js?v=1212a"></script>
 </body>
 </html>

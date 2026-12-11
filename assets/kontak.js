@@ -9,7 +9,7 @@ var KONTAK = {
   email:     "ichinoseziell@gmail.com",
   telepon:   "0812-2954-6788",   // juga dipakai untuk link WhatsApp
   alamat:    "Kota Malang, Jawa Timur, Indonesia",
-  discord:   ".ziell",   // link undangan server ATAU username Discord
+  discord:   "https://discord.gg/GD69PUf7f",   // link undangan server ATAU username Discord
   jam:       "Setiap hari, 10.00 – 22.00 WIB"   // jam layanan, ubah sesuai kenyataan
 };
 

@@ -11,25 +11,26 @@
 <meta property="og:description" content="Rex & Battle Pass Premium. Bayar, dapat kode, tukarkan di game.">
 <meta property="og:url" content="https://evanthe.my.id/topup.html">
 <meta property="og:image" content="https://evanthe.my.id/img/og.png">
-<meta name="theme-color" content="#fffaf2">
+<meta name="theme-color" content="#fffafd">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1211f">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1212a">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1211f">
+<link rel="stylesheet" href="assets/site.css?v=1212a">
 </head>
 <body class="ev">
 
 <nav class="nav" aria-label="Menu">
   <div class="in">
-    <a class="logo" href="./"><img src="assets/logo.svg?v=1211f" alt="">Evanthe</a>
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1212a" alt="">Evanthe</a>
     <div class="links">
       <a href="./"><span data-t="home" data-ls>Utama</span></a>
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
       <a href="topup.html" aria-current="page"><span data-t="shop" data-ls>Top up</span></a>
+      <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
     </div>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
@@ -84,6 +85,7 @@
       <li><a href="./" data-t="home">Utama</a></li>
       <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
       <li><a href="topup.html" data-t="shop">Top up</a></li>
+      <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
     </ul>
     <ul>
       <li><a href="faq.html" data-t="faq">FAQ</a></li>
@@ -143,10 +145,10 @@
 
 <button type="button" class="cart-fab" id="cartFab" hidden><span class="ico" aria-hidden="true">🛒</span><span data-t="cart"></span><b id="cartN">0</b></button>
 
-<script src="assets/catalog.js?v=1211f"></script>
-<script src="assets/qris.js?v=1211f"></script>
-<script src="assets/vendor/qrcode.js?v=1211f"></script>
-<script src="assets/supa.js?v=1211f"></script>
+<script src="assets/catalog.js?v=1212a"></script>
+<script src="assets/qris.js?v=1212a"></script>
+<script src="assets/vendor/qrcode.js?v=1212a"></script>
+<script src="assets/supa.js?v=1212a"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
@@ -229,8 +231,8 @@ en:{
 }
 };
 </script>
-<script src="assets/kontak.js?v=1211f"></script>
-<script src="assets/fx.js?v=1211f"></script>
+<script src="assets/kontak.js?v=1212a"></script>
+<script src="assets/fx.js?v=1212a"></script>
 <script>
 (function(){
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
@@ -423,7 +425,7 @@ en:{
     var n = q.getModuleCount(), m = 2, d = "";
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
     return { n: n + m * 2, q: q, svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + m * 2) + ' ' + (n + m * 2) +
-      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#2b1a10" d="' + d + '"/></svg>' };
+      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#3b2444" d="' + d + '"/></svg>' };
   }
   var go = document.getElementById("coGo");
   function showQris(u){
@@ -502,14 +504,14 @@ en:{
     var S = 12, n = order.qr.n, pad = 40, W = n * S + pad * 2, H = W + 130;
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var x = cv.getContext("2d");
-    x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#fffafd"; x.fillRect(0, 0, W, H);
     x.fillStyle = "#fff"; x.fillRect(pad, pad, n * S, n * S);
-    x.fillStyle = "#2b1a10";
+    x.fillStyle = "#3b2444";
     var q = order.qr.q, k = q.getModuleCount();
     for (var r = 0; r < k; r++) for (var c = 0; c < k; c++) if (q.isDark(r, c)) x.fillRect(pad + (c + 2) * S, pad + (r + 2) * S, S, S);
-    x.textAlign = "center"; x.fillStyle = "#2b1a10";
+    x.textAlign = "center"; x.fillStyle = "#3b2444";
     x.font = "700 40px system-ui, sans-serif"; x.fillText(rp(order.amount), W / 2, W + 40);
-    x.font = "500 22px system-ui, sans-serif"; x.fillStyle = "#5a3420";
+    x.font = "500 22px system-ui, sans-serif"; x.fillStyle = "#6b4a7e";
     x.fillText("Evanthe · " + order.id, W / 2, W + 84);
     var a = document.createElement("a"); a.download = "qris-evanthe-" + order.id + ".png";
     a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
@@ -520,6 +522,6 @@ en:{
   window.addEventListener("storage", function(e){ if (e.key === "evCart") { cart = loadCart(); renderFab(); } });
 })();
 </script>
-<script src="assets/chat.js?v=1211f"></script>
+<script src="assets/chat.js?v=1212a"></script>
 </body>
 </html>
