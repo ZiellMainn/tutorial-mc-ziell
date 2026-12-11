@@ -57,7 +57,9 @@
 
   <div class="notice" id="offline"><span style="font-size:22px">🧾</span><div data-t="offline"></div></div>
 
-  <div class="cats" role="group" aria-label="Kategori" id="cats"></div>
+  <div class="tu-bar"><div class="cats" role="group" aria-label="Kategori" id="cats"></div>
+    <div class="cur" role="group" aria-label="Mata uang" id="cur"><button type="button" data-cur="idr">IDR</button><button type="button" data-cur="rm">RM</button></div></div>
+  <p class="legal-note cur-note" id="curNote"></p>
   <div class="grid-tu" id="grid" aria-live="polite"></div>
 
   <section class="sec faq" aria-labelledby="h-faq" style="padding-top:70px">
@@ -109,10 +111,11 @@
       <figure class="qcard">
         <div class="qhead"><span class="qlogo">QRIS</span><span class="qm"><b id="qMerch"></b><small id="qNmid"></small></span></div>
         <div class="qbox" id="qBox" role="img"></div>
-        <figcaption class="qamt"><small data-t="qrAmt"></small><b id="qAmt"></b><span id="qOrd"></span></figcaption>
+        <figcaption class="qamt"><small data-t="qrAmt"></small><b id="qAmt"></b><em id="qRm" hidden></em><span id="qOrd"></span></figcaption>
       </figure>
       <div class="qinfo">
         <p class="qsteps" data-t="qrSteps"></p>
+        <p class="qmy" id="qMy" hidden data-t="qrMy"></p>
         <div class="qacts">
           <a class="btn-ev hot" id="qWa" target="_blank" rel="noopener"><span data-t="qrSend"></span> ↗</a>
           <button type="button" class="btn-ev ghost" id="qSave" data-t="qrSave"></button>
@@ -171,7 +174,7 @@ ms:{
   legal:'Dengan meneruskan, kamu bersetuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Soalan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyediakan pembayaran…", payErr:"Pembayaran dalam talian sedang bermasalah.",
   q4:"Boleh refund?", a4:"Kod yang belum ditebus boleh dibincangkan dengan admin. Kod yang sudah ditebus tidak boleh dipulangkan.",
-  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian tekan butang di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Lampirkan tangkapan skrin bukti bayar dalam chat. Hadiah dihantar ke akaun kamu paling lambat 1 × 24 jam.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali"
+  pay:"Teruskan", qrH:"Imbas & bayar", qrAmt:"Jumlah tepat", qrSave:"Simpan gambar QR", qrStatic:"QR tidak terbaca? Guna QRIS asli (taip nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Imbas QRIS ini dengan e-wallet atau m-banking. Guna telefon? Tekan Simpan gambar QR, kemudian muat naik dari galeri dalam aplikasi.<br>2. Bayar <b>tepat</b> jumlah di atas.<br>3. Tangkap skrin bukti bayar, kemudian tekan butang di bawah.", qrSend:"Hantar bukti ke WhatsApp", qrNote:"Lampirkan tangkapan skrin bukti bayar dalam chat. Hadiah dihantar ke akaun kamu paling lambat 1 × 24 jam.", qrWa:"\n\nSaya sudah bayar, bukti bayar saya lampirkan.", back:"Kembali", curNote:"Harga RM ialah anggaran (RM1 ≈ Rp{kurs}, {tgl}). Bayaran dibuat dalam Rupiah melalui QRIS.", qrMy:"<b>Dari Malaysia?</b> Imbas dengan aplikasi bank atau e-dompet yang menyokong QR rentas sempadan (DuitNow ↔ QRIS). Jumlah ditukar ke RM secara automatik oleh aplikasi kamu, jadi angka akhir mungkin beza sedikit. Kalau tidak boleh imbas, chat admin di WhatsApp."
 },
 id:{
   eyebrow:"Dukung server", h1:"Top up Evanthe", rot:["Rex ✽","Battle Pass","titel & halo","terima kasih ♥"],
@@ -190,7 +193,7 @@ id:{
   legal:'Dengan melanjutkan, kamu setuju dengan <a href="syarat.html" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="refund.html" target="_blank">Kebijakan Refund</a>.', more:'Pertanyaan lain? Lihat <a href="faq.html">FAQ</a> atau <a href="kontak.html">hubungi kami</a>.',
   wait:"Menyiapkan pembayaran…", payErr:"Pembayaran online lagi bermasalah.",
   q4:"Bisa refund?", a4:"Kode yang belum dipakai bisa dibicarakan dengan admin. Kode yang sudah dipakai nggak bisa dikembalikan.",
-  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu tekan tombol di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Lampirkan screenshot bukti bayar di chat. Hadiah dikirim ke akunmu paling lambat 1 × 24 jam.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali"
+  pay:"Lanjut", qrH:"Scan & bayar", qrAmt:"Nominal pas", qrSave:"Simpan gambar QR", qrStatic:"QR nggak kebaca? Pakai QRIS asli (ketik nominal sendiri)", qrOrd:"No. order", qrCmd:"Untuk admin", qrSteps:"1. Scan QRIS ini pakai e-wallet atau m-banking. Buka di HP? Tekan Simpan gambar QR, lalu upload dari galeri di aplikasinya.<br>2. Bayar <b>pas</b> sesuai nominal di atas.<br>3. Screenshot bukti bayar, lalu tekan tombol di bawah.", qrSend:"Kirim bukti ke WhatsApp", qrNote:"Lampirkan screenshot bukti bayar di chat. Hadiah dikirim ke akunmu paling lambat 1 × 24 jam.", qrWa:"\n\nAku sudah bayar, bukti bayar aku lampirkan.", back:"Kembali", curNote:"Harga RM adalah perkiraan (RM1 ≈ Rp{kurs}, {tgl}). Pembayaran tetap dalam Rupiah lewat QRIS.", qrMy:"<b>Dari Malaysia?</b> Scan pakai aplikasi bank atau e-wallet yang mendukung QR lintas negara (DuitNow ↔ QRIS). Nominal otomatis dikonversi ke RM oleh aplikasinya, jadi angka akhirnya bisa beda sedikit. Kalau nggak bisa scan, chat admin di WhatsApp."
 },
 en:{
   eyebrow:"Support the server", h1:"Evanthe top up", rot:["Rex ✽","Battle Pass","titles & halos","thank you ♥"],
@@ -209,7 +212,7 @@ en:{
   legal:'By continuing you agree to the <a href="syarat.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Refund Policy</a> (in Indonesian).', more:'Other questions? See the <a href="faq.html">FAQ</a> or <a href="kontak.html">contact us</a>.',
   wait:"Preparing payment…", payErr:"Online payment is having trouble.",
   q4:"Can I get a refund?", a4:"Unused codes can be discussed with an admin. Redeemed codes can't be refunded.",
-  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then press the button below.", qrSend:"Send proof on WhatsApp", qrNote:"Attach the payment screenshot in the chat. Your reward arrives within 1 × 24 hours.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back"
+  pay:"Continue", qrH:"Scan & pay", qrAmt:"Exact amount", qrSave:"Save QR image", qrStatic:"QR won't scan? Use the original QRIS (type the amount yourself)", qrOrd:"Order no.", qrCmd:"For admin", qrSteps:"1. Scan this QRIS with an e-wallet or mobile banking app. On a phone? Press Save QR image, then upload it from your gallery in the app.<br>2. Pay the <b>exact</b> amount above.<br>3. Screenshot the payment proof, then press the button below.", qrSend:"Send proof on WhatsApp", qrNote:"Attach the payment screenshot in the chat. Your reward arrives within 1 × 24 hours.", qrWa:"\n\nI've paid, payment proof attached.", back:"Back", curNote:"RM prices are estimates (RM1 ≈ Rp{kurs}, {tgl}). Payment is made in Rupiah via QRIS.", qrMy:"<b>Paying from Malaysia?</b> Scan with a bank or e-wallet app that supports cross-border QR (DuitNow ↔ QRIS). Your app converts the amount to RM, so the final figure may differ slightly. If it won't scan, message the admin on WhatsApp."
 }
 };
 </script>
@@ -221,6 +224,19 @@ en:{
   var dlg = document.getElementById("co"), form = document.getElementById("coForm"), user = document.getElementById("coUser");
   var msg = document.getElementById("coMsg"), cur = null;
   function rp(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function rm(n){ return "RM" + Number(n).toFixed(2); }
+  var curSel = localStorage.getItem("cur") || (EV.lang() === "ms" ? "rm" : "idr");
+  function main(x){ return curSel === "rm" && x.rm ? rm(x.rm) : rp(x.harga); }
+  function alt(x){ return curSel === "rm" ? rp(x.harga) : (x.rm ? rm(x.rm) : ""); }
+  function coret(x){ return curSel === "rm" ? (x.rmCoret ? rm(x.rmCoret) : "") : (x.hargaCoret ? rp(x.hargaCoret) : ""); }
+  function renderCur(){
+    [].forEach.call(document.querySelectorAll("#cur button"), function(b){ b.setAttribute("aria-pressed", b.dataset.cur === curSel); });
+    document.getElementById("curNote").textContent = EV.t("curNote")
+      .replace("{kurs}", CATALOG_KURS.idrPerRm.toLocaleString("id-ID")).replace("{tgl}", CATALOG_KURS.tanggal);
+  }
+  [].forEach.call(document.querySelectorAll("#cur button"), function(b){
+    b.onclick = function(){ curSel = b.dataset.cur; localStorage.setItem("cur", curSel); renderCur(); renderGrid(); };
+  });
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function pick(v){ return typeof v === "object" ? (v[EV.lang()] || v.id || "") : v; }
   function renderCats(){
@@ -241,7 +257,7 @@ en:{
       el.innerHTML = (x.label ? '<span class="badge-ev">'+esc(x.label)+'</span>' : '') +
         '<div class="art" style="background:'+esc(x.warna)+'">'+esc(x.ikon)+'<small>'+esc(x.kategori)+'</small></div>' +
         '<h3>'+esc(x.nama)+'</h3><p>'+esc(pick(x.isi))+'</p>' +
-        '<div class="row"><span class="price">'+(x.hargaCoret ? '<s>'+rp(x.hargaCoret)+'</s>' : '')+rp(x.harga)+'</span>' +
+        '<div class="row"><span class="price">'+(coret(x) ? '<s>'+coret(x)+'</s>' : '')+main(x)+(alt(x) ? '<small class="alt">≈ '+alt(x)+'</small>' : '')+'</span>' +
         '<button type="button" class="btn-ev"><span>'+esc(EV.t("buy"))+'</span></button></div>';
       var btn = el.querySelector("button"); EV.letterSwap(btn.firstChild, EV.t("buy"));
       btn.onclick = function(){ open(x); };
@@ -271,7 +287,7 @@ en:{
   function open(x){
     cur = x; order = null; msg.hidden = true; msg.innerHTML = "";
     document.getElementById("coItem").textContent = x.nama;
-    document.getElementById("coPrice").textContent = rp(x.harga);
+    document.getElementById("coPrice").textContent = main(x) + (alt(x) ? "  ·  " + alt(x) : "");
     setStep(false);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     user.focus();
@@ -316,6 +332,9 @@ en:{
     document.getElementById("qMerch").textContent = QRIS.merchant;
     document.getElementById("qNmid").textContent = "NMID " + QRIS.nmid;
     document.getElementById("qAmt").textContent = rp(order.amount);
+    var qRm = document.getElementById("qRm");
+    qRm.hidden = !(curSel === "rm" && cur.rm); qRm.textContent = "≈ " + rm(cur.rm);
+    document.getElementById("qMy").hidden = curSel !== "rm";
     document.getElementById("qOrd").textContent = EV.t("qrOrd") + " " + order.id;
     var txt = EV.t("orderTxt").replace("{order}", order.id).replace("{nama}", cur.nama)
       .replace("{harga}", rp(order.amount)).replace("{user}", u) + EV.t("qrWa") +
@@ -343,8 +362,8 @@ en:{
     a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
   };
   EV.onLang(function(){ if (!pay.hidden && order) showQris(order.user); });
-  EV.onLang(function(){ renderCats(); renderGrid(); });
-  renderCats(); renderGrid();
+  EV.onLang(function(){ renderCats(); renderGrid(); renderCur(); });
+  renderCats(); renderGrid(); renderCur();
 })();
 </script>
 </body>
