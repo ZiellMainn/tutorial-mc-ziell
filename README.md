@@ -17,7 +17,7 @@ Semua yang perlu diubah ada di bagian `<script>` paling atas `topup.html`:
 - `TOPUP.checkoutUrl`: link pembayaran dari payment gateway. Selama kosong, tombol Beli
   menampilkan teks pesanan untuk dikirim ke admin. Bisa pakai `{id}`, `{user}`, `{harga}`.
 - `TOPUP.kontak`: link chat admin (Discord/WhatsApp), boleh kosong.
-- `CATALOG`: daftar paket. **Harga di sana masih contoh**, ganti sebelum dipakai.
+- `CATALOG`: daftar paket dan harga.
 
 Teks Beranda ada di `window.PAGE_T` di bawah `index.html`.
 
