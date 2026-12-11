@@ -45,7 +45,7 @@ Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folde
 
 ## Preview link di Discord
 Gambar preview: `img/og.png` (1200x630). Ikon website: `favicon.ico` dan `img/icon-*.png`.
-Kalau alamat GitHub Pages kamu bukan `https://ziellmainn.github.io/tutorial-mc-ziell/`, ganti alamat itu di bagian
+Kalau alamat website kamu bukan `https://evanthe.my.id/`, ganti alamat itu di bagian
 `og:url` / `og:image` di atas `index.html`, `tutorial.html`, dan `topup.html`. Discord menyimpan preview lama beberapa saat; untuk tes, tambahkan `?v=2` di akhir link.
 
 ## Server pembayaran (iPaymu)
