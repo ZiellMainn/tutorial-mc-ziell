@@ -37,3 +37,10 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('proofs', 'proofs', false, 5242880,
         array['image/png','image/jpeg','image/webp','image/heic','image/heif'])
 on conflict (id) do nothing;
+
+create table if not exists public.push_subs (
+  endpoint text primary key, p256dh text not null, auth text not null, created_at timestamptz not null default now()
+);
+alter table public.push_subs enable row level security;
+create table if not exists public.config (key text primary key, value jsonb not null, updated_at timestamptz not null default now());
+alter table public.config enable row level security;

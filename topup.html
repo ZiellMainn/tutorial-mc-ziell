@@ -395,7 +395,7 @@ en:{
       .then(function(path){ return SUPA.call("submit", { order: order.id, claim: order.claim, path: path }); })
       .then(function(){
         order.sentProof = true; btn.hidden = true; document.getElementById("qFile").disabled = true;
-        box.innerHTML = '<div class="ok">' + esc(EV.t("upOk")) + '</div><a class="btn-ev" style="justify-self:start;padding:9px 16px;font-size:15px" href="' + esc(statusUrl()) + '">' + esc(EV.t("upStatus")) + ' →</a>';
+        box.innerHTML = '<div class="ok">' + esc(EV.t("upOk")) + '</div><a class="btn-ev hot" style="justify-self:start;padding:9px 16px;font-size:15px;color:#fff" href="' + esc(statusUrl()) + '">' + esc(EV.t("upStatus")) + ' →</a>';
       })
       .catch(function(){ err("upErr"); });
   };
