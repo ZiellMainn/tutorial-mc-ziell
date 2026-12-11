@@ -68,6 +68,18 @@ async function panelCommand(cmd) {
   if (r.status !== 204) throw new Error("panel " + r.status + ": " + (await r.text()).slice(0, 200));
 }
 
+const CODES_FILE = ENV.CODES_FILE || "/world/ziellskills/gacha/codes.json";
+async function panelCodeExists(code, product) {
+  const r = await fetch(`${PANEL}/api/client/servers/${PANEL_SERVER}/files/contents?file=${encodeURIComponent(CODES_FILE)}`, {
+    headers: { Authorization: "Bearer " + PANEL_KEY, Accept: "Application/vnd.pterodactyl.v1+json" }
+  });
+  if (!r.ok) throw new Error("baca codes.json " + r.status);
+  const all = JSON.parse(await r.text());
+  const c = all[code];
+  return !!c && c.product === product && c.status !== "revoked";
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 /* ---------- alur pesanan ---------- */
 async function checkout(id, user) {
   const item = CATALOG.find(x => x.id === id);
@@ -98,6 +110,9 @@ async function fulfil(ref) {
   try {
     o.code = o.code || redeemCode(); save();     // kode dibuat sekali, retry pakai kode yang sama (command mod idempoten)
     await panelCommand(`redeemcode add ${o.code} ${o.mod} ${ref} ${o.user}`);
+    let found = false;                              // command panel tanpa output: pastikan kodenya tersimpan di mod
+    for (let i = 0; i < 10 && !found; i++) { await sleep(2000); found = await panelCodeExists(o.code, o.mod).catch(() => false); }
+    if (!found) throw new Error("kode belum muncul di codes.json (server mati / mod lama?)");
     o.status = "paid"; o.paidAt = new Date().toISOString(); save();
     log("paid", ref, o.mod, o.user);
   } catch (e) {
