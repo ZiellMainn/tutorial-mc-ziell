@@ -453,3 +453,22 @@ dialog.co form.is-pay > .lines{display:none}
 .mine:hover{border-color:var(--ink)}
 .mine span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prose ol.tl{padding-left:0;margin-left:0}.prose .tl li{margin:0}
+
+/* ---------- Top up: leaderboard bulanan ---------- */
+.cek-links{display:flex;gap:10px;flex-wrap:wrap}
+.lb-months{margin:18px 0 16px}
+.lb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:720px}
+.lb-row{display:grid;grid-template-columns:44px 40px 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:10px 16px}
+.lb-row .rk{font:400 20px var(--pixel);text-align:center;color:var(--ink2)}
+.lb-row.top .rk{font-size:26px}
+.lb-row .hd{width:40px;height:40px;border-radius:8px;image-rendering:pixelated;background:var(--sand)}
+.lb-row .nm{display:flex;flex-direction:column;min-width:0}
+.lb-row .nm b{font-variation-settings:"wght" 680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .nm small{color:var(--ink2);font-size:13px}
+.lb-row .tt{font-size:18px;font-variation-settings:"wght" 720;letter-spacing:-.02em}
+.lb-row.top1{border-color:var(--mustard);background:linear-gradient(90deg,#f6efff,#fff 60%)}
+.lb-row.top2{background:linear-gradient(90deg,#fbf4f8,#fff 60%)}
+.lb-row.top3{background:linear-gradient(90deg,#fdf0f6,#fff 60%)}
+.lb-empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--ink2);text-align:center}
+@media (max-width:520px){.lb-row{grid-template-columns:34px 34px 1fr auto;gap:9px;padding:9px 12px}.lb-row .hd{width:34px;height:34px}.lb-row .tt{font-size:16px}}

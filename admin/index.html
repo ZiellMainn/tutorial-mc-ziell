@@ -119,6 +119,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
       <button type="button" data-f="open" aria-pressed="true">Perlu dicek <span class="n" id="nOpen" hidden></span></button>
       <button type="button" data-f="all" aria-pressed="false">Semua</button>
       <button type="button" data-f="chat" aria-pressed="false">Chat <span class="n" id="nChat" hidden></span></button>
+      <button type="button" data-f="starfall" aria-pressed="false">Starfall</button>
     </div>
   </header>
   <main>
@@ -130,7 +131,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
 <div class="viewer" id="viewer" hidden><img id="vImg" alt="Bukti bayar"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="../assets/supa.js?v=1212a"></script>
+<script src="../assets/supa.js?v=1212b"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -156,7 +157,8 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     panel_403: "Kunci panel nggak punya izin ke server ini.",
     too_many: "Kebanyakan percobaan. Tunggu 15 menit.",
     wrong: "Password salah.",
-    admin_pass_missing: "Password admin belum diatur di Supabase (ADMIN_PASS)."
+    admin_pass_missing: "Password admin belum diatur di Supabase (ADMIN_PASS).",
+    starfall_file: "Hak Starfall tercatat, tapi file starfall.json gagal ditulis ke server. Coba lagi nanti."
   };
   function msg(e){ return ERR[e.message] || ("Gagal: " + e.message); }
 
@@ -273,8 +275,32 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     }).catch(function(){});
   }
   function badge(){ $("nChat").hidden = !chatUnread; $("nChat").textContent = chatUnread; }
+  /* ---------- Starfall ---------- */
+  var sf = null;
+  function renderStarfall(){
+    if (!sf) { $("list").innerHTML = '<div class="empty">Memuat…</div>'; return; }
+    var act = sf.passes.filter(function(p){ return p.end_date >= sf.today; });
+    $("list").innerHTML = '<div class="banner b-info"><b>Starfall aktif: ' + act.length + '</b>' +
+      'Tiap Acc Starfall: 1.000 Rex langsung (2× rex500) dan hak 150 Rex/hari 30 hari ditulis ke server (starfall.json). ' +
+      'Sinkron menambal hak yang belum tercatat lalu menulis ulang file itu.<div class="act"><button class="btn sm" id="bSfSync">Sinkron Starfall ke server</button></div></div>' +
+      (sf.passes.length ? sf.passes.map(function(p){
+        var left = Math.round((new Date(p.end_date) - new Date(sf.today)) / 864e5) + 1;
+        var st = p.start_date > sf.today ? "mulai " + p.start_date : (left > 0 ? "sisa " + left + " hari" : "selesai");
+        return '<article class="card"><div class="hd"><span class="oid">' + esc(p.nick) + '</span><span class="chip ' + (left > 0 ? "s-sent" : "s-waiting_proof") + '">' + esc(st) + '</span></div>' +
+          '<div class="meta"><span>Masa</span><b>' + esc(p.start_date) + ' s/d ' + esc(p.end_date) + '</b><span>Order</span><b>' + esc(p.order_id) + '</b></div></article>';
+      }).join("") : '<div class="empty"><b>Belum ada</b>Belum ada pemain Starfall.</div>');
+    $("bSfSync").onclick = function(){
+      var b = this; b.disabled = true; b.textContent = "Menulis ke server…";
+      call("starfall_sync").then(function(j){ toast("Starfall tersinkron ✓ " + j.written + " hak di file" + (j.added ? ", " + j.added + " ditambal" : "")); loadStarfall(); })
+        .catch(function(e){ toast(msg(e)); b.disabled = false; b.textContent = "Sinkron Starfall ke server"; });
+    };
+  }
+  function loadStarfall(){
+    call("starfall_list").then(function(j){ sf = j; if (filter === "starfall") renderStarfall(); }).catch(function(e){ toast(msg(e)); });
+  }
   function render(){
     if (filter === "chat") { if (chatOpen) renderThread(); else renderChatList(); return; }
+    if (filter === "starfall") return renderStarfall();
     var open = orders.filter(function(o){ return o.status === "pending" || o.status === "failed"; });
     var show = filter === "open" ? open : orders;
     $("nOpen").hidden = !open.length; $("nOpen").textContent = open.length;
@@ -311,7 +337,9 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
       }
       t.disabled = true; t.textContent = "Mengirim ke server…";
       call("approve", { order: acc }).then(function(j){
-        toast(j.pass_code ? "Terkirim. Kode Pass pengganti: " + j.pass_code : "Terkirim ke pemain ✓" + (j.units > 1 ? " (" + j.units + " item)" : ""));
+        var sfm = j.starfall ? (j.starfall.file === false ? " · Starfall belum tertulis ke server, buka tab Starfall lalu Sinkron" :
+          (j.starfall.passes && j.starfall.passes.length ? " · Starfall aktif s/d " + j.starfall.passes[j.starfall.passes.length - 1].end_date : "")) : "";
+        toast((j.pass_code ? "Terkirim. Kode Pass pengganti: " + j.pass_code : "Terkirim ke pemain ✓" + (j.units > 1 ? " (" + j.units + " item)" : "")) + sfm);
         load(true);
       }).catch(function(e){ toast(msg(e)); load(true); });
     }
@@ -332,6 +360,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     b.onclick = function(){
       filter = b.dataset.f; chatOpen = null;
       if (filter === "chat") { $("list").innerHTML = '<div class="empty">Memuat…</div>'; loadChats(); }
+      if (filter === "starfall") { sf = null; loadStarfall(); }
       [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b); });
       render();
     };

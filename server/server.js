@@ -84,6 +84,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function checkout(id, user) {
   const item = CATALOG.find(x => x.id === id);
   if (!item || !item.mod) throw Object.assign(new Error("Paket tidak ada"), { code: 400 });
+  // Starfall butuh hak harian di Supabase (edge function topup), belum didukung server iPaymu ini
+  if (item.mod === "starfall") throw Object.assign(new Error("Starfall hanya lewat QRIS di website"), { code: 400 });
   if (!/^[A-Za-z0-9_.]{3,16}$/.test(user || "")) throw Object.assign(new Error("Nama Minecraft tidak valid"), { code: 400 });
   const ref = newRef();
   orders[ref] = { ref, id: item.id, mod: item.mod, nama: item.nama, harga: item.harga, user, status: "pending", created: new Date().toISOString() };

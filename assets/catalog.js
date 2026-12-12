@@ -2,13 +2,16 @@
    KATALOG TOP UP  (dipakai halaman topup.html DAN server pembayaran)
    Battle Pass 79K dari fal; Rex = 30 Rp/Rex + bonus.
    mod      : ID produk di mod Evanthe Skills (redeemcode add <KODE> <mod>)
-   kategori : "rex" | "pass" | "bundle"
+   kategori : "rex" | "pass" | "starfall" | "bundle"
    harga    : angka rupiah. hargaCoret: harga sebelum diskon (boleh null).
    rm       : harga dalam Ringgit (perkiraan, dibulatkan). rmCoret: versi coret.
               Kurs yang dipakai ada di CATALOG_KURS di bawah. Pembayaran tetap
               dalam Rupiah lewat QRIS; harga RM hanya panduan untuk pemain Malaysia.
    label    : pita kecil di pojok kartu (boleh "").
    warna    : warna kotak gambar.
+   maxQty   : maks jumlah per order (default 10).
+   Starfall : mod "starfall" bukan produk mod. Saat di-Acc, server mengirim 2 × rex500
+              (1.000 Rex) dan mencatat hak 150 Rex/hari selama 30 hari (lihat STARFALL.md).
    ===================================================================== */
 var CATALOG = [
   { id:"rex-500", mod:"rex500",   kategori:"rex",    ikon:"500",  nama:"500 Rex",   harga:15000,  hargaCoret:null, rm:3.50, rmCoret:null,   label:"",          warna:"#b99cf0",
@@ -23,6 +26,10 @@ var CATALOG = [
     isi:{ ms:"Buka laluan Premium musim ini: Astral & Rex setiap level, gelaran, halo, Echo Skull, Echo Warden Bow.",
           id:"Buka jalur Premium season ini: Astral & Rex tiap level, titel, halo, Echo Skull, Echo Warden Bow.",
           en:"Unlocks this season's Premium track: Astral & Rex every level, title, halo, Echo Skull, Echo Warden Bow." } },
+  { id:"starfall", mod:"starfall", kategori:"starfall", ikon:"✦", nama:"Starfall", harga:79000, hargaCoret:null, rm:17.90, rmCoret:null, label:"30 days", warna:"#8e7cf0", maxQty:3,
+    isi:{ ms:"Terus dapat 1.000 Rex, kemudian 150 Rex setiap hari kamu log masuk selama 30 hari. Jumlah 5.500 Rex kalau log masuk setiap hari.",
+          id:"Langsung dapat 1.000 Rex, lalu 150 Rex tiap hari kamu login selama 30 hari. Total 5.500 Rex kalau login tiap hari.",
+          en:"1,000 Rex right away, then 150 Rex every day you log in for 30 days. 5,500 Rex in total if you log in daily." } },
   { id:"bundle-start", mod:"starter", kategori:"bundle", ikon:"✽", nama:"Starter Bundle", harga:99000, hargaCoret:115000, rm:22.50, rmCoret:26.20, label:"Hemat", warna:"#6b4a7e",
     isi:{ ms:"Battle Pass Premium + 1.200 Rex.", id:"Battle Pass Premium + 1.200 Rex.", en:"Premium Battle Pass + 1,200 Rex." } }
 ];

@@ -244,6 +244,8 @@ async function writeStarfallFile(): Promise<{ ok: boolean; count: number; err?: 
 }
 
 /* ---------------- leaderboard top up per bulan (WIB) ---------------- */
+// akun admin/tes tidak ikut leaderboard publik (nama itu juga tidak boleh tampil di web)
+const LB_HIDE = /ziell/i;
 const lbCache = new Map<string, { at: number; v: unknown }>();
 async function leaderboard(month: string) {
   const now = wibDate().slice(0, 7);
@@ -260,6 +262,7 @@ async function leaderboard(month: string) {
   if (error) throw new Fail(500, "db");
   const by = new Map<string, { nick: string; total: number; orders: number; last: string }>();
   for (const o of data || []) {
+    if (LB_HIDE.test(String(o.nick))) continue;
     // pakai harga paket (tanpa 3 digit unik)
     const total = itemsOf(o).reduce((a, x) => a + (Number(x.harga) || 0) * (Number(x.qty) || 1), 0) || o.amount;
     const k = String(o.nick).toLowerCase();

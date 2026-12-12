@@ -6,7 +6,7 @@ Website server Evanthe (Bahasa Melayu / Indonesia / English), tema autumn cerah.
 |---|---|
 | `index.html` | **Beranda**: pengenalan fitur server dan mod Evanthe Skills |
 | `tutorial.html` | **Cara masuk**: tutorial download & masuk server, file mod, changelog |
-| `topup.html` | **Top up**: katalog Rex & Battle Pass Premium |
+| `topup.html` | **Top up**: katalog Rex, Starfall, Battle Pass Premium + leaderboard top up bulanan |
 | `syarat.html`, `refund.html`, `faq.html`, `kontak.html` | Halaman wajib untuk daftar payment gateway |
 
 Gaya & efek bersama ada di `assets/site.css` dan `assets/fx.js` (tanpa library, tanpa build).
@@ -18,6 +18,15 @@ Semua yang perlu diubah ada di bagian `<script>` paling atas `topup.html`:
   menampilkan teks pesanan untuk dikirim ke admin. Bisa pakai `{id}`, `{user}`, `{harga}`.
 - `TOPUP.kontak`: link chat admin (Discord/WhatsApp), boleh kosong.
 - `CATALOG`: daftar paket dan harga.
+
+**Starfall** (1.000 Rex langsung + 150 Rex/hari login selama 30 hari): alur Acc → server dan
+tugas mod dijelaskan di [`STARFALL.md`](STARFALL.md).
+
+**Leaderboard** di `topup.html#leaderboard`: total top up per nama Minecraft dari pesanan yang
+sudah dikonfirmasi, per bulan WIB (aksi `leaderboard` di edge function `topup`).
+
+**Deploy edge function `topup`**: fungsi di Supabase cuma stub yang meng-import
+`supabase/functions/topup/index.ts` dari repo ini di commit tertentu. Ganti commit di stub lalu deploy ulang.
 
 Teks Beranda ada di `window.PAGE_T` di bawah `index.html`.
 
