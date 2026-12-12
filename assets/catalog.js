@@ -22,14 +22,14 @@ var CATALOG = [
     isi:{ ms:"2.500 Rex + 700 bonus.", id:"2.500 Rex + bonus 700.", en:"2,500 Rex + 700 bonus." } },
   { id:"rex-6800", mod:"rex6800",  kategori:"rex",    ikon:"6.8K", nama:"6.800 Rex", harga:139000, hargaCoret:204000, rm:31.90, rmCoret:46.50, label:"Best value", warna:"#c44d8a",
     isi:{ ms:"5.000 Rex + 1.800 bonus.", id:"5.000 Rex + bonus 1.800.", en:"5,000 Rex + 1,800 bonus." } },
-  { id:"pass-premium", mod:"pass", kategori:"pass", ikon:"★",   nama:"Battle Pass Premium", harga:79000, hargaCoret:null, rm:17.90, rmCoret:null, label:"Season", warna:"#6cc4a1",
-    isi:{ ms:"Buka laluan Premium musim ini: Astral & Rex setiap level, gelaran, halo, Echo Skull, Echo Warden Bow.",
-          id:"Buka jalur Premium season ini: Astral & Rex tiap level, titel, halo, Echo Skull, Echo Warden Bow.",
-          en:"Unlocks this season's Premium track: Astral & Rex every level, title, halo, Echo Skull, Echo Warden Bow." } },
   { id:"starfall", mod:"starfall", kategori:"starfall", ikon:"✦", nama:"Starfall", harga:79000, hargaCoret:null, rm:17.90, rmCoret:null, label:"30 days", warna:"#8e7cf0", maxQty:3,
     isi:{ ms:"Terus dapat 1.000 Rex, kemudian 150 Rex setiap hari kamu log masuk selama 30 hari. Jumlah 5.500 Rex kalau log masuk setiap hari.",
           id:"Langsung dapat 1.000 Rex, lalu 150 Rex tiap hari kamu login selama 30 hari. Total 5.500 Rex kalau login tiap hari.",
           en:"1,000 Rex right away, then 150 Rex every day you log in for 30 days. 5,500 Rex in total if you log in daily." } },
+  { id:"pass-premium", mod:"pass", kategori:"pass", ikon:"★",   nama:"Battle Pass Premium", harga:79000, hargaCoret:null, rm:17.90, rmCoret:null, label:"Season", warna:"#6cc4a1",
+    isi:{ ms:"Buka laluan Premium musim ini: Astral & Rex setiap level, gelaran, halo, Echo Skull, Echo Warden Bow.",
+          id:"Buka jalur Premium season ini: Astral & Rex tiap level, titel, halo, Echo Skull, Echo Warden Bow.",
+          en:"Unlocks this season's Premium track: Astral & Rex every level, title, halo, Echo Skull, Echo Warden Bow." } },
   { id:"bundle-start", mod:"starter", kategori:"bundle", ikon:"✽", nama:"Starter Bundle", harga:99000, hargaCoret:115000, rm:22.50, rmCoret:26.20, label:"Hemat", warna:"#6b4a7e",
     isi:{ ms:"Battle Pass Premium + 1.200 Rex.", id:"Battle Pass Premium + 1.200 Rex.", en:"Premium Battle Pass + 1,200 Rex." } }
 ];
