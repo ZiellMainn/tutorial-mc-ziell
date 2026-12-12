@@ -18103,6 +18103,141 @@
     "look": "3D (rangka, panel timbul, lubang)"
    },
    {
+    "id": "house_door_grid_white",
+    "name": {
+     "id": "Pintu Kisi Putih",
+     "en": "White Grid Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_grid_white_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_grid_pink",
+    "name": {
+     "id": "Pintu Kisi Pink",
+     "en": "Pink Grid Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_grid_pink_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_glass_walnut",
+    "name": {
+     "id": "Pintu Kaca Walnut",
+     "en": "Walnut Glass Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_glass_walnut_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_glass_sky",
+    "name": {
+     "id": "Pintu Kaca Biru Langit",
+     "en": "Sky Blue Glass Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_glass_sky_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_lantern_gray",
+    "name": {
+     "id": "Pintu Ganda Lentera",
+     "en": "Lantern Double Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_lantern_gray_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_round_orange",
+    "name": {
+     "id": "Pintu Jendela Bulat",
+     "en": "Round Window Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_round_orange_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_slit_dark",
+    "name": {
+     "id": "Pintu Celah Kayu Gelap",
+     "en": "Dark Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_dark_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_slit_black",
+    "name": {
+     "id": "Pintu Celah Hitam",
+     "en": "Black Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_black_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
+    "id": "house_door_slit_white",
+    "name": {
+     "id": "Pintu Celah Putih",
+     "en": "White Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_white_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
+   },
+   {
     "id": "house_shutter_mint",
     "name": {
      "id": "Daun Jendela Mint",
