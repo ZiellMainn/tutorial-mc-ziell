@@ -18083,8 +18083,9 @@
     "count": 1,
     "rex": 3,
     "assets": {
-     "java_texture": "textures/block/house/door_cottage.png"
-    }
+     "java_texture": "textures/block/house/door_cottage_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
    },
    {
     "id": "house_door_mint",
@@ -18097,8 +18098,9 @@
     "count": 1,
     "rex": 3,
     "assets": {
-     "java_texture": "textures/block/house/door_mint.png"
-    }
+     "java_texture": "textures/block/house/door_mint_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)"
    },
    {
     "id": "house_shutter_mint",
@@ -18140,7 +18142,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/window_cottage.png"
-    }
+    },
+    "look": "kaca tembus pandang (Java + Bedrock)"
    },
    {
     "id": "house_railing_wood",
