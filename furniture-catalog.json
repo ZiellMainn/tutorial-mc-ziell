@@ -18413,6 +18413,276 @@
     "assets": {
      "java_texture": "textures/block/house/railing_wood.png"
     }
+   },
+   {
+    "id": "house_tallwin_cottage",
+    "name": {
+     "id": "Jendela Tinggi Kisi Cottage",
+     "en": "Cottage Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_cottage_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_white",
+    "name": {
+     "id": "Jendela Tinggi Kisi Putih",
+     "en": "White Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_white_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_pink",
+    "name": {
+     "id": "Jendela Tinggi Kisi Pink",
+     "en": "Pink Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_pink_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_mint",
+    "name": {
+     "id": "Jendela Tinggi Kisi Mint",
+     "en": "Mint Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_mint_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_sky",
+    "name": {
+     "id": "Jendela Tinggi Kisi Biru Langit",
+     "en": "Sky Blue Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_sky_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_lilac",
+    "name": {
+     "id": "Jendela Tinggi Kisi Lilac",
+     "en": "Lilac Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_lilac_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_butter",
+    "name": {
+     "id": "Jendela Tinggi Kisi Kuning Mentega",
+     "en": "Butter Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_butter_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_walnut",
+    "name": {
+     "id": "Jendela Tinggi Kisi Walnut",
+     "en": "Walnut Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_walnut_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_tallwin_black",
+    "name": {
+     "id": "Jendela Tinggi Kisi Hitam",
+     "en": "Black Tall Grid Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_black_frame.png"
+    },
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_cottage",
+    "name": {
+     "id": "Jendela Lengkung Cottage",
+     "en": "Cottage Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_cottage_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_white",
+    "name": {
+     "id": "Jendela Lengkung Putih",
+     "en": "White Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_white_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_pink",
+    "name": {
+     "id": "Jendela Lengkung Pink",
+     "en": "Pink Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_pink_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_mint",
+    "name": {
+     "id": "Jendela Lengkung Mint",
+     "en": "Mint Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_mint_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_sky",
+    "name": {
+     "id": "Jendela Lengkung Biru Langit",
+     "en": "Sky Blue Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_sky_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_lilac",
+    "name": {
+     "id": "Jendela Lengkung Lilac",
+     "en": "Lilac Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_lilac_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_butter",
+    "name": {
+     "id": "Jendela Lengkung Kuning Mentega",
+     "en": "Butter Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_butter_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_walnut",
+    "name": {
+     "id": "Jendela Lengkung Walnut",
+     "en": "Walnut Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_walnut_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+   },
+   {
+    "id": "house_arch_black",
+    "name": {
+     "id": "Jendela Lengkung Hitam",
+     "en": "Black Arched Window"
+    },
+    "kind": "arch",
+    "tool": "axe",
+    "count": 4,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_black_frame.png"
+    },
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
    }
   ]
  }
