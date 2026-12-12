@@ -1,16 +1,16 @@
 {
  "server": "Evanthe",
  "generated": "2026-12-12",
- "total": 296,
- "families": 231,
- "interactive": 194,
+ "total": 313,
+ "families": 248,
+ "interactive": 210,
  "asset_roots": {
   "java": "assets/<mod>/ di dalam file jar mod (Java)",
   "bedrock": "folder resource pack furnitur Bedrock"
  },
  "by_stars": {
-  "2": 178,
-  "3": 118
+  "2": 190,
+  "3": 123
  },
  "common": {
   "place": {
@@ -16407,7 +16407,7 @@
     "slots": 0
    },
    "animations": [
-    "api / uap muncul saat memasak"
+    "api / uap / busa muncul saat dipakai"
    ],
    "get": "Gacha furnitur (Astral)"
   },
@@ -16473,7 +16473,7 @@
    },
    "animations": [
     "bergerak saat dipakai (memotong / mengaduk)",
-    "api / uap muncul saat memasak"
+    "api / uap / busa muncul saat dipakai"
    ],
    "get": "Gacha furnitur (Astral)"
   },
@@ -16539,7 +16539,7 @@
    },
    "animations": [
     "bergerak saat dipakai (memotong / mengaduk)",
-    "api / uap muncul saat memasak"
+    "api / uap / busa muncul saat dipakai"
    ],
    "get": "Gacha furnitur (Astral)"
   },
@@ -16599,7 +16599,7 @@
     "slots": 2
    },
    "animations": [
-    "api / uap muncul saat memasak"
+    "api / uap / busa muncul saat dipakai"
    ],
    "get": "Gacha furnitur (Astral)"
   },
@@ -16659,7 +16659,7 @@
     "slots": 0
    },
    "animations": [
-    "api / uap muncul saat memasak"
+    "api / uap / busa muncul saat dipakai"
    ],
    "get": "Gacha furnitur (Astral)"
   },
@@ -16890,6 +16890,1272 @@
     "bergoyang tertiup angin"
    ],
    "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_bar_counter",
+   "name": {
+    "id": "Oak Bar Counter",
+    "en": "Oak Bar Counter"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Meja bar panjang, bisa ditaruhi 3 barang di atasnya",
+   "family": "tavern_bar_counter",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_bar_counter",
+     "color": "default",
+     "name": "Oak Bar Counter"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_bar_counter.json",
+    "java_model": "models/item/furniture/tavern_bar_counter.json",
+    "java_texture": "textures/block/furniture/tavern_bar_counter.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_bar_counter.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_bar_counter.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_bar_counter.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_bottle_shelf",
+   "name": {
+    "id": "Wall Bottle Shelf",
+    "en": "Wall Bottle Shelf"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "wall",
+   "solid": false,
+   "season": null,
+   "description": "Rak botol warna-warni di dinding, 4 tempat buat taruh barang",
+   "family": "tavern_bottle_shelf",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_bottle_shelf",
+     "color": "default",
+     "name": "Wall Bottle Shelf"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_bottle_shelf.json",
+    "java_model": "models/item/furniture/tavern_bottle_shelf.json",
+    "java_texture": "textures/block/furniture/tavern_bottle_shelf.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_bottle_shelf.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_bottle_shelf.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_bottle_shelf.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 4 barang.",
+    "slots": 4
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_shaker",
+   "name": {
+    "id": "Silver Cocktail Shaker",
+    "en": "Silver Cocktail Shaker"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Masukkan buah, jongkok + klik kanan (tangan kosong): shakernya dikocok jadi jus, tuang pakai botol kaca",
+   "family": "tavern_shaker",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_shaker",
+     "color": "default",
+     "name": "Silver Cocktail Shaker"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_shaker.json",
+    "java_model": "models/item/furniture/tavern_shaker.json",
+    "java_texture": "textures/block/furniture/tavern_shaker.png",
+    "java_parts": [
+     {
+      "anim": "bob",
+      "model": "models/item/furniture/tavern_shaker_p0.json",
+      "texture": "textures/block/furniture/tavern_shaker_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_tavern_shaker.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_shaker.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_shaker.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "blend",
+    "how": {
+     "id": "Masukkan buah, sneak + klik kanan dengan tangan kosong, tuang pakai botol kaca.",
+     "en": "Put fruit in, sneak + right-click with an empty hand, pour with glass bottles."
+    },
+    "works": "Jadi 3 gelas jus / smoothie dengan efek singkat.",
+    "slots": 3
+   },
+   "animations": [
+    "naik-turun saat dipakai (mengocok / memeras)"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_cocktail_glass",
+   "name": {
+    "id": "Melon Cocktail Glass",
+    "en": "Melon Cocktail Glass"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Klik kanan buat minum, gelembungnya naik waktu diminum",
+   "family": "tavern_cocktail_glass",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_cocktail_glass",
+     "color": "default",
+     "name": "Melon Cocktail Glass"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_cocktail_glass.json",
+    "java_model": "models/item/furniture/tavern_cocktail_glass.json",
+    "java_texture": "textures/block/furniture/tavern_cocktail_glass.png",
+    "java_parts": [
+     {
+      "anim": "show",
+      "model": "models/item/furniture/tavern_cocktail_glass_p0.json",
+      "texture": "textures/block/furniture/tavern_cocktail_glass_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_tavern_cocktail_glass.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_cocktail_glass.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_cocktail_glass.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "drink",
+    "how": {
+     "id": "Klik kanan untuk minum.",
+     "en": "Right-click to drink."
+    },
+    "works": "Mengisi lapar dan haus seperti minuman; ada jeda singkat.",
+    "slots": 0
+   },
+   "animations": [
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_fruit_press",
+   "name": {
+    "id": "Screw Fruit Press",
+    "en": "Screw Fruit Press"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Masukkan apel/buah, jongkok + klik kanan (tangan kosong): ulirnya turun memeras jadi jus, tuang pakai botol kaca",
+   "family": "tavern_fruit_press",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_fruit_press",
+     "color": "default",
+     "name": "Screw Fruit Press"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_fruit_press.json",
+    "java_model": "models/item/furniture/tavern_fruit_press.json",
+    "java_texture": "textures/block/furniture/tavern_fruit_press.png",
+    "java_parts": [
+     {
+      "anim": "bob",
+      "model": "models/item/furniture/tavern_fruit_press_p0.json",
+      "texture": "textures/block/furniture/tavern_fruit_press_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_tavern_fruit_press.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_fruit_press.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_fruit_press.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "blend",
+    "how": {
+     "id": "Masukkan buah, sneak + klik kanan dengan tangan kosong, tuang pakai botol kaca.",
+     "en": "Put fruit in, sneak + right-click with an empty hand, pour with glass bottles."
+    },
+    "works": "Jadi 3 gelas jus / smoothie dengan efek singkat.",
+    "slots": 3
+   },
+   "animations": [
+    "naik-turun saat dipakai (mengocok / memeras)"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_keg_tap",
+   "name": {
+    "id": "Tapped Wooden Keg",
+    "en": "Tapped Wooden Keg"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Klik kanan buat minum segelas: kerannya mengucur waktu dipakai",
+   "family": "tavern_keg_tap",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_keg_tap",
+     "color": "default",
+     "name": "Tapped Wooden Keg"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_keg_tap.json",
+    "java_model": "models/item/furniture/tavern_keg_tap.json",
+    "java_texture": "textures/block/furniture/tavern_keg_tap.png",
+    "java_parts": [
+     {
+      "anim": "show",
+      "model": "models/item/furniture/tavern_keg_tap_p0.json",
+      "texture": "textures/block/furniture/tavern_keg_tap_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_tavern_keg_tap.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_keg_tap.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_keg_tap.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "drink",
+    "how": {
+     "id": "Klik kanan untuk minum.",
+     "en": "Right-click to drink."
+    },
+    "works": "Mengisi lapar dan haus seperti minuman; ada jeda singkat.",
+    "slots": 0
+   },
+   "animations": [
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_tankard",
+   "name": {
+    "id": "Foamy Tankard",
+    "en": "Foamy Tankard"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Klik kanan buat minum, busanya meluap waktu diminum",
+   "family": "tavern_tankard",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_tankard",
+     "color": "default",
+     "name": "Foamy Tankard"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_tankard.json",
+    "java_model": "models/item/furniture/tavern_tankard.json",
+    "java_texture": "textures/block/furniture/tavern_tankard.png",
+    "java_parts": [
+     {
+      "anim": "show",
+      "model": "models/item/furniture/tavern_tankard_p0.json",
+      "texture": "textures/block/furniture/tavern_tankard_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_tavern_tankard.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_tankard.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_tankard.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "drink",
+    "how": {
+     "id": "Klik kanan untuk minum.",
+     "en": "Right-click to drink."
+    },
+    "works": "Mengisi lapar dan haus seperti minuman; ada jeda singkat.",
+    "slots": 0
+   },
+   "animations": [
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_bar_stool",
+   "name": {
+    "id": "Round Bar Stool",
+    "en": "Round Bar Stool"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kursi bar tinggi, bisa diduduki",
+   "family": "tavern_bar_stool",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_bar_stool",
+     "color": "default",
+     "name": "Round Bar Stool"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_bar_stool.json",
+    "java_model": "models/item/furniture/tavern_bar_stool.json",
+    "java_texture": "textures/block/furniture/tavern_bar_stool.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_bar_stool.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_bar_stool.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_bar_stool.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "seat",
+    "how": {
+     "id": "Klik kanan untuk duduk, sneak untuk berdiri.",
+     "en": "Right-click to sit, sneak to stand up."
+    },
+    "works": "Pemain duduk di furnitur (tempat duduk tak terlihat).",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_hanging_lantern",
+   "name": {
+    "id": "Hanging Tavern Lantern",
+    "en": "Hanging Tavern Lantern"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "ceiling",
+   "solid": false,
+   "season": null,
+   "description": "Lentera di plafon, klik kanan buat on/off",
+   "family": "tavern_hanging_lantern",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_hanging_lantern",
+     "color": "default",
+     "name": "Hanging Tavern Lantern"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_hanging_lantern.json",
+    "java_model": "models/item/furniture/tavern_hanging_lantern.json",
+    "java_texture": "textures/block/furniture/tavern_hanging_lantern.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_hanging_lantern.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_hanging_lantern.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_hanging_lantern.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "lamp",
+    "how": {
+     "id": "Klik kanan untuk menyalakan / mematikan lampu.",
+     "en": "Right-click to turn the light on / off."
+    },
+    "works": "Memberi cahaya sungguhan di sekitarnya.",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_ham_platter",
+   "name": {
+    "id": "Honey Ham Platter",
+    "en": "Honey Ham Platter"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Klik kanan buat makan sepotong",
+   "family": "tavern_ham_platter",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_ham_platter",
+     "color": "default",
+     "name": "Honey Ham Platter"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_ham_platter.json",
+    "java_model": "models/item/furniture/tavern_ham_platter.json",
+    "java_texture": "textures/block/furniture/tavern_ham_platter.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_ham_platter.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_ham_platter.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_ham_platter.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "eat",
+    "how": {
+     "id": "Klik kanan untuk makan.",
+     "en": "Right-click to eat."
+    },
+    "works": "Mengisi lapar seperti makanan; ada jeda singkat antar gigitan.",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tavern_ice_bucket",
+   "name": {
+    "id": "Bottle Ice Bucket",
+    "en": "Bottle Ice Bucket"
+   },
+   "category": {
+    "key": "tavern_bar",
+    "id": "Kedai & Bar",
+    "en": "Tavern & Bar"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Ember es, bisa ditaruhi 2 botol",
+   "family": "tavern_ice_bucket",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tavern_ice_bucket",
+     "color": "default",
+     "name": "Bottle Ice Bucket"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tavern_ice_bucket.json",
+    "java_model": "models/item/furniture/tavern_ice_bucket.json",
+    "java_texture": "textures/block/furniture/tavern_ice_bucket.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tavern_ice_bucket.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tavern_ice_bucket.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tavern_ice_bucket.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 2 barang.",
+    "slots": 2
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_griddle",
+   "name": {
+    "id": "Country Iron Griddle",
+    "en": "Country Iron Griddle"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Taruh di atas kompor, isi 2 bahan mentah: spatulanya membalik dan asapnya mengepul sampai matang",
+   "family": "country_griddle",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_griddle",
+     "color": "default",
+     "name": "Country Iron Griddle"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_griddle.json",
+    "java_model": "models/item/furniture/country_griddle.json",
+    "java_texture": "textures/block/furniture/country_griddle.png",
+    "java_parts": [
+     {
+      "anim": "work",
+      "model": "models/item/furniture/country_griddle_p0.json",
+      "texture": "textures/block/furniture/country_griddle_p0.png"
+     },
+     {
+      "anim": "show",
+      "model": "models/item/furniture/country_griddle_p1.json",
+      "texture": "textures/block/furniture/country_griddle_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_country_griddle.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_griddle.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_griddle.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cook",
+    "how": {
+     "id": "Taruh di atas kompor, klik kanan pakai bahan mentah untuk memasukkannya, tangan kosong untuk mengambil.",
+     "en": "Place on a stove, right-click with raw food to put it in, empty hand to take it out."
+    },
+    "works": "Bahan matang setelah ±10 detik (daging, ikan, irisan bahan dari talenan).",
+    "slots": 2
+   },
+   "animations": [
+    "bergerak saat dipakai (memotong / mengaduk)",
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_plate_rack",
+   "name": {
+    "id": "Gingham Plate Rack",
+    "en": "Gingham Plate Rack"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "wall",
+   "solid": false,
+   "season": null,
+   "description": "Rak piring di dinding, bisa ditaruhi 3 barang",
+   "family": "country_plate_rack",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_plate_rack",
+     "color": "default",
+     "name": "Gingham Plate Rack"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_plate_rack.json",
+    "java_model": "models/item/furniture/country_plate_rack.json",
+    "java_texture": "textures/block/furniture/country_plate_rack.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_country_plate_rack.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_plate_rack.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_plate_rack.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_fruit_crate",
+   "name": {
+    "id": "Fresh Fruit Crate",
+    "en": "Fresh Fruit Crate"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Peti kayu berisi buah, bisa ditaruhi 4 barang",
+   "family": "country_fruit_crate",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_fruit_crate",
+     "color": "default",
+     "name": "Fresh Fruit Crate"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_fruit_crate.json",
+    "java_model": "models/item/furniture/country_fruit_crate.json",
+    "java_texture": "textures/block/furniture/country_fruit_crate.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_country_fruit_crate.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_fruit_crate.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_fruit_crate.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 4 barang.",
+    "slots": 4
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_herb_box",
+   "name": {
+    "id": "Window Herb Box",
+    "en": "Window Herb Box"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "wall",
+   "solid": false,
+   "season": null,
+   "description": "Pot tanaman bumbu di dinding / bawah jendela",
+   "family": "country_herb_box",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_herb_box",
+     "color": "default",
+     "name": "Window Herb Box"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_herb_box.json",
+    "java_model": "models/item/furniture/country_herb_box.json",
+    "java_texture": "textures/block/furniture/country_herb_box.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_country_herb_box.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_herb_box.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_herb_box.png"
+   },
+   "interactive": false,
+   "interaction": null,
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_brick_oven",
+   "name": {
+    "id": "Country Brick Oven",
+    "en": "Country Brick Oven"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Taruh adonan mentah di dalam, tunggu matang (tanpa kompor): apinya menyala selama memanggang",
+   "family": "country_brick_oven",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_brick_oven",
+     "color": "default",
+     "name": "Country Brick Oven"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_brick_oven.json",
+    "java_model": "models/item/furniture/country_brick_oven.json",
+    "java_texture": "textures/block/furniture/country_brick_oven.png",
+    "java_parts": [
+     {
+      "anim": "show",
+      "model": "models/item/furniture/country_brick_oven_p0.json",
+      "texture": "textures/block/furniture/country_brick_oven_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_country_brick_oven.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_brick_oven.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_brick_oven.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "bake",
+    "how": {
+     "id": "Klik kanan pakai adonan mentah dari mixer, tangan kosong untuk mengambil.",
+     "en": "Right-click with raw dough from a mixer, empty hand to take it out."
+    },
+    "works": "Adonan matang jadi roti / kue setelah ±15 detik.",
+    "slots": 3
+   },
+   "animations": [
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_melon_board",
+   "name": {
+    "id": "Watermelon Cutting Board",
+    "en": "Watermelon Cutting Board"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Taruh buah/bahan, klik kanan pakai Pisau Dapur: pisaunya ikut memotong",
+   "family": "country_melon_board",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_melon_board",
+     "color": "default",
+     "name": "Watermelon Cutting Board"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_melon_board.json",
+    "java_model": "models/item/furniture/country_melon_board.json",
+    "java_texture": "textures/block/furniture/country_melon_board.png",
+    "java_parts": [
+     {
+      "anim": "work",
+      "model": "models/item/furniture/country_melon_board_p0.json",
+      "texture": "textures/block/furniture/country_melon_board_p0.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_country_melon_board.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_melon_board.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_melon_board.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "chop",
+    "how": {
+     "id": "Taruh bahan (klik kanan), lalu klik kanan pakai Pisau Dapur.",
+     "en": "Put food on it (right-click), then right-click with a Kitchen Knife."
+    },
+    "works": "Kentang, daging, kue, roti, wortel, apel jadi irisan yang bisa dimasak lagi di wajan.",
+    "slots": 1
+   },
+   "animations": [
+    "bergerak saat dipakai (memotong / mengaduk)"
+   ],
+   "get": "Gacha furnitur (Astral)"
   }
- ]
+ ],
+ "house_blocks": {
+  "get": {
+   "id": "Beli pakai Rex di House Shop (menu utama / perintah /house).",
+   "en": "Buy with Rex in the House Shop (main menu / the /house command)."
+  },
+  "note": {
+   "id": "Blok bangunan biasa (bukan gacha): ditambang, ditaruh dan di-craft seperti blok vanilla.",
+   "en": "Ordinary building blocks (not gacha): mined and placed like vanilla blocks."
+  },
+  "blocks": [
+   {
+    "id": "house_plaster_cream",
+    "name": {
+     "id": "Tembok Plester Krem",
+     "en": "Cream Plaster Wall"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/plaster_cream.png"
+    }
+   },
+   {
+    "id": "house_timber_frame",
+    "name": {
+     "id": "Tembok Rangka Kayu",
+     "en": "Timber Frame Wall"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/timber_frame.png"
+    }
+   },
+   {
+    "id": "house_brick_rose",
+    "name": {
+     "id": "Bata Mawar",
+     "en": "Rose Bricks"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/brick_rose.png"
+    }
+   },
+   {
+    "id": "house_planks_honey",
+    "name": {
+     "id": "Papan Kayu Madu",
+     "en": "Honey Planks"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/planks_honey.png"
+    }
+   },
+   {
+    "id": "house_wallpaper_pink",
+    "name": {
+     "id": "Wallpaper Garis Pink",
+     "en": "Pink Stripe Wallpaper"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wallpaper_pink.png"
+    }
+   },
+   {
+    "id": "house_wallpaper_mint",
+    "name": {
+     "id": "Wallpaper Bunga Mint",
+     "en": "Mint Flower Wallpaper"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wallpaper_mint.png"
+    }
+   },
+   {
+    "id": "house_roof_red",
+    "name": {
+     "id": "Genteng Terakota",
+     "en": "Terracotta Roof Tiles"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/roof_red.png"
+    }
+   },
+   {
+    "id": "house_roof_blue",
+    "name": {
+     "id": "Genteng Biru Batu",
+     "en": "Slate Blue Roof Tiles"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/roof_blue.png"
+    }
+   },
+   {
+    "id": "house_floor_checker",
+    "name": {
+     "id": "Lantai Kotak Karamel",
+     "en": "Caramel Checker Floor"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/floor_checker.png"
+    }
+   },
+   {
+    "id": "house_stone_path",
+    "name": {
+     "id": "Batu Jalan Taman",
+     "en": "Garden Path Stones"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/stone_path.png"
+    }
+   },
+   {
+    "id": "house_roof_red_stairs",
+    "name": {
+     "id": "Tangga Genteng Terakota",
+     "en": "Terracotta Roof Stairs"
+    },
+    "kind": "stairs",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/roof_red.png"
+    }
+   },
+   {
+    "id": "house_roof_blue_stairs",
+    "name": {
+     "id": "Tangga Genteng Biru",
+     "en": "Slate Blue Roof Stairs"
+    },
+    "kind": "stairs",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/roof_blue.png"
+    }
+   },
+   {
+    "id": "house_planks_honey_stairs",
+    "name": {
+     "id": "Tangga Kayu Madu",
+     "en": "Honey Plank Stairs"
+    },
+    "kind": "stairs",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/planks_honey.png"
+    }
+   },
+   {
+    "id": "house_roof_red_slab",
+    "name": {
+     "id": "Slab Genteng Terakota",
+     "en": "Terracotta Roof Slab"
+    },
+    "kind": "slab",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/roof_red.png"
+    }
+   },
+   {
+    "id": "house_roof_blue_slab",
+    "name": {
+     "id": "Slab Genteng Biru",
+     "en": "Slate Blue Roof Slab"
+    },
+    "kind": "slab",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/roof_blue.png"
+    }
+   },
+   {
+    "id": "house_planks_honey_slab",
+    "name": {
+     "id": "Slab Kayu Madu",
+     "en": "Honey Plank Slab"
+    },
+    "kind": "slab",
+    "tool": "axe",
+    "count": 16,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/planks_honey.png"
+    }
+   },
+   {
+    "id": "house_door_cottage",
+    "name": {
+     "id": "Pintu Cottage Kayu",
+     "en": "Cottage Wood Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_cottage.png"
+    }
+   },
+   {
+    "id": "house_door_mint",
+    "name": {
+     "id": "Pintu Mint Hati",
+     "en": "Mint Heart Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_mint.png"
+    }
+   },
+   {
+    "id": "house_shutter_mint",
+    "name": {
+     "id": "Daun Jendela Mint",
+     "en": "Mint Shutter"
+    },
+    "kind": "trapdoor",
+    "tool": "axe",
+    "count": 4,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/shutter_mint.png"
+    }
+   },
+   {
+    "id": "house_shutter_pink",
+    "name": {
+     "id": "Daun Jendela Pink",
+     "en": "Pink Shutter"
+    },
+    "kind": "trapdoor",
+    "tool": "axe",
+    "count": 4,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/shutter_pink.png"
+    }
+   },
+   {
+    "id": "house_window_cottage",
+    "name": {
+     "id": "Jendela Kaca Cottage",
+     "en": "Cottage Glass Window"
+    },
+    "kind": "pane",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_cottage.png"
+    }
+   },
+   {
+    "id": "house_railing_wood",
+    "name": {
+     "id": "Pagar Tangga Kayu",
+     "en": "Wooden Stair Railing"
+    },
+    "kind": "railing",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/railing_wood.png"
+    }
+   }
+  ]
+ }
 }
