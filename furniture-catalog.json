@@ -18271,14 +18271,134 @@
      "id": "Jendela Kaca Cottage",
      "en": "Cottage Glass Window"
     },
-    "kind": "pane",
+    "kind": "window",
     "tool": "axe",
     "count": 8,
     "rex": 4,
     "assets": {
-     "java_texture": "textures/block/house/window_cottage.png"
+     "java_texture": "textures/block/house/window_cottage_frame.png"
     },
-    "look": "kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_white",
+    "name": {
+     "id": "Jendela Kaca Putih",
+     "en": "White Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_white_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_pink",
+    "name": {
+     "id": "Jendela Kaca Pink",
+     "en": "Pink Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_pink_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_mint",
+    "name": {
+     "id": "Jendela Kaca Mint",
+     "en": "Mint Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_mint_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_sky",
+    "name": {
+     "id": "Jendela Kaca Biru Langit",
+     "en": "Sky Blue Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_sky_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_lilac",
+    "name": {
+     "id": "Jendela Kaca Lilac",
+     "en": "Lilac Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_lilac_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_butter",
+    "name": {
+     "id": "Jendela Kaca Kuning Mentega",
+     "en": "Butter Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_butter_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_walnut",
+    "name": {
+     "id": "Jendela Kaca Walnut",
+     "en": "Walnut Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_walnut_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+   },
+   {
+    "id": "house_window_black",
+    "name": {
+     "id": "Jendela Kaca Hitam",
+     "en": "Black Glass Window"
+    },
+    "kind": "window",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/window_black_frame.png"
+    },
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
    },
    {
     "id": "house_railing_wood",
