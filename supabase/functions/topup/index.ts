@@ -1,9 +1,11 @@
 // Edge function "topup" — pesanan Top up Evanthe (QRIS + bukti bayar + Acc admin)
 // ---------------------------------------------------------------------------
 // Aksi publik  : create, upload_url, submit, status, players, lookup,
-//                chat_start, chat_send, chat_poll
+//                chat_start, chat_send, chat_poll, leaderboard
 // Aksi admin   : login, list, approve, reject, vapid, push_sub, push_test,
-//                chat_list, chat_get, chat_reply, chat_close
+//                chat_list, chat_get, chat_reply, chat_close,
+//                starfall_list, starfall_sync
+// Starfall (daily pass 30 hari): lihat STARFALL.md di root repo.
 // Secrets (isi di dashboard Supabase → Edge Functions → Secrets):
 //   ADMIN_PASS   password halaman admin
 //   PANEL_KEY    API key client Pterodactyl (ptlc_...)
@@ -13,14 +15,18 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
 
-const CATALOG: Record<string, { mod: string; nama: string; harga: number; rm: number }> = {
+const CATALOG: Record<string, { mod: string; nama: string; harga: number; rm: number; maxQty?: number }> = {
   "rex-500":      { mod: "rex500",  nama: "500 Rex",             harga: 15000,  rm: 3.5 },
   "rex-1200":     { mod: "rex1200", nama: "1.200 Rex",           harga: 29000,  rm: 6.9 },
   "rex-3200":     { mod: "rex3200", nama: "3.200 Rex",           harga: 69000,  rm: 15.9 },
   "rex-6800":     { mod: "rex6800", nama: "6.800 Rex",           harga: 139000, rm: 31.9 },
   "pass-premium": { mod: "pass",    nama: "Battle Pass Premium", harga: 79000,  rm: 17.9 },
   "bundle-start": { mod: "starter", nama: "Starter Bundle",      harga: 99000,  rm: 22.5 },
+  // Starfall: mod "starfall" tidak dikirim langsung. Tiap Starfall jadi 2 unit `rex500`
+  // (1.000 Rex langsung) + hak harian 30 hari di tabel starfall_passes → file starfall.json.
+  "starfall":     { mod: "starfall", nama: "Starfall",           harga: 79000,  rm: 17.9, maxQty: 3 },
 };
+const SF = { days: 30, first: 1000, daily: 150, file: "/world/ziellskills/starfall.json" };
 const ORIGINS = ["https://evanthe.my.id", "https://www.evanthe.my.id", "https://ziellmainn.github.io",
   "http://localhost:8765", "http://127.0.0.1:8765"];
 const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -91,7 +97,7 @@ async function readCodes(): Promise<Record<string, any> | null> {
   if (!r.ok) return null;
   try { return JSON.parse(await r.text()); } catch { return null; }
 }
-type Unit = { sub: string; mod: string; nama: string; sent?: boolean; pass_code?: string | null };
+type Unit = { sub: string; mod: string; nama: string; sent?: boolean; pass_code?: string | null; sf?: "first" | "part" };
 function unitsOf(o: Record<string, any>): Unit[] {
   return (o.units as Unit[]) || [{ sub: o.id, mod: o.product, nama: o.item_name, sent: o.status === "sent", pass_code: o.pass_code }];
 }
@@ -191,6 +197,84 @@ async function chatPush(c: Record<string, any>, text: string, force = false) {
     .catch((e) => console.error(e));
 }
 
+/* ---------------- Starfall ---------------- */
+// Tanggal dihitung per hari WIB (UTC+7). Hari aktivasi = hari ke-1.
+function wibDate(d = new Date()) { return new Date(d.getTime() + 7 * 3600e3).toISOString().slice(0, 10); }
+function addDays(day: string, n: number) {
+  const t = new Date(day + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10);
+}
+type SfPass = { unit_sub: string; order_id: string; nick: string; start_date: string; end_date: string };
+async function grantStarfall(o: Record<string, any>, units: Unit[]): Promise<SfPass[]> {
+  const keys = units.filter((u) => u.sf === "first").map((u) => u.sub);
+  if (!keys.length) return [];
+  const { data: have } = await db.from("starfall_passes").select("unit_sub").in("unit_sub", keys);
+  const todo = keys.filter((k) => !(have || []).some((h) => h.unit_sub === k));
+  const out: SfPass[] = [];
+  for (const k of todo) {
+    // beli lagi saat masih aktif → masa baru mulai sehari setelah masa terakhir habis
+    const { data: last } = await db.from("starfall_passes").select("end_date").ilike("nick", o.nick.replace(/_/g, "\\_"))
+      .order("end_date", { ascending: false }).limit(1);
+    const today = wibDate();
+    const after = last?.[0]?.end_date ? addDays(last[0].end_date, 1) : today;
+    const start = after > today ? after : today;
+    const row = { unit_sub: k, order_id: o.id, nick: o.nick, start_date: start, end_date: addDays(start, SF.days - 1),
+      days: SF.days, rex_first: SF.first, rex_daily: SF.daily };
+    const { error } = await db.from("starfall_passes").insert(row);
+    if (error && error.code !== "23505") throw new Error("starfall insert " + error.message);
+    if (!error) out.push(row);
+  }
+  return out;
+}
+async function writeStarfallFile(): Promise<{ ok: boolean; count: number; err?: string }> {
+  const { data, error } = await db.from("starfall_passes").select("unit_sub, order_id, nick, start_date, end_date, days, rex_daily")
+    .gte("end_date", addDays(wibDate(), -3)).order("start_date");
+  if (error) return { ok: false, count: 0, err: "db" };
+  const body = JSON.stringify({
+    format: 1, updatedAt: new Date().toISOString(), timezone: "Asia/Jakarta", rexPerDay: SF.daily,
+    passes: (data || []).map((p) => ({ id: p.unit_sub, order: p.order_id, nick: p.nick, start: p.start_date, end: p.end_date,
+      days: p.days, rexDaily: p.rex_daily })),
+  }, null, 2);
+  try {
+    const r = await panel("/files/write?file=" + encodeURIComponent(SF.file), { method: "POST", body, headers: { "Content-Type": "text/plain" } });
+    if (r.status !== 204 && r.status !== 200) return { ok: false, count: 0, err: "HTTP " + r.status };
+    return { ok: true, count: (data || []).length };
+  } catch (e) {
+    return { ok: false, count: 0, err: String(e).slice(0, 80) };
+  }
+}
+
+/* ---------------- leaderboard top up per bulan (WIB) ---------------- */
+const lbCache = new Map<string, { at: number; v: unknown }>();
+async function leaderboard(month: string) {
+  const now = wibDate().slice(0, 7);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) month = now;
+  const [y, m] = month.split("-").map(Number);
+  const back = (Number(now.slice(0, 4)) - y) * 12 + (Number(now.slice(5, 7)) - m);
+  if (back < 0 || back > 12) throw new Fail(400, "bad_month");
+  const hit = lbCache.get(month);
+  if (hit && Date.now() - hit.at < 60000) return hit.v;
+  const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+  const from = new Date(`${month}-01T00:00:00+07:00`).toISOString(), to = new Date(`${next}-01T00:00:00+07:00`).toISOString();
+  const { data, error } = await db.from("orders").select("nick, items, item_id, amount, decided_at")
+    .eq("status", "sent").gte("decided_at", from).lt("decided_at", to).limit(5000);
+  if (error) throw new Fail(500, "db");
+  const by = new Map<string, { nick: string; total: number; orders: number; last: string }>();
+  for (const o of data || []) {
+    // pakai harga paket (tanpa 3 digit unik)
+    const total = itemsOf(o).reduce((a, x) => a + (Number(x.harga) || 0) * (Number(x.qty) || 1), 0) || o.amount;
+    const k = String(o.nick).toLowerCase();
+    const e = by.get(k) || { nick: o.nick, total: 0, orders: 0, last: "" };
+    e.total += total; e.orders++;
+    if (String(o.decided_at) > e.last) { e.last = String(o.decided_at); e.nick = o.nick; }
+    by.set(k, e);
+  }
+  const rows = [...by.values()].sort((a, c) => c.total - a.total || a.last.localeCompare(c.last)).slice(0, 20)
+    .map((e, i) => ({ rank: i + 1, nick: e.nick, total: e.total, orders: e.orders }));
+  const v = { month, current: month === now, players: by.size, rows };
+  lbCache.set(month, { at: Date.now(), v });
+  return v;
+}
+
 /* ---------------- aksi ---------------- */
 async function handle(a: string, b: Record<string, any>, ip: string) {
   switch (a) {
@@ -208,10 +292,10 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       }
       if (!merged.size || merged.size > 6) throw new Fail(400, "bad_item");
       const items = [...merged].map(([item, qty]) => {
-        if (qty > MAX_QTY) throw new Fail(400, "too_many_qty");
+        if (qty > (CATALOG[item].maxQty ?? MAX_QTY)) throw new Fail(400, "too_many_qty");
         return { item, nama: CATALOG[item].nama, qty, harga: CATALOG[item].harga };
       });
-      const nUnits = items.reduce((a, x) => a + x.qty, 0);
+      const nUnits = items.reduce((a, x) => a + x.qty * (CATALOG[x.item].mod === "starfall" ? 2 : 1), 0);
       if (nUnits > MAX_UNITS) throw new Fail(400, "too_many_qty");
       const total = items.reduce((a, x) => a + x.qty * x.harga, 0);
       const totalRm = Math.round(items.reduce((a, x) => a + x.qty * CATALOG[x.item].rm, 0) * 100) / 100;
@@ -232,8 +316,14 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       for (let i = 0; i < 5; i++) {
         const id = "EV-" + code(6);
         const units: Unit[] = [];
-        for (const x of items) for (let k = 0; k < x.qty; k++)
-          units.push({ sub: units.length ? "EV-" + code(6) : id, mod: CATALOG[x.item].mod, nama: x.nama, sent: false, pass_code: null });
+        const sub = () => units.length ? "EV-" + code(6) : id;
+        for (const x of items) for (let k = 0; k < x.qty; k++) {
+          if (CATALOG[x.item].mod === "starfall") {
+            // 1.000 Rex = 2 × rex500 (produk yang sudah ada di mod); unit pertama juga kunci hak 30 hari
+            units.push({ sub: sub(), mod: "rex500", nama: "Starfall · 1.000 Rex (1/2)", sent: false, pass_code: null, sf: "first" });
+            units.push({ sub: sub(), mod: "rex500", nama: "Starfall · 1.000 Rex (2/2)", sent: false, pass_code: null, sf: "part" });
+          } else units.push({ sub: sub(), mod: CATALOG[x.item].mod, nama: x.nama, sent: false, pass_code: null });
+        }
         const { error } = await db.from("orders").insert({
           id, claim_hash: await sha256(claim), item_id: single ? items[0].item : "multi", product: it.mod, item_name: it.nama, nick,
           amount, amount_rm: it.rm, cur: b.cur === "rm" ? "rm" : "idr", ip, items, units,
@@ -376,8 +466,22 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         throw new Fail(502, "not_confirmed");
       }
       const pass_code = units.map((u) => u.pass_code).filter(Boolean).join(", ") || null;
-      await save({ status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: `${units.length} item tercatat di codes.json` });
-      return { ok: true, pass_code, units: units.length };
+      let res = `${units.length} item tercatat di codes.json`, starfall: Record<string, unknown> | null = null;
+      if (units.some((u) => u.sf === "first")) {
+        try {
+          const added = await grantStarfall(o, units);
+          const w = await writeStarfallFile();
+          starfall = { passes: added, file: w.ok };
+          res += added.length ? ` · Starfall ${added.map((p) => p.start_date + " s/d " + p.end_date).join(", ")}` : "";
+          if (!w.ok) res += ` · file starfall.json GAGAL ditulis (${w.err}); tekan Sinkron Starfall`;
+        } catch (e) {
+          console.error("starfall", e);
+          starfall = { passes: [], file: false };
+          res += " · hak Starfall GAGAL dicatat; tekan Sinkron Starfall";
+        }
+      }
+      await save({ status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: res });
+      return { ok: true, pass_code, units: units.length, starfall };
     }
     case "reject": {
       await checkAdmin(b.token);
@@ -416,6 +520,28 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       await checkAdmin(b.token);
       await db.from("chats").update({ closed: true, admin_unread: 0 }).eq("id", b.chat);
       return { ok: true };
+    }
+    case "starfall_list": {
+      await checkAdmin(b.token);
+      const { data } = await db.from("starfall_passes").select("unit_sub, order_id, nick, start_date, end_date, days, rex_daily, created_at")
+        .gte("end_date", addDays(wibDate(), -7)).order("end_date", { ascending: true }).limit(200);
+      return { passes: data || [], today: wibDate() };
+    }
+    case "starfall_sync": {
+      // tambal hak dari order terkirim yang belum tercatat, lalu tulis ulang file di server
+      await checkAdmin(b.token);
+      const since = new Date(Date.now() - 120 * 864e5).toISOString();
+      const { data } = await db.from("orders").select("*").eq("status", "sent").gte("decided_at", since);
+      let added = 0;
+      for (const o of (data || []).sort((a, c) => String(a.decided_at).localeCompare(String(c.decided_at))))
+        if (unitsOf(o).some((u) => u.sf === "first")) added += (await grantStarfall(o, unitsOf(o))).length;
+      const w = await writeStarfallFile();
+      if (!w.ok) throw new Fail(502, "starfall_file");
+      return { ok: true, added, written: w.count };
+    }
+    case "leaderboard": {
+      await limit(ip, "leaderboard", 60, 10);
+      return await leaderboard(String(b.month || ""));
     }
     case "vapid": {
       await checkAdmin(b.token);
