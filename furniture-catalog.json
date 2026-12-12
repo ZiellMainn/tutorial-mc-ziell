@@ -1,16 +1,16 @@
 {
  "server": "Evanthe",
  "generated": "2026-12-12",
- "total": 313,
- "families": 248,
- "interactive": 210,
+ "total": 315,
+ "families": 250,
+ "interactive": 212,
  "asset_roots": {
   "java": "assets/<mod>/ di dalam file jar mod (Java)",
   "bedrock": "folder resource pack furnitur Bedrock"
  },
  "by_stars": {
-  "2": 190,
-  "3": 123
+  "2": 191,
+  "3": 124
  },
  "common": {
   "place": {
@@ -17834,6 +17834,138 @@
    },
    "animations": [
     "bergerak saat dipakai (memotong / mengaduk)"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_meat_grinder",
+   "name": {
+    "id": "Crank Meat Grinder",
+    "en": "Crank Meat Grinder"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Masukkan daging mentah ke corong, jongkok + klik kanan (tangan kosong): engkolnya diputar dan daging giling keluar ke mangkuk",
+   "family": "country_meat_grinder",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_meat_grinder",
+     "color": "default",
+     "name": "Crank Meat Grinder"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_meat_grinder.json",
+    "java_model": "models/item/furniture/country_meat_grinder.json",
+    "java_texture": "textures/block/furniture/country_meat_grinder.png",
+    "java_parts": [
+     {
+      "anim": "crank",
+      "model": "models/item/furniture/country_meat_grinder_p0.json",
+      "texture": "textures/block/furniture/country_meat_grinder_p0.png"
+     },
+     {
+      "anim": "show",
+      "model": "models/item/furniture/country_meat_grinder_p1.json",
+      "texture": "textures/block/furniture/country_meat_grinder_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_country_meat_grinder.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_meat_grinder.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_meat_grinder.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "grind",
+    "how": {
+     "id": "Masukkan daging mentah, lalu jongkok + klik kanan dengan tangan kosong.",
+     "en": "Put raw meat in, then sneak + right-click with an empty hand."
+    },
+    "works": "Engkol berputar, daging giling keluar ke mangkuk; daging giling dimasak di wajan jadi bakso.",
+    "slots": 1
+   },
+   "animations": [
+    "engkol berputar saat dipakai",
+    "api / uap / busa muncul saat dipakai"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "country_pantry_rack",
+   "name": {
+    "id": "Gingham Pantry Rack",
+    "en": "Gingham Pantry Rack"
+   },
+   "category": {
+    "key": "country_kitchen",
+    "id": "Dapur Desa",
+    "en": "Country Kitchen"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Klik kanan buat buka pintunya, lalu taruh bahan di 3 rak (18 tempat): daging, bumbu, toples, apa saja",
+   "family": "country_pantry_rack",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "country_pantry_rack",
+     "color": "default",
+     "name": "Gingham Pantry Rack"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/country_pantry_rack.json",
+    "java_model": "models/item/furniture/country_pantry_rack.json",
+    "java_texture": "textures/block/furniture/country_pantry_rack.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/country_pantry_rack_p0.json",
+      "texture": "textures/block/furniture/country_pantry_rack_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/country_pantry_rack_p1.json",
+      "texture": "textures/block/furniture/country_pantry_rack_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_country_pantry_rack.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_country_pantry_rack.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_country_pantry_rack.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "door",
+    "how": {
+     "id": "Klik kanan untuk buka / tutup pintunya.",
+     "en": "Right-click to open / close it."
+    },
+    "works": "Saat terbuka bisa menyimpan 18 barang.",
+    "slots": 18
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
    ],
    "get": "Gacha furnitur (Astral)"
   }
