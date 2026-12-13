@@ -18121,6 +18121,7 @@
    "id": "Blok bangunan biasa (bukan gacha): ditambang, ditaruh dan di-craft seperti blok vanilla.",
    "en": "Ordinary building blocks (not gacha): mined and placed like vanilla blocks."
   },
+  "total": 98,
   "blocks": [
    {
     "id": "house_plaster_cream",
@@ -18134,7 +18135,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/plaster_cream.png"
-    }
+    },
+    "image": "img/house/house_plaster_cream.webp"
    },
    {
     "id": "house_timber_frame",
@@ -18148,7 +18150,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/timber_frame.png"
-    }
+    },
+    "image": "img/house/house_timber_frame.webp"
    },
    {
     "id": "house_brick_rose",
@@ -18162,7 +18165,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/brick_rose.png"
-    }
+    },
+    "image": "img/house/house_brick_rose.webp"
    },
    {
     "id": "house_planks_honey",
@@ -18176,7 +18180,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/planks_honey.png"
-    }
+    },
+    "image": "img/house/house_planks_honey.webp"
    },
    {
     "id": "house_wallpaper_pink",
@@ -18190,7 +18195,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/wallpaper_pink.png"
-    }
+    },
+    "image": "img/house/house_wallpaper_pink.webp"
    },
    {
     "id": "house_wallpaper_mint",
@@ -18204,7 +18210,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/wallpaper_mint.png"
-    }
+    },
+    "image": "img/house/house_wallpaper_mint.webp"
    },
    {
     "id": "house_roof_red",
@@ -18218,7 +18225,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/roof_red.png"
-    }
+    },
+    "image": "img/house/house_roof_red.webp"
    },
    {
     "id": "house_roof_blue",
@@ -18232,7 +18240,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/roof_blue.png"
-    }
+    },
+    "image": "img/house/house_roof_blue.webp"
    },
    {
     "id": "house_floor_checker",
@@ -18246,7 +18255,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/floor_checker.png"
-    }
+    },
+    "image": "img/house/house_floor_checker.webp"
    },
    {
     "id": "house_stone_path",
@@ -18260,7 +18270,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/stone_path.png"
-    }
+    },
+    "image": "img/house/house_stone_path.webp"
    },
    {
     "id": "house_roof_red_stairs",
@@ -18274,7 +18285,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/roof_red.png"
-    }
+    },
+    "image": "img/house/house_roof_red_stairs.webp"
    },
    {
     "id": "house_roof_blue_stairs",
@@ -18288,7 +18300,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/roof_blue.png"
-    }
+    },
+    "image": "img/house/house_roof_blue_stairs.webp"
    },
    {
     "id": "house_planks_honey_stairs",
@@ -18302,7 +18315,8 @@
     "rex": 4,
     "assets": {
      "java_texture": "textures/block/house/planks_honey.png"
-    }
+    },
+    "image": "img/house/house_planks_honey_stairs.webp"
    },
    {
     "id": "house_roof_red_slab",
@@ -18316,7 +18330,8 @@
     "rex": 3,
     "assets": {
      "java_texture": "textures/block/house/roof_red.png"
-    }
+    },
+    "image": "img/house/house_roof_red_slab.webp"
    },
    {
     "id": "house_roof_blue_slab",
@@ -18330,7 +18345,8 @@
     "rex": 3,
     "assets": {
      "java_texture": "textures/block/house/roof_blue.png"
-    }
+    },
+    "image": "img/house/house_roof_blue_slab.webp"
    },
    {
     "id": "house_planks_honey_slab",
@@ -18344,7 +18360,8 @@
     "rex": 3,
     "assets": {
      "java_texture": "textures/block/house/planks_honey.png"
-    }
+    },
+    "image": "img/house/house_planks_honey_slab.webp"
    },
    {
     "id": "house_door_cottage",
@@ -18359,7 +18376,8 @@
     "assets": {
      "java_texture": "textures/block/house/door_cottage_frame.png"
     },
-    "look": "3D (rangka, panel timbul, lubang)"
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_cottage.webp"
    },
    {
     "id": "house_door_mint",
@@ -18374,142 +18392,8 @@
     "assets": {
      "java_texture": "textures/block/house/door_mint_frame.png"
     },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_grid_white",
-    "name": {
-     "id": "Pintu Kisi Putih",
-     "en": "White Grid Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_grid_white_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_grid_pink",
-    "name": {
-     "id": "Pintu Kisi Pink",
-     "en": "Pink Grid Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_grid_pink_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_glass_walnut",
-    "name": {
-     "id": "Pintu Kaca Walnut",
-     "en": "Walnut Glass Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_glass_walnut_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_glass_sky",
-    "name": {
-     "id": "Pintu Kaca Biru Langit",
-     "en": "Sky Blue Glass Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_glass_sky_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_lantern_gray",
-    "name": {
-     "id": "Pintu Ganda Lentera",
-     "en": "Lantern Double Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_lantern_gray_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_round_orange",
-    "name": {
-     "id": "Pintu Jendela Bulat",
-     "en": "Round Window Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_round_orange_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_slit_dark",
-    "name": {
-     "id": "Pintu Celah Kayu Gelap",
-     "en": "Dark Groove Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_slit_dark_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_slit_black",
-    "name": {
-     "id": "Pintu Celah Hitam",
-     "en": "Black Groove Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_slit_black_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
-   },
-   {
-    "id": "house_door_slit_white",
-    "name": {
-     "id": "Pintu Celah Putih",
-     "en": "White Groove Door"
-    },
-    "kind": "door",
-    "tool": "axe",
-    "count": 1,
-    "rex": 3,
-    "assets": {
-     "java_texture": "textures/block/house/door_slit_white_frame.png"
-    },
-    "look": "3D (rangka, panel timbul, lubang)"
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_mint.webp"
    },
    {
     "id": "house_shutter_mint",
@@ -18523,7 +18407,8 @@
     "rex": 3,
     "assets": {
      "java_texture": "textures/block/house/shutter_mint.png"
-    }
+    },
+    "image": "img/house/house_shutter_mint.webp"
    },
    {
     "id": "house_shutter_pink",
@@ -18537,7 +18422,8 @@
     "rex": 3,
     "assets": {
      "java_texture": "textures/block/house/shutter_pink.png"
-    }
+    },
+    "image": "img/house/house_shutter_pink.webp"
    },
    {
     "id": "house_window_cottage",
@@ -18552,7 +18438,167 @@
     "assets": {
      "java_texture": "textures/block/house/window_cottage_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_cottage.webp"
+   },
+   {
+    "id": "house_railing_wood",
+    "name": {
+     "id": "Pagar Tangga Kayu",
+     "en": "Wooden Stair Railing"
+    },
+    "kind": "railing",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/railing_wood.png"
+    },
+    "image": "img/house/house_railing_wood.webp"
+   },
+   {
+    "id": "house_door_grid_white",
+    "name": {
+     "id": "Pintu Kisi Putih",
+     "en": "White Grid Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_grid_white_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_grid_white.webp"
+   },
+   {
+    "id": "house_door_grid_pink",
+    "name": {
+     "id": "Pintu Kisi Pink",
+     "en": "Pink Grid Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_grid_pink_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_grid_pink.webp"
+   },
+   {
+    "id": "house_door_glass_walnut",
+    "name": {
+     "id": "Pintu Kaca Walnut",
+     "en": "Walnut Glass Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_glass_walnut_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_glass_walnut.webp"
+   },
+   {
+    "id": "house_door_glass_sky",
+    "name": {
+     "id": "Pintu Kaca Biru Langit",
+     "en": "Sky Blue Glass Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_glass_sky_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_glass_sky.webp"
+   },
+   {
+    "id": "house_door_lantern_gray",
+    "name": {
+     "id": "Pintu Ganda Lentera",
+     "en": "Lantern Double Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_lantern_gray_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_lantern_gray.webp"
+   },
+   {
+    "id": "house_door_round_orange",
+    "name": {
+     "id": "Pintu Jendela Bulat",
+     "en": "Round Window Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_round_orange_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_round_orange.webp"
+   },
+   {
+    "id": "house_door_slit_dark",
+    "name": {
+     "id": "Pintu Celah Kayu Gelap",
+     "en": "Dark Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_dark_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_slit_dark.webp"
+   },
+   {
+    "id": "house_door_slit_black",
+    "name": {
+     "id": "Pintu Celah Hitam",
+     "en": "Black Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_black_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_slit_black.webp"
+   },
+   {
+    "id": "house_door_slit_white",
+    "name": {
+     "id": "Pintu Celah Putih",
+     "en": "White Groove Door"
+    },
+    "kind": "door",
+    "tool": "axe",
+    "count": 1,
+    "rex": 3,
+    "assets": {
+     "java_texture": "textures/block/house/door_slit_white_frame.png"
+    },
+    "look": "3D (rangka, panel timbul, lubang)",
+    "image": "img/house/house_door_slit_white.webp"
    },
    {
     "id": "house_window_white",
@@ -18567,7 +18613,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_white_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_white.webp"
    },
    {
     "id": "house_window_pink",
@@ -18582,7 +18629,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_pink_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_pink.webp"
    },
    {
     "id": "house_window_mint",
@@ -18597,7 +18645,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_mint_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_mint.webp"
    },
    {
     "id": "house_window_sky",
@@ -18612,7 +18661,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_sky_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_sky.webp"
    },
    {
     "id": "house_window_lilac",
@@ -18627,7 +18677,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_lilac_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_lilac.webp"
    },
    {
     "id": "house_window_butter",
@@ -18642,7 +18693,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_butter_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_butter.webp"
    },
    {
     "id": "house_window_walnut",
@@ -18657,7 +18709,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_walnut_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_walnut.webp"
    },
    {
     "id": "house_window_black",
@@ -18672,21 +18725,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_black_frame.png"
     },
-    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)"
-   },
-   {
-    "id": "house_railing_wood",
-    "name": {
-     "id": "Pagar Tangga Kayu",
-     "en": "Wooden Stair Railing"
-    },
-    "kind": "railing",
-    "tool": "axe",
-    "count": 16,
-    "rex": 4,
-    "assets": {
-     "java_texture": "textures/block/house/railing_wood.png"
-    }
+    "look": "3D (kusen, ambang, palang) + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_window_black.webp"
    },
    {
     "id": "house_tallwin_cottage",
@@ -18701,7 +18741,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_cottage_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_cottage.webp"
    },
    {
     "id": "house_tallwin_white",
@@ -18716,7 +18757,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_white_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_white.webp"
    },
    {
     "id": "house_tallwin_pink",
@@ -18731,7 +18773,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_pink_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_pink.webp"
    },
    {
     "id": "house_tallwin_mint",
@@ -18746,7 +18789,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_mint_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_mint.webp"
    },
    {
     "id": "house_tallwin_sky",
@@ -18761,7 +18805,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_sky_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_sky.webp"
    },
    {
     "id": "house_tallwin_lilac",
@@ -18776,7 +18821,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_lilac_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_lilac.webp"
    },
    {
     "id": "house_tallwin_butter",
@@ -18791,7 +18837,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_butter_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_butter.webp"
    },
    {
     "id": "house_tallwin_walnut",
@@ -18806,7 +18853,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_walnut_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_walnut.webp"
    },
    {
     "id": "house_tallwin_black",
@@ -18821,7 +18869,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_black_frame.png"
     },
-    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)"
+    "look": "3D jendela tinggi berkisi kotak, bisa ditumpuk + kaca tembus pandang (Java + Bedrock)",
+    "image": "img/house/house_tallwin_black.webp"
    },
    {
     "id": "house_arch_cottage",
@@ -18836,7 +18885,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_cottage_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_cottage.webp"
    },
    {
     "id": "house_arch_white",
@@ -18851,7 +18901,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_white_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_white.webp"
    },
    {
     "id": "house_arch_pink",
@@ -18866,7 +18917,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_pink_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_pink.webp"
    },
    {
     "id": "house_arch_mint",
@@ -18881,7 +18933,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_mint_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_mint.webp"
    },
    {
     "id": "house_arch_sky",
@@ -18896,7 +18949,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_sky_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_sky.webp"
    },
    {
     "id": "house_arch_lilac",
@@ -18911,7 +18965,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_lilac_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_lilac.webp"
    },
    {
     "id": "house_arch_butter",
@@ -18926,7 +18981,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_butter_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_butter.webp"
    },
    {
     "id": "house_arch_walnut",
@@ -18941,7 +18997,8 @@
     "assets": {
      "java_texture": "textures/block/house/window_walnut_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_walnut.webp"
    },
    {
     "id": "house_arch_black",
@@ -18956,7 +19013,623 @@
     "assets": {
      "java_texture": "textures/block/house/window_black_frame.png"
     },
-    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)"
+    "look": "3D lengkung seperempat lingkaran, kisi kipas; 2 blok = setengah lingkaran (Java + Bedrock)",
+    "image": "img/house/house_arch_black.webp"
+   },
+   {
+    "id": "house_jamb_cottage",
+    "name": {
+     "id": "Tiang Kusen Cottage",
+     "en": "Cottage Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_cottage.png"
+    },
+    "image": "img/house/house_jamb_cottage.webp"
+   },
+   {
+    "id": "house_beam_cottage",
+    "name": {
+     "id": "Balok Ambang Cottage",
+     "en": "Cottage Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_cottage.png"
+    },
+    "image": "img/house/house_beam_cottage.webp"
+   },
+   {
+    "id": "house_jamb_white",
+    "name": {
+     "id": "Tiang Kusen Putih",
+     "en": "White Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_white.png"
+    },
+    "image": "img/house/house_jamb_white.webp"
+   },
+   {
+    "id": "house_beam_white",
+    "name": {
+     "id": "Balok Ambang Putih",
+     "en": "White Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_white.png"
+    },
+    "image": "img/house/house_beam_white.webp"
+   },
+   {
+    "id": "house_jamb_pink",
+    "name": {
+     "id": "Tiang Kusen Pink",
+     "en": "Pink Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_pink.png"
+    },
+    "image": "img/house/house_jamb_pink.webp"
+   },
+   {
+    "id": "house_beam_pink",
+    "name": {
+     "id": "Balok Ambang Pink",
+     "en": "Pink Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_pink.png"
+    },
+    "image": "img/house/house_beam_pink.webp"
+   },
+   {
+    "id": "house_jamb_mint",
+    "name": {
+     "id": "Tiang Kusen Mint",
+     "en": "Mint Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_mint.png"
+    },
+    "image": "img/house/house_jamb_mint.webp"
+   },
+   {
+    "id": "house_beam_mint",
+    "name": {
+     "id": "Balok Ambang Mint",
+     "en": "Mint Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_mint.png"
+    },
+    "image": "img/house/house_beam_mint.webp"
+   },
+   {
+    "id": "house_jamb_sky",
+    "name": {
+     "id": "Tiang Kusen Biru Langit",
+     "en": "Sky Blue Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_sky.png"
+    },
+    "image": "img/house/house_jamb_sky.webp"
+   },
+   {
+    "id": "house_beam_sky",
+    "name": {
+     "id": "Balok Ambang Biru Langit",
+     "en": "Sky Blue Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_sky.png"
+    },
+    "image": "img/house/house_beam_sky.webp"
+   },
+   {
+    "id": "house_jamb_lilac",
+    "name": {
+     "id": "Tiang Kusen Lilac",
+     "en": "Lilac Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_lilac.png"
+    },
+    "image": "img/house/house_jamb_lilac.webp"
+   },
+   {
+    "id": "house_beam_lilac",
+    "name": {
+     "id": "Balok Ambang Lilac",
+     "en": "Lilac Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_lilac.png"
+    },
+    "image": "img/house/house_beam_lilac.webp"
+   },
+   {
+    "id": "house_jamb_butter",
+    "name": {
+     "id": "Tiang Kusen Kuning Mentega",
+     "en": "Butter Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_butter.png"
+    },
+    "image": "img/house/house_jamb_butter.webp"
+   },
+   {
+    "id": "house_beam_butter",
+    "name": {
+     "id": "Balok Ambang Kuning Mentega",
+     "en": "Butter Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_butter.png"
+    },
+    "image": "img/house/house_beam_butter.webp"
+   },
+   {
+    "id": "house_jamb_walnut",
+    "name": {
+     "id": "Tiang Kusen Walnut",
+     "en": "Walnut Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_walnut.png"
+    },
+    "image": "img/house/house_jamb_walnut.webp"
+   },
+   {
+    "id": "house_beam_walnut",
+    "name": {
+     "id": "Balok Ambang Walnut",
+     "en": "Walnut Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_walnut.png"
+    },
+    "image": "img/house/house_beam_walnut.webp"
+   },
+   {
+    "id": "house_jamb_black",
+    "name": {
+     "id": "Tiang Kusen Hitam",
+     "en": "Black Window Jamb"
+    },
+    "kind": "jamb",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_jamb_black.png"
+    },
+    "image": "img/house/house_jamb_black.webp"
+   },
+   {
+    "id": "house_beam_black",
+    "name": {
+     "id": "Balok Ambang Hitam",
+     "en": "Black Window Lintel"
+    },
+    "kind": "beam",
+    "tool": "axe",
+    "count": 8,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/item/house/house_beam_black.png"
+    },
+    "image": "img/house/house_beam_black.webp"
+   },
+   {
+    "id": "house_siding_cottage",
+    "name": {
+     "id": "Papan Dinding Cottage",
+     "en": "Cottage Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_cottage.png"
+    },
+    "image": "img/house/house_siding_cottage.webp"
+   },
+   {
+    "id": "house_wainscot_cottage",
+    "name": {
+     "id": "Lambris Panel Cottage",
+     "en": "Cottage Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_cottage.png"
+    },
+    "image": "img/house/house_wainscot_cottage.webp"
+   },
+   {
+    "id": "house_siding_white",
+    "name": {
+     "id": "Papan Dinding Putih",
+     "en": "White Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_white.png"
+    },
+    "image": "img/house/house_siding_white.webp"
+   },
+   {
+    "id": "house_wainscot_white",
+    "name": {
+     "id": "Lambris Panel Putih",
+     "en": "White Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_white.png"
+    },
+    "image": "img/house/house_wainscot_white.webp"
+   },
+   {
+    "id": "house_siding_pink",
+    "name": {
+     "id": "Papan Dinding Pink",
+     "en": "Pink Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_pink.png"
+    },
+    "image": "img/house/house_siding_pink.webp"
+   },
+   {
+    "id": "house_wainscot_pink",
+    "name": {
+     "id": "Lambris Panel Pink",
+     "en": "Pink Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_pink.png"
+    },
+    "image": "img/house/house_wainscot_pink.webp"
+   },
+   {
+    "id": "house_siding_mint",
+    "name": {
+     "id": "Papan Dinding Mint",
+     "en": "Mint Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_mint.png"
+    },
+    "image": "img/house/house_siding_mint.webp"
+   },
+   {
+    "id": "house_wainscot_mint",
+    "name": {
+     "id": "Lambris Panel Mint",
+     "en": "Mint Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_mint.png"
+    },
+    "image": "img/house/house_wainscot_mint.webp"
+   },
+   {
+    "id": "house_siding_sky",
+    "name": {
+     "id": "Papan Dinding Biru Langit",
+     "en": "Sky Blue Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_sky.png"
+    },
+    "image": "img/house/house_siding_sky.webp"
+   },
+   {
+    "id": "house_wainscot_sky",
+    "name": {
+     "id": "Lambris Panel Biru Langit",
+     "en": "Sky Blue Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_sky.png"
+    },
+    "image": "img/house/house_wainscot_sky.webp"
+   },
+   {
+    "id": "house_siding_lilac",
+    "name": {
+     "id": "Papan Dinding Lilac",
+     "en": "Lilac Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_lilac.png"
+    },
+    "image": "img/house/house_siding_lilac.webp"
+   },
+   {
+    "id": "house_wainscot_lilac",
+    "name": {
+     "id": "Lambris Panel Lilac",
+     "en": "Lilac Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_lilac.png"
+    },
+    "image": "img/house/house_wainscot_lilac.webp"
+   },
+   {
+    "id": "house_siding_butter",
+    "name": {
+     "id": "Papan Dinding Kuning Mentega",
+     "en": "Butter Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_butter.png"
+    },
+    "image": "img/house/house_siding_butter.webp"
+   },
+   {
+    "id": "house_wainscot_butter",
+    "name": {
+     "id": "Lambris Panel Kuning Mentega",
+     "en": "Butter Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_butter.png"
+    },
+    "image": "img/house/house_wainscot_butter.webp"
+   },
+   {
+    "id": "house_siding_walnut",
+    "name": {
+     "id": "Papan Dinding Walnut",
+     "en": "Walnut Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_walnut.png"
+    },
+    "image": "img/house/house_siding_walnut.webp"
+   },
+   {
+    "id": "house_wainscot_walnut",
+    "name": {
+     "id": "Lambris Panel Walnut",
+     "en": "Walnut Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_walnut.png"
+    },
+    "image": "img/house/house_wainscot_walnut.webp"
+   },
+   {
+    "id": "house_siding_black",
+    "name": {
+     "id": "Papan Dinding Hitam",
+     "en": "Black Clapboard Siding"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/siding_black.png"
+    },
+    "image": "img/house/house_siding_black.webp"
+   },
+   {
+    "id": "house_wainscot_black",
+    "name": {
+     "id": "Lambris Panel Hitam",
+     "en": "Black Wainscot Panel"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wainscot_black.png"
+    },
+    "image": "img/house/house_wainscot_black.webp"
+   },
+   {
+    "id": "house_parquet_walnut",
+    "name": {
+     "id": "Lantai Parket Walnut",
+     "en": "Walnut Parquet Floor"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/parquet_walnut.png"
+    },
+    "image": "img/house/house_parquet_walnut.webp"
+   },
+   {
+    "id": "house_terrazzo_cream",
+    "name": {
+     "id": "Ubin Teraso Krem",
+     "en": "Cream Terrazzo Tiles"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/terrazzo_cream.png"
+    },
+    "image": "img/house/house_terrazzo_cream.webp"
+   },
+   {
+    "id": "house_brick_white",
+    "name": {
+     "id": "Bata Putih",
+     "en": "White Bricks"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/brick_white.png"
+    },
+    "image": "img/house/house_brick_white.webp"
+   },
+   {
+    "id": "house_tile_kitchen_blue",
+    "name": {
+     "id": "Ubin Dapur Biru",
+     "en": "Blue Kitchen Tiles"
+    },
+    "kind": "full",
+    "tool": "pickaxe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/tile_kitchen_blue.png"
+    },
+    "image": "img/house/house_tile_kitchen_blue.webp"
+   },
+   {
+    "id": "house_wallpaper_lilac",
+    "name": {
+     "id": "Wallpaper Bintang Lilac",
+     "en": "Lilac Star Wallpaper"
+    },
+    "kind": "full",
+    "tool": "axe",
+    "count": 16,
+    "rex": 4,
+    "assets": {
+     "java_texture": "textures/block/house/wallpaper_lilac.png"
+    },
+    "image": "img/house/house_wallpaper_lilac.webp"
    }
   ]
  }

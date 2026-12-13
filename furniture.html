@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1213b">
+<link rel="stylesheet" href="assets/site.css?v=1213c">
 </head>
 <body class="ev">
 
@@ -43,20 +43,20 @@
 <header class="doc-hero wrap">
   <div class="kicker">Furniture</div>
   <h1 class="h-big">Furniture <em>Catalog</em></h1>
-  <p class="lead">Every furniture piece you can collect on Evanthe. Pieces with a colored tag do something when you right-click them: sit, cook, turn on the lights and more.</p>
+  <p class="lead">Every furniture piece you can collect on Evanthe, plus the building blocks from the House Shop. Anything with a colored tag does something when you right-click it: sit, cook, turn on the lights, open a door and more.</p>
   <div class="stats fc-stats" id="fcStats" aria-live="polite">
     <div class="stat"><b data-s="total">…</b><span>furniture pieces</span></div>
     <div class="stat"><b data-s="inter">…</b><span>you can use</span></div>
     <div class="stat"><b data-s="cats">…</b><span>collections</span></div>
-    <div class="stat"><b data-s="fams">…</b><span>designs</span></div>
+    <div class="stat"><b data-s="blocks">…</b><span>building blocks</span></div>
   </div>
 </header>
 <div class="elastic" aria-hidden="true"><svg><path/></svg></div>
 
 <main class="wrap fc">
   <div class="fc-bar">
-    <label class="fc-search"><span class="sr">Search furniture</span>
-      <input type="search" id="fcQ" placeholder="Search furniture, e.g. sofa, lamp, pink" autocomplete="off">
+    <label class="fc-search"><span class="sr">Search the catalog</span>
+      <input type="search" id="fcQ" placeholder="Search, e.g. sofa, lamp, pink window" autocomplete="off">
     </label>
     <div class="fc-place" role="group" aria-label="Placement" id="fcPlace"></div>
   </div>
@@ -70,13 +70,13 @@
     <span class="fc-lbl">What it does</span>
     <div class="fc-tags" role="group" aria-label="What it does" id="fcTags"></div>
   </div>
-  <p class="fc-note">Colored border and tag = you can use it. A plain card is decoration only. Tap a card for details.</p>
+  <p class="fc-note">Colored border and tag = you can use it. A plain card has no action. Tap a card for details.</p>
 
   <p class="fc-count" id="fcCount" aria-live="polite"></p>
   <div id="fcList"><p class="fc-empty">Loading furniture…</p></div>
 
   <section class="fc-how" aria-labelledby="fcHowT">
-    <h2 id="fcHowT" class="fc-h2">Placing &amp; picking up</h2>
+    <div class="fc-head"><h2 id="fcHowT" class="fc-h2"><span>Placing &amp; picking up</span></h2></div>
     <div class="steps-ev">
       <div><b>Place</b><span id="fcPlaceTxt">Right-click the furniture item on a floor, wall or ceiling, depending on the piece.</span></div>
       <div><b>Pick up</b><span id="fcPickTxt">Hit (left-click) your own furniture to pick it back up as an item.</span></div>
@@ -127,7 +127,7 @@
   <div class="big" aria-hidden="true">evanthe</div>
 </footer>
 
-<script src="assets/furniture.js?v=1213b"></script>
+<script src="assets/furniture.js?v=1213c"></script>
 <script src="assets/fx.js?v=1213a"></script>
 <script src="assets/chat.js?v=1213a"></script>
 </body>

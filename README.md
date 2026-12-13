@@ -7,7 +7,7 @@ Website server Evanthe (Bahasa Melayu / Indonesia / English), tema autumn cerah.
 | `index.html` | **Beranda**: pengenalan fitur server dan mod Evanthe Skills |
 | `tutorial.html` | **Cara masuk**: tutorial download & masuk server, file mod, changelog |
 | `topup.html` | **Top up**: katalog Rex, Starfall, Battle Pass Premium + leaderboard top up bulanan |
-| `furniture.html` | **Furniture Catalog**: semua furnitur (gambar, ukuran, fungsi), filter koleksi / fungsi / tempat, pencarian |
+| `furniture.html` | **Furniture Catalog**: semua furnitur + blok bangunan House Shop (gambar, ukuran, harga, fungsi), filter koleksi / fungsi / tempat, pencarian |
 | `syarat.html`, `refund.html`, `faq.html`, `kontak.html` | Halaman wajib untuk daftar payment gateway |
 
 Gaya & efek bersama ada di `assets/site.css` dan `assets/fx.js` (tanpa library, tanpa build).
@@ -44,6 +44,12 @@ Halaman `furniture.html` (script `assets/furniture.js`) membaca `furniture-catal
 2. Buat gambarnya: `python tools/furniture-render/render_furniture.py <folder_jar> <tekstur_vanilla> img/furniture <id>`
    (cara lengkap ada di atas file script). Tanpa gambar, kartu tetap tampil dengan tanda "?".
 3. Commit & push. Tidak perlu ubah HTML/JS.
+
+**Blok bangunan House Shop** tampil di bawah furnitur, dikelompokkan per `kind` (Walls & Floors,
+Windows, Window Frames, Doors & Shutters, Roofs, Stairs & Railing). Datanya di `house_blocks.blocks`
+di JSON (`id`, `name.en`, `kind`, `tool`, `count`, `rex`, `image`). Pintu dan shutter otomatis dapat tag OPEN.
+Blok baru: tambah entri di `house_blocks.blocks`, lalu render gambarnya:
+`python tools/furniture-render/render_furniture.py --house <folder_jar> <tekstur_vanilla> img/house <id>`.
 
 **Tag fungsi** (warna border kartu) diatur di `TAGS` paling atas `assets/furniture.js`, berdasarkan
 `interaction.type`: seat, bed, lamp, door, deco, sink, stove, cook, kettle, chop, blend, bake, mix, grind,

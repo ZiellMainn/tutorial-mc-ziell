@@ -9,13 +9,17 @@ Cara pakai:
   3. pip install numpy pillow
   4. python render_furniture.py <folder_jar> <folder_tekstur_vanilla> ../../img/furniture [id_furnitur ...]
      Tanpa id = render semua furnitur. Dengan id = hanya furnitur itu (untuk item baru).
+  5. Blok bangunan House Shop (house_*):
+     python render_furniture.py --house <folder_jar> <folder_tekstur_vanilla> ../../img/house [id_blok ...]
 """
 import json, math, os, sys
 import numpy as np
 from PIL import Image
 
-ROOT, VAN, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-ONLY = set(sys.argv[4:])
+ARGS = [a for a in sys.argv[1:] if a != '--house']
+HOUSE = '--house' in sys.argv
+ROOT, VAN, OUT = ARGS[0], ARGS[1], ARGS[2]
+ONLY = set(ARGS[3:])
 NS = os.path.join(ROOT, 'assets', 'ziellskills')
 os.makedirs(OUT, exist_ok=True)
 
@@ -60,6 +64,18 @@ def face_corners(f, t, name):
         'down':  ((x1, y1, z2), (x2, y1, z2), (x1, y1, z1)),
     }[name]
 
+def default_uv(f, t, name):
+    # UV bawaan Minecraft kalau model tidak menulis uv
+    x1, y1, z1 = f; x2, y2, z2 = t
+    return {
+        'north': [16 - x2, 16 - y2, 16 - x1, 16 - y1],
+        'south': [x1, 16 - y2, x2, 16 - y1],
+        'east':  [16 - z2, 16 - y2, 16 - z1, 16 - y1],
+        'west':  [z1, 16 - y2, z2, 16 - y1],
+        'up':    [x1, z1, x2, z2],
+        'down':  [x1, 16 - z2, x2, 16 - z1],
+    }[name]
+
 def rot(p):
     x, y, z = p
     # yaw about Y (MC: positive = counterclockwise seen from above -> use -yaw for right-handed screen)
@@ -78,9 +94,7 @@ def render(model):
             ref = resolve(textures, fc.get('texture', ''))
             if not ref:
                 continue
-            uv = fc.get('uv')
-            if uv is None:
-                continue
+            uv = fc.get('uv') or default_uv(fr, to, name)
             TL, TR, BL = (rot(p) for p in face_corners(fr, to, name))
             quads.append((TL, TR, BL, uv, ref, SHADE[name]))
     pts = np.array([p for q in quads for p in (q[0], q[1], q[2],
@@ -150,16 +164,83 @@ def render(model):
     out = np.dstack([rgb, a]).clip(0, 1)
     return Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA')
 
-F = json.load(open(os.path.join(ROOT, 'data', 'ziellskills', 'furniture.json')))
-fails = []
-for f in F:
-    if ONLY and f['id'] not in ONLY:
-        continue
-    try:
-        item = json.load(open(os.path.join(NS, 'items', 'furniture', f['id'] + '.json')))
-        mref = item['model']['model'].split(':', 1)[1]
-        model = json.load(open(os.path.join(NS, 'models', mref + '.json')))
-        render(model).save(os.path.join(OUT, f['id'] + '.webp'), 'WEBP', quality=88, method=6)
-    except Exception as ex:
-        fails.append((f['id'], repr(ex)))
-print('rendered', len(F) - len(fails) if not ONLY else len(ONLY) - len(fails), 'fails', fails)
+# Model induk vanilla yang dipakai blok House Shop
+def _box(f, t, tx):
+    return {'from': f, 'to': t, 'faces': {n: {'texture': tx[n]} for n in SHADE}}
+def _tx(top, bottom, side):
+    return {'up': top, 'down': bottom, 'north': side, 'south': side, 'east': side, 'west': side}
+VANILLA = {
+    'block/cube_all': lambda: [_box([0, 0, 0], [16, 16, 16], _tx('#all', '#all', '#all'))],
+    'block/cube_column': lambda: [_box([0, 0, 0], [16, 16, 16], _tx('#end', '#end', '#side'))],
+    'block/slab': lambda: [_box([0, 0, 0], [16, 8, 16], _tx('#top', '#bottom', '#side'))],
+    'block/stairs': lambda: [_box([0, 0, 0], [16, 8, 16], _tx('#top', '#bottom', '#side')),
+                             _box([8, 8, 0], [16, 16, 16], _tx('#top', '#bottom', '#side'))],
+}
+
+def load_model(ref):
+    """Baca model + gabungkan induknya (parent)."""
+    ns, path = ref.split(':', 1) if ':' in ref else ('minecraft', ref)
+    if ns == 'minecraft':
+        if path not in VANILLA:
+            raise ValueError('induk vanilla belum didukung: ' + ref)
+        return {'elements': VANILLA[path](), 'textures': {}}
+    m = json.load(open(os.path.join(ROOT, 'assets', ns, 'models', path + '.json')))
+    if 'parent' in m and m['parent'] != 'minecraft:item/generated':
+        base = load_model(m['parent'])
+        base['textures'] = {**base.get('textures', {}), **m.get('textures', {})}
+        if 'elements' in m:
+            base['elements'] = m['elements']
+        return base
+    return m
+
+def flat_icon(ref):
+    """Item gambar datar (item/generated): perbesar pixel art ke tengah kanvas."""
+    T = tex(ref)
+    im = Image.fromarray((T * 255 + 0.5).astype(np.uint8), 'RGBA')
+    box = im.getbbox() or (0, 0, im.width, im.height)
+    im = im.crop(box)
+    k = max(1, int((SIZE * 0.84) // max(im.width, im.height)))
+    im = im.resize((im.width * k, im.height * k), Image.NEAREST)
+    out = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    out.paste(im, ((SIZE - im.width) // 2, (SIZE - im.height) // 2), im)
+    return out
+
+def render_item(item_file):
+    item = json.load(open(item_file))
+    model = load_model(item['model']['model'])
+    if 'elements' not in model:
+        return flat_icon(model['textures']['layer0'])
+    return render(model)
+
+def main_furniture():
+    F = json.load(open(os.path.join(ROOT, 'data', 'ziellskills', 'furniture.json')))
+    fails = []
+    for f in F:
+        if ONLY and f['id'] not in ONLY:
+            continue
+        try:
+            img = render_item(os.path.join(NS, 'items', 'furniture', f['id'] + '.json'))
+            img.save(os.path.join(OUT, f['id'] + '.webp'), 'WEBP', quality=88, method=6)
+        except Exception as ex:
+            fails.append((f['id'], repr(ex)))
+    print('rendered', len(F) - len(fails) if not ONLY else len(ONLY) - len(fails), 'fails', fails)
+
+def main_house():
+    ids = sorted(n[:-5] for n in os.listdir(os.path.join(NS, 'items'))
+                 if n.startswith('house_') and n.endswith('.json'))
+    done, fails = 0, []
+    for i in ids:
+        if ONLY and i not in ONLY:
+            continue
+        try:
+            render_item(os.path.join(NS, 'items', i + '.json')).save(
+                os.path.join(OUT, i + '.webp'), 'WEBP', quality=88, method=6)
+            done += 1
+        except Exception as ex:
+            fails.append((i, repr(ex)))
+    print('rendered', done, 'fails', fails)
+
+if HOUSE:
+    main_house()
+else:
+    main_furniture()

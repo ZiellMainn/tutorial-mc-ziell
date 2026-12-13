@@ -2,6 +2,7 @@
    FURNITURE CATALOG  (halaman furniture.html)
    Data   : furniture-catalog.json (satu entri per furnitur, lihat README.md)
    Gambar : img/furniture/<id>.webp  (dibuat dengan tools/furniture-render)
+            blok House Shop: img/house/<id>.webp (bagian house_blocks di JSON)
    Tambah furnitur baru = tambah entri di JSON + taruh gambarnya. Halaman ini
    otomatis menghitung jumlah, koleksi, filter dan tag.
    ===================================================================== */
@@ -14,7 +15,7 @@
     seat:   ["SIT",      "#ffa6c9", "Right-click to sit"],
     bed:    ["LIE DOWN", "#ffa6c9", "Lie down, sets your spawn"],
     lamp:   ["LIGHT",    "#ffd45c", "Turn the light on / off"],
-    door:   ["OPEN",     "#c3b0ff", "Open / close, stores items"],
+    door:   ["OPEN",     "#c3b0ff", "Open / close"],
     deco:   ["DISPLAY",  "#86dcc0", "Put items on it"],
     sink:   ["TAP",      "#93c8ff", "Turn the tap, fill bottles"],
     stove:  ["STOVE",    KIT,       "Put a pot, pan or kettle on top"],
@@ -35,7 +36,19 @@
   var ORDER = ["classic_big", "classic_small", "house_lamps", "living", "storage",
                "kitchen", "country_kitchen", "tavern_bar", "flower_shop", "secret_garden",
                "set_pink", "set_lilac", "set_mint", "set_sky", "set_butter", "set_red",
-               "winter", "winter_kitchen"];
+               "winter", "winter_kitchen",
+               "hs_walls", "hs_windows", "hs_frames", "hs_doors", "hs_stairs"];
+
+  /* blok bangunan House Shop (house_blocks.blocks di JSON) dikelompokkan per jenis */
+  var HS_GROUP = { full: "hs_walls", window: "hs_windows", arch: "hs_windows", jamb: "hs_frames",
+                   beam: "hs_frames", door: "hs_doors", trapdoor: "hs_doors",
+                   stairs: "hs_stairs", slab: "hs_stairs", railing: "hs_stairs" };
+  var HS_NAME = { hs_walls: "Walls & Floors", hs_windows: "Windows", hs_frames: "Window Frames",
+                  hs_doors: "Doors & Shutters", hs_stairs: "Roofs, Stairs & Railing" };
+  var HS_KIND = { full: "Full block", window: "Window", arch: "Arched window", jamb: "Window jamb",
+                  beam: "Window lintel", door: "Door (2 blocks tall)", trapdoor: "Shutter",
+                  stairs: "Stairs", slab: "Slab", railing: "Railing" };
+  var HS_TOOL = { axe: "Axe", pickaxe: "Pickaxe", shovel: "Shovel" };
 
   var $ = function(id){ return document.getElementById(id); };
   var el = function(tag, cls, text){
@@ -47,7 +60,7 @@
   var en = function(v){ return v == null ? "" : (typeof v === "string" ? v : (v.en || v.id || "")); };
   var noBrand = function(s){ return String(s || "").replace(/ziell/gi, "Evanthe"); };
 
-  var ALL = [], BYID = {}, FAM = {}, CATS = [], CATNAME = {};
+  var ALL = [], BYID = {}, FAM = {}, CATS = [], CATNAME = {}, CATGROUP = {};
   var state = { q: "", cat: "all", tag: "all", place: "all" };
 
   function tagOf(f){
@@ -68,7 +81,7 @@
     var i = new Image();
     i.loading = "lazy"; i.decoding = "async"; i.alt = "";
     i.width = 256; i.height = 256;
-    i.src = "img/furniture/" + encodeURIComponent(f.id) + ".webp";
+    i.src = f.image || ("img/furniture/" + encodeURIComponent(f.id) + ".webp");
     i.onerror = function(){ i.remove(); box.appendChild(el("span", "fc-noimg", "?")); };
     box.appendChild(i);
     return box;
@@ -83,11 +96,14 @@
     if (t) b.style.setProperty("--tc", t.d[1]);
     var art = img(f, "fc-art");
     if (t) art.appendChild(el("span", "fc-tag", t.d[0]));
-    art.appendChild(el("span", "fc-stars", stars(f.stars)));
+    if (f._block) art.classList.add("is-block");
+    else art.appendChild(el("span", "fc-stars", stars(f.stars)));
     if (f.season) art.appendChild(el("span", "fc-season", "❄"));
     b.appendChild(art);
     b.appendChild(el("span", "fc-name", noBrand(en(f.name))));
-    b.appendChild(el("span", "fc-meta", sizeTxt(f.size) + " · " + (PLACE[f.placement] || f.placement || "")));
+    b.appendChild(el("span", "fc-meta", f._block
+      ? "×" + f.count + " for " + f.rex + " Rex"
+      : sizeTxt(f.size) + " · " + (PLACE[f.placement] || f.placement || "")));
     b.setAttribute("aria-label", noBrand(en(f.name)) + (t ? ", " + t.d[0].toLowerCase() : ", decoration"));
     b.addEventListener("click", function(){ openItem(f.id, true); });
     return b;
@@ -103,7 +119,7 @@
       var t = tagOf(f); if (!t || t.key !== state.tag) return false;
     }
     if (state.q) {
-      var hay = (en(f.name) + " " + f.id + " " + catLabel(f.category) + " " + (f.color || "") + " " + ((tagOf(f) || {d:[""]}).d[0])).toLowerCase();
+      var hay = (en(f.name) + " " + f.id + " " + CATNAME[f._cat] + (f._block ? " house shop block " + f.kind : "") + " " + (f.color || "") + " " + ((tagOf(f) || {d:[""]}).d[0])).toLowerCase();
       var words = state.q.split(/\s+/);
       for (var i = 0; i < words.length; i++) if (words[i] && hay.indexOf(words[i]) < 0) return false;
     }
@@ -118,18 +134,22 @@
       if (!items.length) return;
       shown += items.length;
       var sec = el("section", "fc-sec");
+      var head = el("div", "fc-head");
+      head.appendChild(el("p", "fc-kick", CATGROUP[c] === "hs" ? "House Shop · building blocks" : "Furniture"));
       var h = el("h2", "fc-h2");
-      h.appendChild(document.createTextNode(CATNAME[c]));
-      h.appendChild(el("small", null, items.length + (items.length === 1 ? " piece" : " pieces")));
-      sec.appendChild(h);
+      h.appendChild(el("span", null, CATNAME[c]));
+      var unit = CATGROUP[c] === "hs" ? ["block", "blocks"] : ["piece", "pieces"];
+      h.appendChild(el("small", "fc-n", items.length + " " + unit[items.length === 1 ? 0 : 1]));
+      head.appendChild(h);
+      sec.appendChild(head);
       var grid = el("div", "fc-grid");
       items.forEach(function(f){ grid.appendChild(card(f)); });
       sec.appendChild(grid);
       list.appendChild(sec);
     });
-    $("fcCount").textContent = shown === ALL.length ? "Showing all " + shown + " pieces"
-      : "Showing " + shown + " of " + ALL.length + " pieces";
-    if (!shown) list.appendChild(el("p", "fc-empty", "No furniture matches. Try another word or filter."));
+    $("fcCount").textContent = shown === ALL.length ? "Showing all " + shown + " items"
+      : "Showing " + shown + " of " + ALL.length + " items";
+    if (!shown) list.appendChild(el("p", "fc-empty", "Nothing matches. Try another word or filter."));
   }
 
   function chip(parent, label, val, key, count, color){
@@ -152,7 +172,10 @@
   function buildFilters(){
     var cats = $("fcCats");
     chip(cats, "All", "all", "cat", ALL.length);
+    var lastG = "";
     CATS.forEach(function(c){
+      if (CATGROUP[c] !== lastG && lastG) cats.appendChild(el("span", "fc-sep", CATGROUP[c] === "hs" ? "House Shop" : ""));
+      lastG = CATGROUP[c];
       chip(cats, CATNAME[c], c, "cat", ALL.filter(function(f){ return f._cat === c; }).length);
     });
 
@@ -167,12 +190,12 @@
       var d = TAGS[k] || OTHER_TAG;
       chip(tags, d[0], k, "tag", seen[k], d[1]).title = d[2];
     });
-    chip(tags, "Decoration only", "none", "tag", ALL.length - nInt);
+    chip(tags, "No action", "none", "tag", ALL.length - nInt);
 
     var pl = $("fcPlace");
     chip(pl, "Any spot", "all", "place");
     ["floor", "wall", "ceiling"].forEach(function(p){
-      var n = ALL.filter(function(f){ return f.placement === p; }).length;
+      var n = ALL.filter(function(f){ return !f._block && f.placement === p; }).length;
       if (n) chip(pl, PLACE[p], p, "place", n);
     });
 
@@ -194,20 +217,29 @@
     var art = $("fcDArt"); art.innerHTML = ""; art.appendChild(img(f, "fc-dimg"));
     var top = $("fcDTop"); top.innerHTML = "";
     if (t) top.appendChild(el("span", "fc-tag", t.d[0]));
-    else top.appendChild(el("span", "fc-tag is-deco", "DECORATION"));
-    top.appendChild(el("span", "fc-dstars", stars(f.stars)));
+    else top.appendChild(el("span", "fc-tag is-deco", f._block ? "BLOCK" : "DECORATION"));
+    if (!f._block) top.appendChild(el("span", "fc-dstars", stars(f.stars)));
     $("fcDName").textContent = noBrand(en(f.name));
     $("fcDId").textContent = f.id;
-    var how = t ? en(f.interaction.how) || t.d[2] : "Decoration only. Place it and enjoy the look.";
+    var how = t ? en(f.interaction.how) || t.d[2]
+      : f._block ? "A building block. Place and break it like any vanilla block."
+      : "Decoration only. Place it and enjoy the look.";
     $("fcDHow").textContent = how;
     var dl = $("fcDL"); dl.innerHTML = "";
-    row(dl, "Collection", CATNAME[f._cat]);
+    row(dl, "Collection", (f._block ? "House Shop · " : "") + CATNAME[f._cat]);
+    if (f._block) {
+      row(dl, "Type", HS_KIND[f.kind] || f.kind);
+      row(dl, "Price", f.rex + " Rex for " + f.count + (f.count === 1 ? " block" : " blocks"));
+      row(dl, "Break with", HS_TOOL[f.tool] || f.tool);
+      row(dl, "How to get", f._get);
+    } else {
     row(dl, "Rarity", f.stars ? f.stars + "★" : "");
     row(dl, "Size", sizeTxt(f.size) + " blocks (W×H×D)");
     row(dl, "Placed on", PLACE[f.placement] || f.placement);
     if (f.interaction && f.interaction.slots > 0) row(dl, "Holds", f.interaction.slots + (f.interaction.slots === 1 ? " item" : " items"));
     if (f.season) row(dl, "Season", f.season.charAt(0).toUpperCase() + f.season.slice(1));
     row(dl, "How to get", getTxt(f.get));
+    }
 
     var vars = $("fcVars"); vars.innerHTML = "";
     var fam = FAM[f.family] || [];
@@ -237,16 +269,38 @@
 
   function init(data){
     ALL = (data.furniture || []).slice();
+    var nFurn = ALL.length;
+    var hs = data.house_blocks || {};
+    var hsGet = en(hs.get) || "House Shop (/house)";
+    (hs.blocks || []).forEach(function(b){
+      var f = Object.create(b);
+      f._block = true;
+      f._cat = HS_GROUP[b.kind] || "hs_walls";
+      f._get = hsGet;
+      var m = /^(house_[a-z]+)_(black|butter|cottage|lilac|mint|pink|sky|walnut|white)$/.exec(b.id);
+      f.family = m ? m[1] : b.id;
+      if (b.kind === "door" || b.kind === "trapdoor") {
+        f.interactive = true;
+        f.interaction = { type: "door", how: b.kind === "door"
+          ? "Right-click to open or close. Doors side by side open together."
+          : "Right-click to open or close the shutter." };
+      }
+      ALL.push(f);
+    });
     ALL.forEach(function(f){
-      f._cat = (f.category && f.category.key) || "other";
-      if (!CATNAME[f._cat]) { CATNAME[f._cat] = f.category ? catLabel(f.category) : "Other"; CATS.push(f._cat); }
+      if (!f._cat) f._cat = (f.category && f.category.key) || "other";
+      if (!CATNAME[f._cat]) {
+        CATNAME[f._cat] = f._block ? HS_NAME[f._cat] : (f.category ? catLabel(f.category) : "Other");
+        CATGROUP[f._cat] = f._block ? "hs" : "furn";
+        CATS.push(f._cat);
+      }
       BYID[f.id] = f;
       var fk = f.family || f.id;
       (FAM[fk] = FAM[fk] || []).push(f);
     });
     var rank = function(c){ var i = ORDER.indexOf(c); return i < 0 ? 999 + CATS.indexOf(c) : i; };
     CATS.sort(function(a, b){ return rank(a) - rank(b); });
-    var s = { total: ALL.length, inter: ALL.filter(tagOf).length, cats: CATS.length, fams: Object.keys(FAM).length };
+    var s = { total: nFurn, inter: ALL.filter(tagOf).length, cats: CATS.length, blocks: ALL.length - nFurn };
     document.querySelectorAll("#fcStats [data-s]").forEach(function(b){ b.textContent = s[b.getAttribute("data-s")]; });
     if (data.common) {
       if (data.common.place) $("fcPlaceTxt").textContent = en(data.common.place);
