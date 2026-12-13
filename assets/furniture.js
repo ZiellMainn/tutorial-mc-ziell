@@ -81,6 +81,7 @@
     var i = new Image();
     i.loading = "lazy"; i.decoding = "async"; i.alt = "";
     i.width = 256; i.height = 256;
+    if (f._block) i.className = "is-px";
     i.src = f.image || ("img/furniture/" + encodeURIComponent(f.id) + ".webp");
     i.onerror = function(){ i.remove(); box.appendChild(el("span", "fc-noimg", "?")); };
     box.appendChild(i);

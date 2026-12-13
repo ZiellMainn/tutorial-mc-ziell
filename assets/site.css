@@ -515,6 +515,7 @@ dialog.co form.is-pay > .lines{display:none}
 .fc-art{position:relative;aspect-ratio:1/1;border-radius:16px;background:linear-gradient(160deg,#fff6fb,var(--sand));display:grid;place-items:center;overflow:hidden}
 .fc-card.is-int .fc-art{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--tc) 22%,#fff))}
 .fc-art img{width:86%;height:86%;object-fit:contain;image-rendering:auto}
+.fc-art img.is-px,.fc-dimg img.is-px{image-rendering:pixelated}
 .fc-noimg{font:400 48px var(--pixel);color:var(--ink2)}
 .fc-tag{position:absolute;top:8px;left:8px;font:400 12px var(--pixel);letter-spacing:.06em;background:var(--tc,#eee);color:var(--ink);
   border-radius:8px;padding:3px 7px;box-shadow:0 1px 0 rgba(59,36,68,.15)}
