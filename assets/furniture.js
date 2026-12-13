@@ -31,6 +31,11 @@
   };
   var OTHER_TAG = ["USE", "#d9c8f5", "Right-click to use"];   /* jenis baru yang belum ada di daftar */
   var PLACE = { floor: "Floor", wall: "Wall", ceiling: "Ceiling" };
+  /* urutan koleksi di halaman (category.key). Key yang tidak ada di sini tampil paling akhir. */
+  var ORDER = ["classic_big", "classic_small", "house_lamps", "living", "storage",
+               "kitchen", "country_kitchen", "tavern_bar", "flower_shop", "secret_garden",
+               "set_pink", "set_lilac", "set_mint", "set_sky", "set_butter", "set_red",
+               "winter", "winter_kitchen"];
 
   var $ = function(id){ return document.getElementById(id); };
   var el = function(tag, cls, text){
@@ -239,6 +244,8 @@
       var fk = f.family || f.id;
       (FAM[fk] = FAM[fk] || []).push(f);
     });
+    var rank = function(c){ var i = ORDER.indexOf(c); return i < 0 ? 999 + CATS.indexOf(c) : i; };
+    CATS.sort(function(a, b){ return rank(a) - rank(b); });
     var s = { total: ALL.length, inter: ALL.filter(tagOf).length, cats: CATS.length, fams: Object.keys(FAM).length };
     document.querySelectorAll("#fcStats [data-s]").forEach(function(b){ b.textContent = s[b.getAttribute("data-s")]; });
     if (data.common) {
