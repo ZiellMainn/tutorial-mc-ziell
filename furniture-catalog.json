@@ -1,14 +1,15 @@
 {
  "server": "Evanthe",
- "generated": "2026-12-12",
- "total": 315,
- "families": 250,
- "interactive": 212,
+ "generated": "2026-12-13",
+ "total": 318,
+ "families": 253,
+ "interactive": 215,
  "asset_roots": {
   "java": "assets/<mod>/ di dalam file jar mod (Java)",
   "bedrock": "folder resource pack furnitur Bedrock"
  },
  "by_stars": {
+  "1": 3,
   "2": 191,
   "3": 124
  },
@@ -17968,6 +17969,147 @@
     "pintu terbuka / tertutup"
    ],
    "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "lamp_camping_black",
+   "name": {
+    "id": "Black Retro Camping Lantern",
+    "en": "Black Retro Camping Lantern"
+   },
+   "category": {
+    "key": "house_lamps",
+    "id": "Lampu House Shop",
+    "en": "House Shop Lamps"
+   },
+   "stars": 1,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Lampu, bisa dinyalakan/dimatikan",
+   "family": "lamp_camping_black",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "lamp_camping_black",
+     "color": "default",
+     "name": "Black Retro Camping Lantern"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/lamp_camping_black.json",
+    "java_model": "models/item/furniture/lamp_camping_black.json"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "lamp",
+    "how": {
+     "id": "Klik kanan untuk menyalakan / mematikan lampu.",
+     "en": "Right-click to turn the light on / off."
+    },
+    "works": "Memberi cahaya sungguhan di sekitarnya.",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "House Shop (/house)"
+  },
+  {
+   "id": "lamp_wall_euro_black",
+   "name": {
+    "id": "Black European Wall Lamp",
+    "en": "Black European Wall Lamp"
+   },
+   "category": {
+    "key": "house_lamps",
+    "id": "Lampu House Shop",
+    "en": "House Shop Lamps"
+   },
+   "stars": 1,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "wall",
+   "solid": false,
+   "season": null,
+   "description": "Lampu, bisa dinyalakan/dimatikan",
+   "family": "lamp_wall_euro_black",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "lamp_wall_euro_black",
+     "color": "default",
+     "name": "Black European Wall Lamp"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/lamp_wall_euro_black.json",
+    "java_model": "models/item/furniture/lamp_wall_euro_black.json"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "lamp",
+    "how": {
+     "id": "Klik kanan untuk menyalakan / mematikan lampu.",
+     "en": "Right-click to turn the light on / off."
+    },
+    "works": "Memberi cahaya sungguhan di sekitarnya.",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "House Shop (/house)"
+  },
+  {
+   "id": "lamp_chandelier_crystal",
+   "name": {
+    "id": "Gold Crystal Chandelier",
+    "en": "Gold Crystal Chandelier"
+   },
+   "category": {
+    "key": "house_lamps",
+    "id": "Lampu House Shop",
+    "en": "House Shop Lamps"
+   },
+   "stars": 1,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "ceiling",
+   "solid": false,
+   "season": null,
+   "description": "Lampu, bisa dinyalakan/dimatikan",
+   "family": "lamp_chandelier_crystal",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "lamp_chandelier_crystal",
+     "color": "default",
+     "name": "Gold Crystal Chandelier"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/lamp_chandelier_crystal.json",
+    "java_model": "models/item/furniture/lamp_chandelier_crystal.json"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "lamp",
+    "how": {
+     "id": "Klik kanan untuk menyalakan / mematikan lampu.",
+     "en": "Right-click to turn the light on / off."
+    },
+    "works": "Memberi cahaya sungguhan di sekitarnya.",
+    "slots": 0
+   },
+   "animations": [],
+   "get": "House Shop (/house)"
   }
  ],
  "house_blocks": {

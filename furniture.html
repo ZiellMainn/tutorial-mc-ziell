@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furniture Catalog · Evanthe</title>
+<meta name="description" content="Every furniture piece on the Evanthe Minecraft server: pictures, sizes, and what each piece does when you use it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evanthe">
+<meta property="og:title" content="Furniture Catalog · Evanthe">
+<meta property="og:description" content="Every furniture piece on the Evanthe Minecraft server: pictures, sizes, and what each piece does when you use it.">
+<meta property="og:url" content="https://evanthe.my.id/furniture.html">
+<meta property="og:image" content="https://evanthe.my.id/img/og.png">
+<meta name="theme-color" content="#fffafd">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1213a">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1213a">
+</head>
+<body class="ev">
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1213a" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+      <a href="furniture.html" aria-current="page"><span data-t="furn" data-ls>Furniture</span></a>
+      <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+<header class="doc-hero wrap">
+  <div class="kicker">Furniture</div>
+  <h1 class="h-big">Furniture <em>Catalog</em></h1>
+  <p class="lead">Every furniture piece you can collect on Evanthe. Pieces with a colored tag do something when you right-click them: sit, cook, turn on the lights and more.</p>
+  <div class="stats fc-stats" id="fcStats" aria-live="polite">
+    <div class="stat"><b data-s="total">…</b><span>furniture pieces</span></div>
+    <div class="stat"><b data-s="inter">…</b><span>you can use</span></div>
+    <div class="stat"><b data-s="cats">…</b><span>collections</span></div>
+    <div class="stat"><b data-s="fams">…</b><span>designs</span></div>
+  </div>
+</header>
+<div class="elastic" aria-hidden="true"><svg><path/></svg></div>
+
+<main class="wrap fc">
+  <div class="fc-bar">
+    <label class="fc-search"><span class="sr">Search furniture</span>
+      <input type="search" id="fcQ" placeholder="Search furniture, e.g. sofa, lamp, pink" autocomplete="off">
+    </label>
+    <div class="fc-place" role="group" aria-label="Placement" id="fcPlace"></div>
+  </div>
+
+  <div class="fc-row">
+    <span class="fc-lbl">Collection</span>
+    <div class="cats fc-cats" role="group" aria-label="Collection" id="fcCats"></div>
+  </div>
+
+  <div class="fc-row">
+    <span class="fc-lbl">What it does</span>
+    <div class="fc-tags" role="group" aria-label="What it does" id="fcTags"></div>
+  </div>
+  <p class="fc-note">Colored border and tag = you can use it. A plain card is decoration only. Tap a card for details.</p>
+
+  <p class="fc-count" id="fcCount" aria-live="polite"></p>
+  <div id="fcList"><p class="fc-empty">Loading furniture…</p></div>
+
+  <section class="fc-how" aria-labelledby="fcHowT">
+    <h2 id="fcHowT" class="fc-h2">Placing &amp; picking up</h2>
+    <div class="steps-ev">
+      <div><b>Place</b><span id="fcPlaceTxt">Right-click the furniture item on a floor, wall or ceiling, depending on the piece.</span></div>
+      <div><b>Pick up</b><span id="fcPickTxt">Hit (left-click) your own furniture to pick it back up as an item.</span></div>
+      <div><b>Use</b><span>Right-click a piece with a tag. The tag tells you what it does.</span></div>
+    </div>
+  </section>
+</main>
+
+</div><!-- /page -->
+
+<dialog class="co fc-dlg" id="fcDlg" aria-labelledby="fcDName">
+  <div class="fc-dbox">
+    <button type="button" class="fc-x" id="fcX" aria-label="Close">×</button>
+    <div class="fc-dart" id="fcDArt"></div>
+    <div class="fc-dbody">
+      <div class="fc-dtop" id="fcDTop"></div>
+      <h3 id="fcDName"></h3>
+      <code class="fc-did" id="fcDId"></code>
+      <p class="fc-dhow" id="fcDHow"></p>
+      <dl class="fc-dl" id="fcDL"></dl>
+      <div class="fc-vars" id="fcVars"></div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+      <li><a href="furniture.html" data-t="furn">Furniture</a></li>
+      <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html" data-t="faq">FAQ</a></li>
+      <li><a href="kontak.html" data-t="kontak">Kontak</a></li>
+      <li><a href="syarat.html" data-t="syarat">Syarat &amp; Ketentuan</a></li>
+      <li><a href="refund.html" data-t="refund">Kebijakan Refund</a></li>
+      <li><a href="admin/" rel="nofollow">Admin</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
+
+<script src="assets/furniture.js?v=1213a"></script>
+<script src="assets/fx.js?v=1213a"></script>
+<script src="assets/chat.js?v=1213a"></script>
+</body>
+</html>
