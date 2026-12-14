@@ -568,3 +568,31 @@ dialog.fc-dlg.is-int{border-color:var(--tc)}
   .nav .links::-webkit-scrollbar{display:none}
   .nav .links a{flex:1 0 auto;padding:7px 5px;font-size:14px;white-space:nowrap}
 }
+
+/* ---------- Buku Resep (recipes.html) ---------- */
+.rc-how{margin:0;color:var(--ink2);font-size:15px}
+.rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.rc-card{background:#fff;border:2px solid color-mix(in srgb,var(--tc) 70%,#fff);border-radius:22px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.rc-card.is-hit{animation:rcHit 1.4s ease-out}
+@keyframes rcHit{0%{box-shadow:0 0 0 0 var(--pumpkin)}30%{box-shadow:0 0 0 8px color-mix(in srgb,var(--pumpkin) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.rc-card.is-hit{animation:none;outline:3px solid var(--pumpkin)}}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-top .fc-tag{position:static}
+.rc-out{display:flex;align-items:center;gap:12px}
+.rc-it{display:inline-flex;align-items:center;gap:4px;flex:none}
+.rc-it.is-big{justify-content:center}
+.rc-it img{image-rendering:pixelated;display:block}
+.rc-it.is-big{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--tc) 22%,#fff))}
+.rc-name{display:flex;flex-direction:column;min-width:0}
+.rc-name b{font-size:17px;line-height:1.25;font-variation-settings:"wght" 660}
+.rc-n{font:400 13px var(--pixel);color:var(--ink2);margin-left:3px}
+.rc-name .rc-n{margin:2px 0 0}
+.rc-eff{font-size:13px;color:var(--moss);font-variation-settings:"wght" 620}
+.rc-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.rc-plus{color:var(--ink2);font-size:14px}
+.rc-ing{display:inline-flex;align-items:center;gap:2px;font:inherit;color:inherit;background:var(--sand);border:1px solid transparent;border-radius:10px;padding:2px 6px;min-height:36px}
+button.rc-ing{cursor:pointer;border-color:color-mix(in srgb,var(--tc) 60%,#fff);background:#fff}
+button.rc-ing:hover{border-color:var(--pumpkin)}
+.rc-txt{font-size:13.5px;font-variation-settings:"wght" 560}
+.rc-furn{margin:22px 0 0}
+.rc-furn a{color:var(--berry);font-variation-settings:"wght" 640}

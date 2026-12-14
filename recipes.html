@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Book · Evanthe</title>
+<meta name="description" content="Every kitchen and cafe recipe on the Evanthe Minecraft server: coffee, tea, cakes, bread and ice cream, with the tool each one is made in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evanthe">
+<meta property="og:title" content="Recipe Book · Evanthe">
+<meta property="og:description" content="Every kitchen and cafe recipe on the Evanthe Minecraft server: coffee, tea, cakes, bread and ice cream, with the tool each one is made in.">
+<meta property="og:url" content="https://evanthe.my.id/recipes.html">
+<meta property="og:image" content="https://evanthe.my.id/img/og.png">
+<meta name="theme-color" content="#fffafd">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1213a">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<script>
+window.PAGE_T = {
+  ms:{rk:"Dapur &amp; kafe",rh:"Buku <em>Resipi</em>",rlead:"Semua resipi dapur dan kafe di Evanthe: kopi, teh, kek, roti dan aiskrim. Setiap kad menunjukkan bahan, alat yang dipakai dan berapa banyak yang keluar. Bintang ★ = berapa langkah dalam rantai.",
+      st1:"resipi",st2:"minuman",st3:"pencuci mulut &amp; roti",st4:"alat",rsearch:"Cari resipi",rtool:"Alat",rstars:"Bintang",rnote:"Tekan bahan berikon untuk melompat ke resipinya.",rhowT:"Cara memasak",
+      rh1:"Dapatkan alat",rh1t:"Alat dapur datang dari Starfall Wish atau Kedai Harian. Sesiapa pun boleh guna alat dapur orang lain.",rh2:"Masukkan bahan",rh2t:"Klik kanan alat dengan bahan, kemudian sneak + klik kanan dengan tangan kosong.",rh3:"Ambil hasilnya",rh3t:"Minuman dituang dengan botol kaca. Makanan diambil dengan tangan kosong.",rfurn:"Lihat alatnya di Katalog Perabot →"},
+  id:{rk:"Dapur &amp; kafe",rh:"Buku <em>Resep</em>",rlead:"Semua resep dapur dan kafe di Evanthe: kopi, teh, kue, roti, dan es krim. Tiap kartu menunjukkan bahan, alat yang dipakai, dan berapa banyak hasilnya. Bintang ★ = berapa langkah dalam rantai.",
+      st1:"resep",st2:"minuman",st3:"dessert &amp; roti",st4:"alat",rsearch:"Cari resep",rtool:"Alat",rstars:"Bintang",rnote:"Klik bahan yang ada ikonnya untuk lompat ke resepnya.",rhowT:"Cara masak",
+      rh1:"Punya alatnya",rh1t:"Alat dapur didapat dari Starfall Wish atau Toko Harian. Siapa pun boleh pakai alat dapur orang lain.",rh2:"Masukkan bahan",rh2t:"Klik kanan alat sambil pegang bahan, lalu sneak + klik kanan dengan tangan kosong.",rh3:"Ambil hasilnya",rh3t:"Minuman dituang pakai botol kaca. Makanan diambil dengan tangan kosong.",rfurn:"Lihat alatnya di Katalog Furnitur →"},
+  en:{rk:"Kitchen &amp; cafe",rh:"Recipe <em>Book</em>",rlead:"Every kitchen and cafe recipe on Evanthe: coffee, tea, cakes, bread and ice cream. Each card shows the ingredients, the tool and how many you get. Stars ★ = how many steps are in the chain.",
+      st1:"recipes",st2:"drinks",st3:"desserts &amp; bread",st4:"tools",rsearch:"Search recipes",rtool:"Tool",rstars:"Stars",rnote:"Tap an ingredient with an icon to jump to its recipe.",rhowT:"How cooking works",
+      rh1:"Get the tool",rh1t:"Kitchen tools come from the Starfall Wish or the Daily Shop. Anyone may use anyone's kitchen tools.",rh2:"Put ingredients in",rh2t:"Right-click the tool holding an ingredient, then sneak + right-click with an empty hand.",rh3:"Take it out",rh3t:"Pour drinks with glass bottles. Take food out with an empty hand.",rfurn:"See the tools in the Furniture Catalog →"}
+};
+</script>
+<link rel="stylesheet" href="assets/site.css?v=1214b">
+</head>
+<body class="ev">
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1213a" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+      <a href="furniture.html"><span data-t="furn" data-ls>Furniture</span></a>
+      <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+<header class="doc-hero wrap">
+  <div class="kicker" data-t="rk">Kitchen &amp; cafe</div>
+  <h1 class="h-big" data-t="rh">Recipe <em>Book</em></h1>
+  <p class="lead" data-t="rlead">Every kitchen and cafe recipe on Evanthe.</p>
+  <div class="stats fc-stats" id="rcStats" aria-live="polite">
+    <div class="stat"><b data-s="all">…</b><span data-t="st1">recipes</span></div>
+    <div class="stat"><b data-s="drinks">…</b><span data-t="st2">drinks</span></div>
+    <div class="stat"><b data-s="sweet">…</b><span data-t="st3">desserts &amp; bread</span></div>
+    <div class="stat"><b data-s="tools">…</b><span data-t="st4">tools</span></div>
+  </div>
+</header>
+<div class="elastic" aria-hidden="true"><svg><path/></svg></div>
+
+<main class="wrap fc rc">
+  <div class="fc-bar">
+    <label class="fc-search"><span class="sr" data-t="rsearch">Search recipes</span>
+      <input type="search" id="rcQ" placeholder="latte, matcha, cake, ice cream" autocomplete="off">
+    </label>
+  </div>
+  <div class="fc-row">
+    <span class="fc-lbl" data-t="rtool">Tool</span>
+    <div class="fc-tags" role="group" aria-label="Tool" id="rcTools"></div>
+  </div>
+  <div class="fc-row">
+    <span class="fc-lbl" data-t="rstars">Stars</span>
+    <div class="fc-tags" role="group" aria-label="Stars" id="rcStars"></div>
+  </div>
+  <p class="fc-note" data-t="rnote">Tap an ingredient with an icon to jump to its recipe.</p>
+
+  <p class="fc-count" id="rcCount" aria-live="polite"></p>
+  <div id="rcList"><p class="fc-empty">Loading recipes…</p></div>
+
+  <section class="fc-how" aria-labelledby="rcHowT">
+    <div class="fc-head"><h2 id="rcHowT" class="fc-h2"><span data-t="rhowT">How cooking works</span></h2></div>
+    <div class="steps-ev">
+      <div><b data-t="rh1">Get the tool</b><span data-t="rh1t"></span></div>
+      <div><b data-t="rh2">Put ingredients in</b><span data-t="rh2t"></span></div>
+      <div><b data-t="rh3">Take it out</b><span data-t="rh3t"></span></div>
+    </div>
+    <p class="rc-furn"><a href="furniture.html" data-t="rfurn">See the tools in the Furniture Catalog →</a></p>
+  </section>
+</main>
+
+</div><!-- /page -->
+
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+      <li><a href="furniture.html" data-t="furn">Furniture</a></li>
+      <li><a href="recipes.html" data-t="rec">Recipes</a></li>
+      <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html" data-t="faq">FAQ</a></li>
+      <li><a href="kontak.html" data-t="kontak">Kontak</a></li>
+      <li><a href="syarat.html" data-t="syarat">Syarat &amp; Ketentuan</a></li>
+      <li><a href="refund.html" data-t="refund">Kebijakan Refund</a></li>
+      <li><a href="admin/" rel="nofollow">Admin</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
+
+<script src="assets/recipes.js?v=1214b"></script>
+<script src="assets/fx.js?v=1214a"></script>
+<script src="assets/chat.js?v=1213a"></script>
+</body>
+</html>
