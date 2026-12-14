@@ -24,8 +24,11 @@
     chop:   ["CHOP",     KIT,       "Chop with a Kitchen Knife"],
     blend:  ["BLEND",    KIT,       "Blend fruit into drinks"],
     bake:   ["BAKE",     KIT,       "Bake raw dough"],
-    mix:    ["MIX",      KIT,       "Mix up to 5 ingredients"],
-    grind:  ["GRIND",    KIT,       "Grind raw meat"],
+    mix:    ["MIX",      KIT,       "Mix dough, batter or desserts"],
+    grind:  ["GRIND",    KIT,       "Grind meat, coffee or matcha"],
+    brew:   ["BREW",     KIT,       "Brew coffee and lattes"],
+    freeze: ["FREEZE",   KIT,       "Churn ice cream"],
+    cabinet:["STORAGE",  "#c3b0ff", "Chest storage + counter top"],
     eat:    ["EAT",      "#ff9a9a", "Right-click to eat"],
     drink:  ["DRINK",    "#ff9a9a", "Right-click to drink"],
     sound:  ["SOUND",    "#9ad8ee", "Plays a sound"]

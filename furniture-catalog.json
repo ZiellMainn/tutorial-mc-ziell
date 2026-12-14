@@ -1,17 +1,17 @@
 {
  "server": "Evanthe",
- "generated": "2026-12-13",
- "total": 318,
- "families": 253,
- "interactive": 215,
+ "generated": "2026-12-14",
+ "total": 348,
+ "families": 263,
+ "interactive": 245,
  "asset_roots": {
   "java": "assets/<mod>/ di dalam file jar mod (Java)",
   "bedrock": "folder resource pack furnitur Bedrock"
  },
  "by_stars": {
   "1": 3,
-  "2": 191,
-  "3": 124
+  "2": 197,
+  "3": 148
  },
  "common": {
   "place": {
@@ -1794,7 +1794,7 @@
      "id": "Masukkan sampai 5 bahan, lalu sneak + klik kanan dengan tangan kosong. Sneak + klik kanan saat kosong menampilkan resep.",
      "en": "Put up to 5 ingredients in, then sneak + right-click with an empty hand. Sneak + right-click when empty shows the recipes."
     },
-    "works": "Bahan jadi adonan mentah untuk dipanggang di oven.",
+    "works": "Bahan jadi adonan untuk oven, adonan untuk wajan, atau langsung jadi (krim kocok, sandwich, kue susun). Resep cafe dari ★1 sampai ★4.",
     "slots": 5
    },
    "animations": [],
@@ -16716,7 +16716,7 @@
      "id": "Masukkan sampai 5 bahan, lalu sneak + klik kanan dengan tangan kosong. Sneak + klik kanan saat kosong menampilkan resep.",
      "en": "Put up to 5 ingredients in, then sneak + right-click with an empty hand. Sneak + right-click when empty shows the recipes."
     },
-    "works": "Bahan jadi adonan mentah untuk dipanggang di oven.",
+    "works": "Bahan jadi adonan untuk oven, adonan untuk wajan, atau langsung jadi (krim kocok, sandwich, kue susun). Resep cafe dari ★1 sampai ★4.",
     "slots": 5
    },
    "animations": [
@@ -17892,10 +17892,10 @@
    "interaction": {
     "type": "grind",
     "how": {
-     "id": "Masukkan daging mentah, lalu jongkok + klik kanan dengan tangan kosong.",
-     "en": "Put raw meat in, then sneak + right-click with an empty hand."
+     "id": "Masukkan daging mentah, biji kopi sangrai, kelp kering, atau kentang, lalu jongkok + klik kanan dengan tangan kosong.",
+     "en": "Put raw meat, roasted coffee beans, dried kelp or a potato in, then sneak + right-click with an empty hand."
     },
-    "works": "Engkol berputar, daging giling keluar ke mangkuk; daging giling dimasak di wajan jadi bakso.",
+    "works": "Engkol berputar, hasilnya keluar ke mangkuk: daging giling (jadi bakso di wajan), kopi giling, bubuk matcha, atau tepung kentang.",
     "slots": 1
    },
    "animations": [
@@ -18110,6 +18110,2150 @@
    },
    "animations": [],
    "get": "House Shop (/house)"
+  },
+  {
+   "id": "espresso_machine",
+   "name": {
+    "id": "Mint Espresso Machine",
+    "en": "Mint Espresso Machine"
+   },
+   "category": {
+    "key": "set_mint",
+    "id": "Set Mint",
+    "en": "Mint Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "espresso_machine",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "espresso_machine",
+     "color": "default",
+     "name": "Mint Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/espresso_machine.json",
+    "java_model": "models/item/furniture/espresso_machine.json",
+    "java_texture": "textures/block/furniture/espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_sky_espresso_machine",
+   "name": {
+    "id": "Sky Blue Espresso Machine",
+    "en": "Sky Blue"
+   },
+   "category": {
+    "key": "set_sky",
+    "id": "Set Sky Blue",
+    "en": "Sky Blue Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "set_espresso_machine",
+   "color": "Sky Blue",
+   "color_variants": [
+    {
+     "id": "set_sky_espresso_machine",
+     "color": "Sky Blue",
+     "name": "Sky Blue Espresso Machine"
+    },
+    {
+     "id": "set_pink_espresso_machine",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Espresso Machine"
+    },
+    {
+     "id": "set_lilac_espresso_machine",
+     "color": "Lilac",
+     "name": "Lilac Espresso Machine"
+    },
+    {
+     "id": "set_butter_espresso_machine",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Espresso Machine"
+    },
+    {
+     "id": "set_red_espresso_machine",
+     "color": "Red Gingham",
+     "name": "Red Gingham Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_sky_espresso_machine.json",
+    "java_model": "models/item/furniture/set_sky_espresso_machine.json",
+    "java_texture": "textures/block/furniture/set_sky_espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_sky_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_sky_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_sky_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_pink_espresso_machine",
+   "name": {
+    "id": "Sakura Pink Espresso Machine",
+    "en": "Sakura Pink"
+   },
+   "category": {
+    "key": "set_pink",
+    "id": "Set Sakura Pink",
+    "en": "Sakura Pink Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "set_espresso_machine",
+   "color": "Sakura Pink",
+   "color_variants": [
+    {
+     "id": "set_sky_espresso_machine",
+     "color": "Sky Blue",
+     "name": "Sky Blue Espresso Machine"
+    },
+    {
+     "id": "set_pink_espresso_machine",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Espresso Machine"
+    },
+    {
+     "id": "set_lilac_espresso_machine",
+     "color": "Lilac",
+     "name": "Lilac Espresso Machine"
+    },
+    {
+     "id": "set_butter_espresso_machine",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Espresso Machine"
+    },
+    {
+     "id": "set_red_espresso_machine",
+     "color": "Red Gingham",
+     "name": "Red Gingham Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_pink_espresso_machine.json",
+    "java_model": "models/item/furniture/set_pink_espresso_machine.json",
+    "java_texture": "textures/block/furniture/set_pink_espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_pink_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_pink_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_pink_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_lilac_espresso_machine",
+   "name": {
+    "id": "Lilac Espresso Machine",
+    "en": "Lilac"
+   },
+   "category": {
+    "key": "set_lilac",
+    "id": "Set Lilac",
+    "en": "Lilac Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "set_espresso_machine",
+   "color": "Lilac",
+   "color_variants": [
+    {
+     "id": "set_sky_espresso_machine",
+     "color": "Sky Blue",
+     "name": "Sky Blue Espresso Machine"
+    },
+    {
+     "id": "set_pink_espresso_machine",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Espresso Machine"
+    },
+    {
+     "id": "set_lilac_espresso_machine",
+     "color": "Lilac",
+     "name": "Lilac Espresso Machine"
+    },
+    {
+     "id": "set_butter_espresso_machine",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Espresso Machine"
+    },
+    {
+     "id": "set_red_espresso_machine",
+     "color": "Red Gingham",
+     "name": "Red Gingham Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_lilac_espresso_machine.json",
+    "java_model": "models/item/furniture/set_lilac_espresso_machine.json",
+    "java_texture": "textures/block/furniture/set_lilac_espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_lilac_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_lilac_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_lilac_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_butter_espresso_machine",
+   "name": {
+    "id": "Butter Yellow Espresso Machine",
+    "en": "Butter Yellow"
+   },
+   "category": {
+    "key": "set_butter",
+    "id": "Set Butter Yellow",
+    "en": "Butter Yellow Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "set_espresso_machine",
+   "color": "Butter Yellow",
+   "color_variants": [
+    {
+     "id": "set_sky_espresso_machine",
+     "color": "Sky Blue",
+     "name": "Sky Blue Espresso Machine"
+    },
+    {
+     "id": "set_pink_espresso_machine",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Espresso Machine"
+    },
+    {
+     "id": "set_lilac_espresso_machine",
+     "color": "Lilac",
+     "name": "Lilac Espresso Machine"
+    },
+    {
+     "id": "set_butter_espresso_machine",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Espresso Machine"
+    },
+    {
+     "id": "set_red_espresso_machine",
+     "color": "Red Gingham",
+     "name": "Red Gingham Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_butter_espresso_machine.json",
+    "java_model": "models/item/furniture/set_butter_espresso_machine.json",
+    "java_texture": "textures/block/furniture/set_butter_espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_butter_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_butter_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_butter_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_red_espresso_machine",
+   "name": {
+    "id": "Red Gingham Espresso Machine",
+    "en": "Red Gingham"
+   },
+   "category": {
+    "key": "set_red",
+    "id": "Set Red Gingham",
+    "en": "Red Gingham Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "Put ground coffee + milk or a flavour in, sneak + right-click (empty hand) to brew, pour with glass bottles",
+   "family": "set_espresso_machine",
+   "color": "Red Gingham",
+   "color_variants": [
+    {
+     "id": "set_sky_espresso_machine",
+     "color": "Sky Blue",
+     "name": "Sky Blue Espresso Machine"
+    },
+    {
+     "id": "set_pink_espresso_machine",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Espresso Machine"
+    },
+    {
+     "id": "set_lilac_espresso_machine",
+     "color": "Lilac",
+     "name": "Lilac Espresso Machine"
+    },
+    {
+     "id": "set_butter_espresso_machine",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Espresso Machine"
+    },
+    {
+     "id": "set_red_espresso_machine",
+     "color": "Red Gingham",
+     "name": "Red Gingham Espresso Machine"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_red_espresso_machine.json",
+    "java_model": "models/item/furniture/set_red_espresso_machine.json",
+    "java_texture": "textures/block/furniture/set_red_espresso_machine.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_red_espresso_machine.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_red_espresso_machine.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_red_espresso_machine.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "brew",
+    "how": {
+     "id": "Masukkan kopi giling, susu, dan rasa tambahan, lalu sneak + klik kanan dengan tangan kosong. Tuang pakai botol kaca.",
+     "en": "Put ground coffee, milk and a flavour in, then sneak + right-click with an empty hand. Pour with glass bottles."
+    },
+    "works": "Jadi 3 cangkir kopi / latte / minuman matcha dengan efek singkat. Sneak + klik kanan saat kosong menampilkan resep.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "gelato_freezer",
+   "name": {
+    "id": "Sakura Pink Gelato Freezer",
+    "en": "Sakura Pink Gelato Freezer"
+   },
+   "category": {
+    "key": "set_pink",
+    "id": "Set Sakura Pink",
+    "en": "Sakura Pink Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "gelato_freezer",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "gelato_freezer",
+     "color": "default",
+     "name": "Sakura Pink Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/gelato_freezer.json",
+    "java_model": "models/item/furniture/gelato_freezer.json",
+    "java_texture": "textures/block/furniture/gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_sky_gelato_freezer",
+   "name": {
+    "id": "Sky Blue Gelato Freezer",
+    "en": "Sky Blue"
+   },
+   "category": {
+    "key": "set_sky",
+    "id": "Set Sky Blue",
+    "en": "Sky Blue Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "set_gelato_freezer",
+   "color": "Sky Blue",
+   "color_variants": [
+    {
+     "id": "set_sky_gelato_freezer",
+     "color": "Sky Blue",
+     "name": "Sky Blue Gelato Freezer"
+    },
+    {
+     "id": "set_mint_gelato_freezer",
+     "color": "Mint",
+     "name": "Mint Gelato Freezer"
+    },
+    {
+     "id": "set_lilac_gelato_freezer",
+     "color": "Lilac",
+     "name": "Lilac Gelato Freezer"
+    },
+    {
+     "id": "set_butter_gelato_freezer",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Gelato Freezer"
+    },
+    {
+     "id": "set_red_gelato_freezer",
+     "color": "Red Gingham",
+     "name": "Red Gingham Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_sky_gelato_freezer.json",
+    "java_model": "models/item/furniture/set_sky_gelato_freezer.json",
+    "java_texture": "textures/block/furniture/set_sky_gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_sky_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_sky_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_sky_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_mint_gelato_freezer",
+   "name": {
+    "id": "Mint Gelato Freezer",
+    "en": "Mint"
+   },
+   "category": {
+    "key": "set_mint",
+    "id": "Set Mint",
+    "en": "Mint Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "set_gelato_freezer",
+   "color": "Mint",
+   "color_variants": [
+    {
+     "id": "set_sky_gelato_freezer",
+     "color": "Sky Blue",
+     "name": "Sky Blue Gelato Freezer"
+    },
+    {
+     "id": "set_mint_gelato_freezer",
+     "color": "Mint",
+     "name": "Mint Gelato Freezer"
+    },
+    {
+     "id": "set_lilac_gelato_freezer",
+     "color": "Lilac",
+     "name": "Lilac Gelato Freezer"
+    },
+    {
+     "id": "set_butter_gelato_freezer",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Gelato Freezer"
+    },
+    {
+     "id": "set_red_gelato_freezer",
+     "color": "Red Gingham",
+     "name": "Red Gingham Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_mint_gelato_freezer.json",
+    "java_model": "models/item/furniture/set_mint_gelato_freezer.json",
+    "java_texture": "textures/block/furniture/set_mint_gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_mint_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_mint_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_mint_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_lilac_gelato_freezer",
+   "name": {
+    "id": "Lilac Gelato Freezer",
+    "en": "Lilac"
+   },
+   "category": {
+    "key": "set_lilac",
+    "id": "Set Lilac",
+    "en": "Lilac Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "set_gelato_freezer",
+   "color": "Lilac",
+   "color_variants": [
+    {
+     "id": "set_sky_gelato_freezer",
+     "color": "Sky Blue",
+     "name": "Sky Blue Gelato Freezer"
+    },
+    {
+     "id": "set_mint_gelato_freezer",
+     "color": "Mint",
+     "name": "Mint Gelato Freezer"
+    },
+    {
+     "id": "set_lilac_gelato_freezer",
+     "color": "Lilac",
+     "name": "Lilac Gelato Freezer"
+    },
+    {
+     "id": "set_butter_gelato_freezer",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Gelato Freezer"
+    },
+    {
+     "id": "set_red_gelato_freezer",
+     "color": "Red Gingham",
+     "name": "Red Gingham Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_lilac_gelato_freezer.json",
+    "java_model": "models/item/furniture/set_lilac_gelato_freezer.json",
+    "java_texture": "textures/block/furniture/set_lilac_gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_lilac_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_lilac_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_lilac_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_butter_gelato_freezer",
+   "name": {
+    "id": "Butter Yellow Gelato Freezer",
+    "en": "Butter Yellow"
+   },
+   "category": {
+    "key": "set_butter",
+    "id": "Set Butter Yellow",
+    "en": "Butter Yellow Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "set_gelato_freezer",
+   "color": "Butter Yellow",
+   "color_variants": [
+    {
+     "id": "set_sky_gelato_freezer",
+     "color": "Sky Blue",
+     "name": "Sky Blue Gelato Freezer"
+    },
+    {
+     "id": "set_mint_gelato_freezer",
+     "color": "Mint",
+     "name": "Mint Gelato Freezer"
+    },
+    {
+     "id": "set_lilac_gelato_freezer",
+     "color": "Lilac",
+     "name": "Lilac Gelato Freezer"
+    },
+    {
+     "id": "set_butter_gelato_freezer",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Gelato Freezer"
+    },
+    {
+     "id": "set_red_gelato_freezer",
+     "color": "Red Gingham",
+     "name": "Red Gingham Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_butter_gelato_freezer.json",
+    "java_model": "models/item/furniture/set_butter_gelato_freezer.json",
+    "java_texture": "textures/block/furniture/set_butter_gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_butter_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_butter_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_butter_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_red_gelato_freezer",
+   "name": {
+    "id": "Red Gingham Gelato Freezer",
+    "en": "Red Gingham"
+   },
+   "category": {
+    "key": "set_red",
+    "id": "Set Red Gingham",
+    "en": "Red Gingham Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 2,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Put milk, sugar and a flavour in, sneak + right-click (empty hand) to churn, wait until it freezes. Also shows 6 tubs to sell",
+   "family": "set_gelato_freezer",
+   "color": "Red Gingham",
+   "color_variants": [
+    {
+     "id": "set_sky_gelato_freezer",
+     "color": "Sky Blue",
+     "name": "Sky Blue Gelato Freezer"
+    },
+    {
+     "id": "set_mint_gelato_freezer",
+     "color": "Mint",
+     "name": "Mint Gelato Freezer"
+    },
+    {
+     "id": "set_lilac_gelato_freezer",
+     "color": "Lilac",
+     "name": "Lilac Gelato Freezer"
+    },
+    {
+     "id": "set_butter_gelato_freezer",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Gelato Freezer"
+    },
+    {
+     "id": "set_red_gelato_freezer",
+     "color": "Red Gingham",
+     "name": "Red Gingham Gelato Freezer"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_red_gelato_freezer.json",
+    "java_model": "models/item/furniture/set_red_gelato_freezer.json",
+    "java_texture": "textures/block/furniture/set_red_gelato_freezer.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_red_gelato_freezer.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_red_gelato_freezer.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_red_gelato_freezer.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "freeze",
+    "how": {
+     "id": "Masukkan bahan, lalu sneak + klik kanan dengan tangan kosong. Tunggu ±15 detik, ambil pakai tangan kosong.",
+     "en": "Put the ingredients in, then sneak + right-click with an empty hand. Wait ±15 s, take it out with an empty hand."
+    },
+    "works": "Jadi es krim, sorbet, bingsu, atau tiramisu. Juga bisa jadi etalase es krim.",
+    "slots": 6
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "tiered_stand",
+   "name": {
+    "id": "Sakura Pink Tiered Stand",
+    "en": "Sakura Pink Tiered Stand"
+   },
+   "category": {
+    "key": "set_pink",
+    "id": "Set Sakura Pink",
+    "en": "Sakura Pink Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "tiered_stand",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "tiered_stand",
+     "color": "default",
+     "name": "Sakura Pink Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/tiered_stand.json",
+    "java_model": "models/item/furniture/tiered_stand.json",
+    "java_texture": "textures/block/furniture/tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_sky_tiered_stand",
+   "name": {
+    "id": "Sky Blue Tiered Stand",
+    "en": "Sky Blue"
+   },
+   "category": {
+    "key": "set_sky",
+    "id": "Set Sky Blue",
+    "en": "Sky Blue Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "set_tiered_stand",
+   "color": "Sky Blue",
+   "color_variants": [
+    {
+     "id": "set_sky_tiered_stand",
+     "color": "Sky Blue",
+     "name": "Sky Blue Tiered Stand"
+    },
+    {
+     "id": "set_mint_tiered_stand",
+     "color": "Mint",
+     "name": "Mint Tiered Stand"
+    },
+    {
+     "id": "set_lilac_tiered_stand",
+     "color": "Lilac",
+     "name": "Lilac Tiered Stand"
+    },
+    {
+     "id": "set_butter_tiered_stand",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Tiered Stand"
+    },
+    {
+     "id": "set_red_tiered_stand",
+     "color": "Red Gingham",
+     "name": "Red Gingham Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_sky_tiered_stand.json",
+    "java_model": "models/item/furniture/set_sky_tiered_stand.json",
+    "java_texture": "textures/block/furniture/set_sky_tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_sky_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_sky_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_sky_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_mint_tiered_stand",
+   "name": {
+    "id": "Mint Tiered Stand",
+    "en": "Mint"
+   },
+   "category": {
+    "key": "set_mint",
+    "id": "Set Mint",
+    "en": "Mint Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "set_tiered_stand",
+   "color": "Mint",
+   "color_variants": [
+    {
+     "id": "set_sky_tiered_stand",
+     "color": "Sky Blue",
+     "name": "Sky Blue Tiered Stand"
+    },
+    {
+     "id": "set_mint_tiered_stand",
+     "color": "Mint",
+     "name": "Mint Tiered Stand"
+    },
+    {
+     "id": "set_lilac_tiered_stand",
+     "color": "Lilac",
+     "name": "Lilac Tiered Stand"
+    },
+    {
+     "id": "set_butter_tiered_stand",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Tiered Stand"
+    },
+    {
+     "id": "set_red_tiered_stand",
+     "color": "Red Gingham",
+     "name": "Red Gingham Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_mint_tiered_stand.json",
+    "java_model": "models/item/furniture/set_mint_tiered_stand.json",
+    "java_texture": "textures/block/furniture/set_mint_tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_mint_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_mint_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_mint_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_lilac_tiered_stand",
+   "name": {
+    "id": "Lilac Tiered Stand",
+    "en": "Lilac"
+   },
+   "category": {
+    "key": "set_lilac",
+    "id": "Set Lilac",
+    "en": "Lilac Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "set_tiered_stand",
+   "color": "Lilac",
+   "color_variants": [
+    {
+     "id": "set_sky_tiered_stand",
+     "color": "Sky Blue",
+     "name": "Sky Blue Tiered Stand"
+    },
+    {
+     "id": "set_mint_tiered_stand",
+     "color": "Mint",
+     "name": "Mint Tiered Stand"
+    },
+    {
+     "id": "set_lilac_tiered_stand",
+     "color": "Lilac",
+     "name": "Lilac Tiered Stand"
+    },
+    {
+     "id": "set_butter_tiered_stand",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Tiered Stand"
+    },
+    {
+     "id": "set_red_tiered_stand",
+     "color": "Red Gingham",
+     "name": "Red Gingham Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_lilac_tiered_stand.json",
+    "java_model": "models/item/furniture/set_lilac_tiered_stand.json",
+    "java_texture": "textures/block/furniture/set_lilac_tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_lilac_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_lilac_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_lilac_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_butter_tiered_stand",
+   "name": {
+    "id": "Butter Yellow Tiered Stand",
+    "en": "Butter Yellow"
+   },
+   "category": {
+    "key": "set_butter",
+    "id": "Set Butter Yellow",
+    "en": "Butter Yellow Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "set_tiered_stand",
+   "color": "Butter Yellow",
+   "color_variants": [
+    {
+     "id": "set_sky_tiered_stand",
+     "color": "Sky Blue",
+     "name": "Sky Blue Tiered Stand"
+    },
+    {
+     "id": "set_mint_tiered_stand",
+     "color": "Mint",
+     "name": "Mint Tiered Stand"
+    },
+    {
+     "id": "set_lilac_tiered_stand",
+     "color": "Lilac",
+     "name": "Lilac Tiered Stand"
+    },
+    {
+     "id": "set_butter_tiered_stand",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Tiered Stand"
+    },
+    {
+     "id": "set_red_tiered_stand",
+     "color": "Red Gingham",
+     "name": "Red Gingham Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_butter_tiered_stand.json",
+    "java_model": "models/item/furniture/set_butter_tiered_stand.json",
+    "java_texture": "textures/block/furniture/set_butter_tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_butter_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_butter_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_butter_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_red_tiered_stand",
+   "name": {
+    "id": "Red Gingham Tiered Stand",
+    "en": "Red Gingham"
+   },
+   "category": {
+    "key": "set_red",
+    "id": "Set Red Gingham",
+    "en": "Red Gingham Set"
+   },
+   "stars": 2,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": false,
+   "season": null,
+   "description": "A three-tier stand to show cakes, cupcakes or drinks: 3 spots",
+   "family": "set_tiered_stand",
+   "color": "Red Gingham",
+   "color_variants": [
+    {
+     "id": "set_sky_tiered_stand",
+     "color": "Sky Blue",
+     "name": "Sky Blue Tiered Stand"
+    },
+    {
+     "id": "set_mint_tiered_stand",
+     "color": "Mint",
+     "name": "Mint Tiered Stand"
+    },
+    {
+     "id": "set_lilac_tiered_stand",
+     "color": "Lilac",
+     "name": "Lilac Tiered Stand"
+    },
+    {
+     "id": "set_butter_tiered_stand",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Tiered Stand"
+    },
+    {
+     "id": "set_red_tiered_stand",
+     "color": "Red Gingham",
+     "name": "Red Gingham Tiered Stand"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_red_tiered_stand.json",
+    "java_model": "models/item/furniture/set_red_tiered_stand.json",
+    "java_texture": "textures/block/furniture/set_red_tiered_stand.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_red_tiered_stand.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_red_tiered_stand.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_red_tiered_stand.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 3 barang.",
+    "slots": 3
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "drink_cooler",
+   "name": {
+    "id": "Mint Drink Cooler",
+    "en": "Mint Drink Cooler"
+   },
+   "category": {
+    "key": "set_mint",
+    "id": "Set Mint",
+    "en": "Mint Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "drink_cooler",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "drink_cooler",
+     "color": "default",
+     "name": "Mint Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/drink_cooler.json",
+    "java_model": "models/item/furniture/drink_cooler.json",
+    "java_texture": "textures/block/furniture/drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_sky_drink_cooler",
+   "name": {
+    "id": "Sky Blue Drink Cooler",
+    "en": "Sky Blue"
+   },
+   "category": {
+    "key": "set_sky",
+    "id": "Set Sky Blue",
+    "en": "Sky Blue Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "set_drink_cooler",
+   "color": "Sky Blue",
+   "color_variants": [
+    {
+     "id": "set_sky_drink_cooler",
+     "color": "Sky Blue",
+     "name": "Sky Blue Drink Cooler"
+    },
+    {
+     "id": "set_pink_drink_cooler",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Drink Cooler"
+    },
+    {
+     "id": "set_lilac_drink_cooler",
+     "color": "Lilac",
+     "name": "Lilac Drink Cooler"
+    },
+    {
+     "id": "set_butter_drink_cooler",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Drink Cooler"
+    },
+    {
+     "id": "set_red_drink_cooler",
+     "color": "Red Gingham",
+     "name": "Red Gingham Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_sky_drink_cooler.json",
+    "java_model": "models/item/furniture/set_sky_drink_cooler.json",
+    "java_texture": "textures/block/furniture/set_sky_drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_sky_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_sky_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_sky_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_pink_drink_cooler",
+   "name": {
+    "id": "Sakura Pink Drink Cooler",
+    "en": "Sakura Pink"
+   },
+   "category": {
+    "key": "set_pink",
+    "id": "Set Sakura Pink",
+    "en": "Sakura Pink Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "set_drink_cooler",
+   "color": "Sakura Pink",
+   "color_variants": [
+    {
+     "id": "set_sky_drink_cooler",
+     "color": "Sky Blue",
+     "name": "Sky Blue Drink Cooler"
+    },
+    {
+     "id": "set_pink_drink_cooler",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Drink Cooler"
+    },
+    {
+     "id": "set_lilac_drink_cooler",
+     "color": "Lilac",
+     "name": "Lilac Drink Cooler"
+    },
+    {
+     "id": "set_butter_drink_cooler",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Drink Cooler"
+    },
+    {
+     "id": "set_red_drink_cooler",
+     "color": "Red Gingham",
+     "name": "Red Gingham Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_pink_drink_cooler.json",
+    "java_model": "models/item/furniture/set_pink_drink_cooler.json",
+    "java_texture": "textures/block/furniture/set_pink_drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_pink_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_pink_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_pink_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_lilac_drink_cooler",
+   "name": {
+    "id": "Lilac Drink Cooler",
+    "en": "Lilac"
+   },
+   "category": {
+    "key": "set_lilac",
+    "id": "Set Lilac",
+    "en": "Lilac Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "set_drink_cooler",
+   "color": "Lilac",
+   "color_variants": [
+    {
+     "id": "set_sky_drink_cooler",
+     "color": "Sky Blue",
+     "name": "Sky Blue Drink Cooler"
+    },
+    {
+     "id": "set_pink_drink_cooler",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Drink Cooler"
+    },
+    {
+     "id": "set_lilac_drink_cooler",
+     "color": "Lilac",
+     "name": "Lilac Drink Cooler"
+    },
+    {
+     "id": "set_butter_drink_cooler",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Drink Cooler"
+    },
+    {
+     "id": "set_red_drink_cooler",
+     "color": "Red Gingham",
+     "name": "Red Gingham Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_lilac_drink_cooler.json",
+    "java_model": "models/item/furniture/set_lilac_drink_cooler.json",
+    "java_texture": "textures/block/furniture/set_lilac_drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_lilac_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_lilac_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_lilac_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_butter_drink_cooler",
+   "name": {
+    "id": "Butter Yellow Drink Cooler",
+    "en": "Butter Yellow"
+   },
+   "category": {
+    "key": "set_butter",
+    "id": "Set Butter Yellow",
+    "en": "Butter Yellow Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "set_drink_cooler",
+   "color": "Butter Yellow",
+   "color_variants": [
+    {
+     "id": "set_sky_drink_cooler",
+     "color": "Sky Blue",
+     "name": "Sky Blue Drink Cooler"
+    },
+    {
+     "id": "set_pink_drink_cooler",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Drink Cooler"
+    },
+    {
+     "id": "set_lilac_drink_cooler",
+     "color": "Lilac",
+     "name": "Lilac Drink Cooler"
+    },
+    {
+     "id": "set_butter_drink_cooler",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Drink Cooler"
+    },
+    {
+     "id": "set_red_drink_cooler",
+     "color": "Red Gingham",
+     "name": "Red Gingham Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_butter_drink_cooler.json",
+    "java_model": "models/item/furniture/set_butter_drink_cooler.json",
+    "java_texture": "textures/block/furniture/set_butter_drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_butter_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_butter_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_butter_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_red_drink_cooler",
+   "name": {
+    "id": "Red Gingham Drink Cooler",
+    "en": "Red Gingham"
+   },
+   "category": {
+    "key": "set_red",
+    "id": "Set Red Gingham",
+    "en": "Red Gingham Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 2,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "A glass-door cooler to show drinks for sale: 9 spots on three shelves",
+   "family": "set_drink_cooler",
+   "color": "Red Gingham",
+   "color_variants": [
+    {
+     "id": "set_sky_drink_cooler",
+     "color": "Sky Blue",
+     "name": "Sky Blue Drink Cooler"
+    },
+    {
+     "id": "set_pink_drink_cooler",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Drink Cooler"
+    },
+    {
+     "id": "set_lilac_drink_cooler",
+     "color": "Lilac",
+     "name": "Lilac Drink Cooler"
+    },
+    {
+     "id": "set_butter_drink_cooler",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Drink Cooler"
+    },
+    {
+     "id": "set_red_drink_cooler",
+     "color": "Red Gingham",
+     "name": "Red Gingham Drink Cooler"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_red_drink_cooler.json",
+    "java_model": "models/item/furniture/set_red_drink_cooler.json",
+    "java_texture": "textures/block/furniture/set_red_drink_cooler.png",
+    "java_parts": [],
+    "bedrock_geometry": "models/entity/furniture_set_red_drink_cooler.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_red_drink_cooler.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_red_drink_cooler.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "deco",
+    "how": {
+     "id": "Klik kanan pakai barang untuk menaruhnya, tangan kosong untuk mengambil.",
+     "en": "Right-click with an item to place it, empty hand to take it back."
+    },
+    "works": "Bisa memajang 9 barang.",
+    "slots": 9
+   },
+   "animations": [],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "kitchen_cabinet",
+   "name": {
+    "id": "Mint Base Cabinet",
+    "en": "Mint Base Cabinet"
+   },
+   "category": {
+    "key": "set_mint",
+    "id": "Set Mint",
+    "en": "Mint Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "kitchen_cabinet",
+   "color": "default",
+   "color_variants": [
+    {
+     "id": "kitchen_cabinet",
+     "color": "default",
+     "name": "Mint Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/kitchen_cabinet.json",
+    "java_model": "models/item/furniture/kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_sky_kitchen_cabinet",
+   "name": {
+    "id": "Sky Blue Base Cabinet",
+    "en": "Sky Blue"
+   },
+   "category": {
+    "key": "set_sky",
+    "id": "Set Sky Blue",
+    "en": "Sky Blue Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "set_kitchen_cabinet",
+   "color": "Sky Blue",
+   "color_variants": [
+    {
+     "id": "set_sky_kitchen_cabinet",
+     "color": "Sky Blue",
+     "name": "Sky Blue Base Cabinet"
+    },
+    {
+     "id": "set_pink_kitchen_cabinet",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Base Cabinet"
+    },
+    {
+     "id": "set_lilac_kitchen_cabinet",
+     "color": "Lilac",
+     "name": "Lilac Base Cabinet"
+    },
+    {
+     "id": "set_butter_kitchen_cabinet",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Base Cabinet"
+    },
+    {
+     "id": "set_red_kitchen_cabinet",
+     "color": "Red Gingham",
+     "name": "Red Gingham Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_sky_kitchen_cabinet.json",
+    "java_model": "models/item/furniture/set_sky_kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/set_sky_kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_sky_kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/set_sky_kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_sky_kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/set_sky_kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_set_sky_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_sky_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_sky_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_pink_kitchen_cabinet",
+   "name": {
+    "id": "Sakura Pink Base Cabinet",
+    "en": "Sakura Pink"
+   },
+   "category": {
+    "key": "set_pink",
+    "id": "Set Sakura Pink",
+    "en": "Sakura Pink Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "set_kitchen_cabinet",
+   "color": "Sakura Pink",
+   "color_variants": [
+    {
+     "id": "set_sky_kitchen_cabinet",
+     "color": "Sky Blue",
+     "name": "Sky Blue Base Cabinet"
+    },
+    {
+     "id": "set_pink_kitchen_cabinet",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Base Cabinet"
+    },
+    {
+     "id": "set_lilac_kitchen_cabinet",
+     "color": "Lilac",
+     "name": "Lilac Base Cabinet"
+    },
+    {
+     "id": "set_butter_kitchen_cabinet",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Base Cabinet"
+    },
+    {
+     "id": "set_red_kitchen_cabinet",
+     "color": "Red Gingham",
+     "name": "Red Gingham Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_pink_kitchen_cabinet.json",
+    "java_model": "models/item/furniture/set_pink_kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/set_pink_kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_pink_kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/set_pink_kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_pink_kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/set_pink_kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_set_pink_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_pink_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_pink_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_lilac_kitchen_cabinet",
+   "name": {
+    "id": "Lilac Base Cabinet",
+    "en": "Lilac"
+   },
+   "category": {
+    "key": "set_lilac",
+    "id": "Set Lilac",
+    "en": "Lilac Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "set_kitchen_cabinet",
+   "color": "Lilac",
+   "color_variants": [
+    {
+     "id": "set_sky_kitchen_cabinet",
+     "color": "Sky Blue",
+     "name": "Sky Blue Base Cabinet"
+    },
+    {
+     "id": "set_pink_kitchen_cabinet",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Base Cabinet"
+    },
+    {
+     "id": "set_lilac_kitchen_cabinet",
+     "color": "Lilac",
+     "name": "Lilac Base Cabinet"
+    },
+    {
+     "id": "set_butter_kitchen_cabinet",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Base Cabinet"
+    },
+    {
+     "id": "set_red_kitchen_cabinet",
+     "color": "Red Gingham",
+     "name": "Red Gingham Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_lilac_kitchen_cabinet.json",
+    "java_model": "models/item/furniture/set_lilac_kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/set_lilac_kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_lilac_kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/set_lilac_kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_lilac_kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/set_lilac_kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_set_lilac_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_lilac_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_lilac_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_butter_kitchen_cabinet",
+   "name": {
+    "id": "Butter Yellow Base Cabinet",
+    "en": "Butter Yellow"
+   },
+   "category": {
+    "key": "set_butter",
+    "id": "Set Butter Yellow",
+    "en": "Butter Yellow Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "set_kitchen_cabinet",
+   "color": "Butter Yellow",
+   "color_variants": [
+    {
+     "id": "set_sky_kitchen_cabinet",
+     "color": "Sky Blue",
+     "name": "Sky Blue Base Cabinet"
+    },
+    {
+     "id": "set_pink_kitchen_cabinet",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Base Cabinet"
+    },
+    {
+     "id": "set_lilac_kitchen_cabinet",
+     "color": "Lilac",
+     "name": "Lilac Base Cabinet"
+    },
+    {
+     "id": "set_butter_kitchen_cabinet",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Base Cabinet"
+    },
+    {
+     "id": "set_red_kitchen_cabinet",
+     "color": "Red Gingham",
+     "name": "Red Gingham Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_butter_kitchen_cabinet.json",
+    "java_model": "models/item/furniture/set_butter_kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/set_butter_kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_butter_kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/set_butter_kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_butter_kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/set_butter_kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_set_butter_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_butter_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_butter_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
+  },
+  {
+   "id": "set_red_kitchen_cabinet",
+   "name": {
+    "id": "Red Gingham Base Cabinet",
+    "en": "Red Gingham"
+   },
+   "category": {
+    "key": "set_red",
+    "id": "Set Red Gingham",
+    "en": "Red Gingham Set"
+   },
+   "stars": 3,
+   "size": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "placement": "floor",
+   "solid": true,
+   "season": null,
+   "description": "Kitchen counter: 2 spots on top, right-click the doors to open a 27-slot storage like a chest",
+   "family": "set_kitchen_cabinet",
+   "color": "Red Gingham",
+   "color_variants": [
+    {
+     "id": "set_sky_kitchen_cabinet",
+     "color": "Sky Blue",
+     "name": "Sky Blue Base Cabinet"
+    },
+    {
+     "id": "set_pink_kitchen_cabinet",
+     "color": "Sakura Pink",
+     "name": "Sakura Pink Base Cabinet"
+    },
+    {
+     "id": "set_lilac_kitchen_cabinet",
+     "color": "Lilac",
+     "name": "Lilac Base Cabinet"
+    },
+    {
+     "id": "set_butter_kitchen_cabinet",
+     "color": "Butter Yellow",
+     "name": "Butter Yellow Base Cabinet"
+    },
+    {
+     "id": "set_red_kitchen_cabinet",
+     "color": "Red Gingham",
+     "name": "Red Gingham Base Cabinet"
+    }
+   ],
+   "assets": {
+    "java_item": "items/furniture/set_red_kitchen_cabinet.json",
+    "java_model": "models/item/furniture/set_red_kitchen_cabinet.json",
+    "java_texture": "textures/block/furniture/set_red_kitchen_cabinet.png",
+    "java_parts": [
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_red_kitchen_cabinet_p0.json",
+      "texture": "textures/block/furniture/set_red_kitchen_cabinet_p0.png"
+     },
+     {
+      "anim": "door",
+      "model": "models/item/furniture/set_red_kitchen_cabinet_p1.json",
+      "texture": "textures/block/furniture/set_red_kitchen_cabinet_p1.png"
+     }
+    ],
+    "bedrock_geometry": "models/entity/furniture_set_red_kitchen_cabinet.geo.json",
+    "bedrock_texture": "textures/<mod>/furniture_set_red_kitchen_cabinet.png",
+    "bedrock_icon": "textures/<mod>/furniture_icon_set_red_kitchen_cabinet.png"
+   },
+   "interactive": true,
+   "interaction": {
+    "type": "cabinet",
+    "how": {
+     "id": "Klik kanan pintunya untuk membuka penyimpanan, klik kanan bagian atas untuk menaruh barang.",
+     "en": "Right-click the doors to open the storage, right-click the top to put things on it."
+    },
+    "works": "Penyimpanan 27 slot seperti chest (isinya aman saat server restart, jatuh ke tanah kalau kabinet diambil). Atasnya muat 2 barang seperti meja; nyambung dengan wastafel dan kompor set.",
+    "slots": 2
+   },
+   "animations": [
+    "pintu terbuka / tertutup",
+    "pintu terbuka / tertutup"
+   ],
+   "get": "Gacha furnitur (Astral)"
   }
  ],
  "house_blocks": {
