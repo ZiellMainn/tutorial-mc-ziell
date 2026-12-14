@@ -26,6 +26,13 @@ tugas mod dijelaskan di [`STARFALL.md`](STARFALL.md).
 **Leaderboard** di `topup.html#leaderboard`: total top up per nama Minecraft dari pesanan yang
 sudah dikonfirmasi, per bulan WIB (aksi `leaderboard` di edge function `topup`).
 
+**Kirim manual (server down)** di `admin/`: tiap order yang belum selesai punya dua jalan.
+"Acc & kirim otomatis" = alur biasa (`topup kirim` ke server lewat panel). Centang
+"Udah dikirim manual lewat command Minecraft" → isi nama staff (+ catatan opsional) → "Tandai selesai":
+order jadi `sent` **tanpa** command ke server (aksi `fulfill_manual`), dengan kolom
+`fulfilled_manually`, `fulfilled_by`, `fulfilled_at` (migration `004_manual_fulfill.sql`).
+Order Starfall tetap dicatat hak hariannya; kalau server mati, tekan Sinkron Starfall setelah nyala.
+
 **Deploy edge function `topup`**: fungsi di Supabase cuma stub yang meng-import
 `supabase/functions/topup/index.ts` dari repo ini di commit tertentu. Ganti commit di stub lalu deploy ulang.
 

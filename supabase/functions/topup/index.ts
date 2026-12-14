@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------------------
 // Aksi publik  : create, upload_url, submit, status, players, lookup,
 //                chat_start, chat_send, chat_poll, leaderboard
-// Aksi admin   : login, list, approve, reject, vapid, push_sub, push_test,
+// Aksi admin   : login, list, approve, fulfill_manual, reject, vapid, push_sub, push_test,
 //                chat_list, chat_get, chat_reply, chat_close,
 //                starfall_list, starfall_sync
 // Starfall (daily pass 30 hari): lihat STARFALL.md di root repo.
@@ -485,6 +485,41 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       }
       await save({ status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: res });
       return { ok: true, pass_code, units: units.length, starfall };
+    }
+    case "fulfill_manual": {
+      // staff udah kirim sendiri lewat command Minecraft: tutup order TANPA kirim command ke server
+      await checkAdmin(b.token);
+      const by = String(b.by || "").trim().slice(0, 40);
+      if (!by) throw new Fail(400, "need_name");
+      const { data: o } = await db.from("orders").select("*").eq("id", b.order).maybeSingle();
+      if (!o) throw new Fail(404, "not_found");
+      if (o.status === "sent") return { ok: true, already: true };
+      if (!["waiting_proof", "pending", "failed"].includes(o.status)) throw new Fail(409, "closed");
+      const units = unitsOf(o);
+      for (const u of units) u.sent = true;
+      const note = String(b.note || "").trim().slice(0, 200);
+      let res = `Dikirim manual lewat command Minecraft oleh ${by}` + (note ? `: ${note}` : "");
+      let starfall: Record<string, unknown> | null = null;
+      if (units.some((u) => u.sf === "first")) {
+        // hak harian Starfall tetap dicatat; file di server ditulis kalau server lagi nyala
+        try {
+          const added = await grantStarfall(o, units);
+          const w = await writeStarfallFile();
+          starfall = { passes: added, file: w.ok };
+          if (!w.ok) res += " · file starfall.json belum ditulis; tekan Sinkron Starfall pas server nyala";
+        } catch (e) {
+          console.error("starfall", e);
+          starfall = { passes: [], file: false };
+          res += " · hak Starfall GAGAL dicatat; tekan Sinkron Starfall";
+        }
+      }
+      const now = new Date().toISOString();
+      const { data: upd } = await db.from("orders").update({
+        units: o.units ? units : null, status: "sent", decided_at: now, panel_result: res,
+        fulfilled_manually: true, fulfilled_by: by, fulfilled_at: now,
+      }).eq("id", o.id).in("status", ["waiting_proof", "pending", "failed"]).select("id");
+      if (!upd?.length) return { ok: true, already: true };
+      return { ok: true, starfall };
     }
     case "reject": {
       await checkAdmin(b.token);

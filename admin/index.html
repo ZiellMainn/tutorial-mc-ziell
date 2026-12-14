@@ -66,6 +66,11 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 30px);max-width:640px;
 .acts .btn{flex:1}
 .res{font-size:14px;margin-top:8px;border-radius:12px;padding:9px 11px;background:var(--sand);word-break:break-word}
 .res code{font-size:16px;font-weight:700}
+.man{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;color:var(--ink2)}
+.man input{width:18px;height:18px}
+.manf{display:grid;gap:6px;margin-top:8px}
+.manf[hidden]{display:none}
+.manf input{font:inherit;font-size:15px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line)}
 .cmd{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);margin-top:6px;word-break:break-all}
 .empty{text-align:center;color:var(--ink2);padding:50px 10px}
 .empty b{display:block;font:400 30px/1.2 var(--pixel);color:var(--ink);margin-bottom:6px}
@@ -135,6 +140,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  var staffName = localStorage.getItem("evStaffName") || "";
   var token = localStorage.getItem("evAdminToken") || "", filter = "open", orders = [], panelOk = true, menuOpen = false;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var standalone = window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
@@ -158,7 +164,9 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     too_many: "Kebanyakan percobaan. Tunggu 15 menit.",
     wrong: "Password salah.",
     admin_pass_missing: "Password admin belum diatur di Supabase (ADMIN_PASS).",
-    starfall_file: "Hak Starfall tercatat, tapi file starfall.json gagal ditulis ke server. Coba lagi nanti."
+    starfall_file: "Hak Starfall tercatat, tapi file starfall.json gagal ditulis ke server. Coba lagi nanti.",
+    need_name: "Isi nama staff dulu.",
+    closed: "Order ini udah ditutup."
   };
   function msg(e){ return ERR[e.message] || ("Gagal: " + e.message); }
 
@@ -229,10 +237,15 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     h += o.proof ? '<img class="proof" loading="lazy" src="' + esc(o.proof) + '" data-full="' + esc(o.proof) + '" alt="Bukti bayar">' : '<div class="noproof">Belum ada bukti bayar</div>';
     if (o.status === "pending" || o.status === "failed" || o.status === "waiting_proof") {
       h += '<div class="acts"><button class="btn no" data-rej="' + esc(o.id) + '">Tolak</button>' +
-        '<button class="btn go" data-acc="' + esc(o.id) + '">' + (o.status === "failed" ? "Coba lagi" : "Acc & kirim") + '</button></div>';
+        '<button class="btn go" data-acc="' + esc(o.id) + '">' + (o.status === "failed" ? "Coba lagi" : "Acc & kirim otomatis") + '</button></div>' +
+        '<label class="man"><input type="checkbox" data-man="' + esc(o.id) + '"> Udah dikirim manual lewat command Minecraft</label>' +
+        '<div class="manf" hidden><input class="manby" maxlength="40" placeholder="Nama staff" value="' + esc(staffName) + '">' +
+        '<input class="mannote" maxlength="200" placeholder="Catatan (opsional, mis. command yang dipakai)">' +
+        '<button class="btn sm" data-mand="' + esc(o.id) + '">Tandai selesai (tanpa kirim ke server)</button></div>';
     }
     if (o.status === "failed" && o.panel_result) h += '<div class="res">Terakhir: ' + esc(o.panel_result) + '</div>';
-    if (o.status === "sent") h += '<div class="res">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
+    if (o.status === "sent" && o.fulfilled_manually) h += '<div class="res">✓ Dikirim manual oleh <b>' + esc(o.fulfilled_by) + '</b> · ' + esc(ago(o.fulfilled_at)) + (o.panel_result ? '<br>' + esc(o.panel_result) : '') + '</div>';
+    else if (o.status === "sent") h += '<div class="res">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
     if (o.status === "rejected" && o.note) h += '<div class="res">Catatan: ' + esc(o.note) + '</div>';
     var us = o.units || [{ sub: o.id, mod: o.product }];
     h += '<div class="cmd">' + us.map(function(u){ return (u.sent ? "✓ " : "") + 'topup kirim ' + esc(o.nick) + ' ' + esc(u.mod) + ' ' + esc(u.sub); }).join("<br>") + '</div></article>';
@@ -328,11 +341,24 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     var cr = t.closest && t.closest("[data-chat]");
     if (cr) return openChat(cr.dataset.chat);
     if (t.dataset.full) { $("vImg").src = t.dataset.full; $("viewer").hidden = false; return; }
+    if (t.dataset.man) { t.closest(".card").querySelector(".manf").hidden = !t.checked; return; }
+    if (t.dataset.mand) {
+      var mc = t.closest(".card"), by = mc.querySelector(".manby").value.trim();
+      if (!by) return toast(ERR.need_name);
+      staffName = by; try { localStorage.setItem("evStaffName", by); } catch (_) {}
+      t.disabled = true; t.textContent = "Menyimpan…";
+      call("fulfill_manual", { order: t.dataset.mand, by: by, note: mc.querySelector(".mannote").value }).then(function(j){
+        toast(j.already ? "Order ini udah selesai sebelumnya" : "Ditandai selesai (manual) ✓" +
+          (j.starfall && j.starfall.file === false ? " · Starfall: buka tab Starfall lalu Sinkron pas server nyala" : ""));
+        load(true);
+      }).catch(function(e){ toast(msg(e)); t.disabled = false; t.textContent = "Tandai selesai (tanpa kirim ke server)"; });
+      return;
+    }
     var acc = t.dataset.acc, rej = t.dataset.rej;
     if (acc) {
       if (!t.classList.contains("sure")) {
         t.classList.add("sure"); t.textContent = "Yakin? Tap lagi";
-        setTimeout(function(){ if (t.isConnected && !t.disabled) { t.classList.remove("sure"); t.textContent = "Acc & kirim"; } }, 4000);
+        setTimeout(function(){ if (t.isConnected && !t.disabled) { t.classList.remove("sure"); t.textContent = "Acc & kirim otomatis"; } }, 4000);
         return;
       }
       t.disabled = true; t.textContent = "Mengirim ke server…";
@@ -376,7 +402,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(true); });
-  setInterval(function(){ if (!document.hidden) load(true); }, 30000);
+  setInterval(function(){ if (!document.hidden && !document.querySelector(".manf:not([hidden])")) load(true); }, 30000);
   function goChat(id){
     filter = "chat";
     [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x.dataset.f === "chat"); });
