@@ -9,8 +9,8 @@
 // Secrets (isi di dashboard Supabase → Edge Functions → Secrets):
 //   ADMIN_PASS   password halaman admin
 //   PANEL_KEY    API key client Pterodactyl (ptlc_...)
-//   PANEL_URL    opsional, default https://panel.zknesia.my.id
-//   PANEL_SERVER opsional, default e3df5790
+//   PANEL_URL    opsional, default https://panel.arqonara.com
+//   PANEL_SERVER opsional, default 6a929837
 // SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY otomatis tersedia.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
@@ -85,8 +85,8 @@ async function checkAdmin(token: string | undefined) {
 function panel(path: string, init: RequestInit = {}) {
   const key = Deno.env.get("PANEL_KEY");
   if (!key) throw new Fail(500, "panel_key_missing");
-  const base = (Deno.env.get("PANEL_URL") || "https://panel.zknesia.my.id").replace(/\/$/, "");
-  const sid = Deno.env.get("PANEL_SERVER") || "e3df5790";
+  const base = (Deno.env.get("PANEL_URL") || "https://panel.arqonara.com").replace(/\/$/, "");
+  const sid = Deno.env.get("PANEL_SERVER") || "6a929837";
   return fetch(`${base}/api/client/servers/${sid}${path}`, {
     ...init,
     headers: { "Authorization": `Bearer ${key}`, "Accept": "application/json", "Content-Type": "application/json", ...(init.headers || {}) },

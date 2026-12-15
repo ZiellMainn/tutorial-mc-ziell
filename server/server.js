@@ -19,8 +19,8 @@ const PORT = +(ENV.PORT || 8787);
 const SITE = (ENV.SITE_URL || "").replace(/\/$/, "");            // https://evanthe.my.id
 const IPAYMU_BASE = ENV.IPAYMU_BASE || (ENV.IPAYMU_SANDBOX === "0" ? "https://my.ipaymu.com" : "https://sandbox.ipaymu.com");
 const VA = ENV.IPAYMU_VA || "", KEY = ENV.IPAYMU_KEY || "";
-const PANEL = (ENV.PANEL_URL || "https://panel.zknesia.my.id").replace(/\/$/, "");
-const PANEL_SERVER = ENV.PANEL_SERVER || "e3df5790";
+const PANEL = (ENV.PANEL_URL || "https://panel.arqonara.com").replace(/\/$/, "");
+const PANEL_SERVER = ENV.PANEL_SERVER || "6a929837";
 const PANEL_KEY = ENV.PANEL_KEY || "";
 const DATA = ENV.DATA_DIR || path.join(__dirname, "data");
 const ORDERS = path.join(DATA, "orders.json");
