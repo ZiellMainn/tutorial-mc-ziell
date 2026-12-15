@@ -27,8 +27,8 @@
   {
    "id": "sofa_pink",
    "name": {
-    "id": "Marshmallow Pink Sofa",
-    "en": "Marshmallow Pink Sofa"
+    "id": "Marshmallow Sofa",
+    "en": "Marshmallow Sofa"
    },
    "category": {
     "key": "classic_big",
@@ -51,7 +51,7 @@
     {
      "id": "sofa_pink",
      "color": "default",
-     "name": "Marshmallow Pink Sofa"
+     "name": "Marshmallow Sofa"
     }
    ],
    "assets": {
@@ -79,8 +79,8 @@
   {
    "id": "bed_lilac",
    "name": {
-    "id": "Lilac Cloud Bed",
-    "en": "Lilac Cloud Bed"
+    "id": "Cream Cloud Bed",
+    "en": "Cream Cloud Bed"
    },
    "category": {
     "key": "classic_big",
@@ -103,7 +103,7 @@
     {
      "id": "bed_lilac",
      "color": "default",
-     "name": "Lilac Cloud Bed"
+     "name": "Cream Cloud Bed"
     }
    ],
    "assets": {
@@ -131,8 +131,8 @@
   {
    "id": "kitchen_sink",
    "name": {
-    "id": "Mint Sink Counter",
-    "en": "Mint Sink Counter"
+    "id": "Farmhouse Sink Counter",
+    "en": "Farmhouse Sink Counter"
    },
    "category": {
     "key": "classic_big",
@@ -155,7 +155,7 @@
     {
      "id": "kitchen_sink",
      "color": "default",
-     "name": "Mint Sink Counter"
+     "name": "Farmhouse Sink Counter"
     }
    ],
    "assets": {
@@ -183,8 +183,8 @@
   {
    "id": "fridge",
    "name": {
-    "id": "Retro Sky Fridge",
-    "en": "Retro Sky Fridge"
+    "id": "Retro Silver Fridge",
+    "en": "Retro Silver Fridge"
    },
    "category": {
     "key": "classic_big",
@@ -207,7 +207,7 @@
     {
      "id": "fridge",
      "color": "default",
-     "name": "Retro Sky Fridge"
+     "name": "Retro Silver Fridge"
     }
    ],
    "assets": {
