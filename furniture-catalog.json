@@ -6036,14 +6036,14 @@
    },
    "stars": 3,
    "size": {
-    "x": 1,
-    "y": 2,
+    "x": 3,
+    "y": 3,
     "z": 1
    },
    "placement": "floor",
    "solid": false,
    "season": null,
-   "description": "Gerbang taman berbunga, goyang kena angin",
+   "description": "Gapura taman penuh mawar, tengahnya bisa dilewati",
    "family": "garden_arch",
    "color": "default",
    "color_variants": [
@@ -6962,9 +6962,9 @@
    },
    "stars": 3,
    "size": {
-    "x": 1,
-    "y": 1,
-    "z": 1
+    "x": 2,
+    "y": 2,
+    "z": 2
    },
    "placement": "ceiling",
    "solid": false,
@@ -15183,9 +15183,9 @@
    },
    "stars": 3,
    "size": {
-    "x": 1,
-    "y": 1,
-    "z": 1
+    "x": 2,
+    "y": 2,
+    "z": 2
    },
    "placement": "ceiling",
    "solid": false,
