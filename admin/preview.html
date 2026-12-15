@@ -184,7 +184,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
 <div class="viewer" id="viewer" hidden><img id="vImg" alt="Bukti bayar"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="preview-mock.js"></script>
+<script>localStorage.setItem("evAdminToken","preview");</script><script src="preview-mock.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
