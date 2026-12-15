@@ -161,7 +161,7 @@
 <script src="assets/catalog.js?v=1215a"></script>
 <script src="assets/qris.js?v=1212b"></script>
 <script src="assets/vendor/qrcode.js?v=1212b"></script>
-<script src="assets/supa.js?v=1212b"></script>
+<script src="assets/supa.js?v=1216a"></script>
 <script>
 /* =====================================================================
    PENGATURAN TOP UP  (ubah di sini)
@@ -398,7 +398,7 @@ en:{
     if (q.length < 2 || !window.SUPA) { nkHide(); nkHint.className = "nk-hint"; nkHint.textContent = EV.t("nkHelp"); return; }
     nkT = setTimeout(function(){
       var my = ++nkSeq;
-      SUPA.call("players", { q: q }, 6000).then(function(j){
+      SUPA.names(q).then(function(j){
         if (my !== nkSeq) return;
         nkKnown = j.known;
         var names = (j.names || []).filter(function(n){ return n.toLowerCase() !== q.toLowerCase() || n !== q; });

@@ -61,9 +61,10 @@
       <h2 id="cek-h">Cek pakai nama Minecraft</h2>
       <p class="legal-note" style="margin-top:0">Ketik nama Minecraft yang dipakai waktu beli. Muncul pesanan 60 hari terakhir.</p>
       <form id="cekForm" class="cek-form">
-        <input id="cekNick" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: Steve_123" aria-label="Nama Minecraft">
+        <input id="cekNick" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_\.]{3,16}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: Steve_123" aria-label="Nama Minecraft" role="combobox" aria-autocomplete="list" aria-controls="cekList" aria-expanded="false">
         <button class="btn-ev hot" type="submit" id="cekGo">Cek</button>
       </form>
+      <div class="nk"><ul id="cekList" role="listbox" hidden></ul></div>
       <div id="cekOut" aria-live="polite"></div>
     </section>
 
@@ -103,7 +104,7 @@
   <div class="big" aria-hidden="true">evanthe</div>
 </footer>
 
-<script src="assets/supa.js?v=1212b"></script>
+<script src="assets/supa.js?v=1216a"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search), id = q.get("o") || "", claim = q.get("c") || "", tries = 0;
@@ -170,8 +171,30 @@
   /* ---------- cek pakai nama ---------- */
   var mine = {};
   try { JSON.parse(localStorage.getItem("evOrders") || "[]").forEach(function(x){ mine[x.id] = x; }); } catch(e){}
+  /* saran nama, sama seperti di halaman top up */
+  var cekT, cekSeq = 0;
+  function cekHide(){ cekSeq++; clearTimeout(cekT); $("cekList").hidden = true; $("cekNick").setAttribute("aria-expanded", "false"); }
+  $("cekNick").addEventListener("input", function(){
+    cekHide();
+    var q = $("cekNick").value.trim(), my = cekSeq;
+    if (q.length < 2) return;
+    cekT = setTimeout(function(){
+      SUPA.names(q).then(function(j){
+        var names = j.names.filter(function(n){ return n !== q; });
+        if (my !== cekSeq || !names.length) return;
+        $("cekList").innerHTML = names.map(function(n){ return '<li role="option" tabindex="-1" data-n="' + esc(n) + '">' + esc(n) + '</li>'; }).join("");
+        $("cekList").hidden = false; $("cekNick").setAttribute("aria-expanded", "true");
+      }).catch(function(){});
+    }, 250);
+  });
+  $("cekList").addEventListener("mousedown", function(e){ e.preventDefault(); });
+  $("cekList").addEventListener("click", function(e){
+    var li = e.target.closest("li"); if (!li) return;
+    $("cekNick").value = li.dataset.n; cekHide();
+  });
+  $("cekNick").addEventListener("blur", function(){ setTimeout(cekHide, 150); });
   $("cekForm").onsubmit = function(e){
-    e.preventDefault();
+    e.preventDefault(); cekHide();
     var nick = $("cekNick").value.trim(), out = $("cekOut"), go = $("cekGo");
     go.disabled = true; go.textContent = "Mencari…"; out.innerHTML = "";
     SUPA.call("lookup", { nick: nick }, 12000).then(function(j){

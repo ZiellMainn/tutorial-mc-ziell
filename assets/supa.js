@@ -16,6 +16,13 @@ var SUPA = {
         if (!r.ok) { var e = new Error(j.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
         return j; }); });
   },
+  /* saran nama pemain. Nama Bedrock diawali titik (.Nama), jadi dicari juga tanpa perlu ketik titiknya */
+  names: function(q){
+    var ask = function(s){ return SUPA.call("players", { q: s }, 6000); };
+    return Promise.all([ask(q), q.charAt(0) === "." ? null : ask("." + q).catch(function(){ return null; })]).then(function(r){
+      return { names: (r[0].names || []).concat((r[1] && r[1].names) || []).slice(0, 6), known: r[0].known };
+    });
+  },
   /* upload file ke signed URL dari aksi upload_url */
   upload: function(url, file){
     var fd = new FormData(); fd.append("cacheControl", "3600"); fd.append("", file);
