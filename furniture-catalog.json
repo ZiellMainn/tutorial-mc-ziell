@@ -1,6 +1,6 @@
 {
  "server": "Evanthe",
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "total": 348,
  "families": 263,
  "interactive": 245,
@@ -428,7 +428,7 @@
    "placement": "floor",
    "solid": true,
    "season": null,
-   "description": "Pajang 4 kue / barang di dalam kaca",
+   "description": "Pajang 4 kue / barang di atasnya",
    "family": "cake_case",
    "color": "default",
    "color_variants": [
@@ -751,6 +751,11 @@
       "anim": "swing",
       "model": "models/item/furniture/grandfather_clock_p0.json",
       "texture": "textures/block/furniture/grandfather_clock_p0.png"
+     },
+     {
+      "anim": "swing",
+      "model": "models/item/furniture/grandfather_clock_p1.json",
+      "texture": "textures/block/furniture/grandfather_clock_p1.png"
      }
     ],
     "bedrock_geometry": "models/entity/furniture_grandfather_clock.geo.json",
@@ -760,6 +765,7 @@
    "interactive": false,
    "interaction": null,
    "animations": [
+    "bergoyang tertiup angin",
     "bergoyang tertiup angin"
    ],
    "get": "Gacha furnitur (Astral)"
@@ -18077,9 +18083,9 @@
    },
    "stars": 1,
    "size": {
-    "x": 1,
-    "y": 1,
-    "z": 1
+    "x": 2,
+    "y": 2,
+    "z": 2
    },
    "placement": "ceiling",
    "solid": false,
