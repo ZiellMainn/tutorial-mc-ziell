@@ -111,7 +111,7 @@ body.ev{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .addr-chip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:6px 6px 6px 16px;font-size:15px;pointer-events:auto}
-.addr-chip code{font:500 15px ui-monospace,Consolas,monospace;color:var(--bark)}
+.addr-chip code{font:500 clamp(10px,3.3vw,15px) ui-monospace,Consolas,monospace;color:var(--bark)}
 .addr-chip button{font:inherit;font-size:14px;font-variation-settings:"wght" 650;border:0;border-radius:999px;background:var(--sand);
   padding:6px 12px;cursor:pointer;color:var(--ink)}
 .addr-chip button.ok{background:var(--moss);color:#fff}
