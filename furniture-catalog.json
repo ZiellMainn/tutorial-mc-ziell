@@ -18173,7 +18173,7 @@
    "id": "set_sky_espresso_machine",
    "name": {
     "id": "Sky Blue Espresso Machine",
-    "en": "Sky Blue"
+    "en": "Sky Blue Espresso Machine"
    },
    "category": {
     "key": "set_sky",
@@ -18245,7 +18245,7 @@
    "id": "set_pink_espresso_machine",
    "name": {
     "id": "Sakura Pink Espresso Machine",
-    "en": "Sakura Pink"
+    "en": "Sakura Pink Espresso Machine"
    },
    "category": {
     "key": "set_pink",
@@ -18317,7 +18317,7 @@
    "id": "set_lilac_espresso_machine",
    "name": {
     "id": "Lilac Espresso Machine",
-    "en": "Lilac"
+    "en": "Lilac Espresso Machine"
    },
    "category": {
     "key": "set_lilac",
@@ -18389,7 +18389,7 @@
    "id": "set_butter_espresso_machine",
    "name": {
     "id": "Butter Yellow Espresso Machine",
-    "en": "Butter Yellow"
+    "en": "Butter Yellow Espresso Machine"
    },
    "category": {
     "key": "set_butter",
@@ -18461,7 +18461,7 @@
    "id": "set_red_espresso_machine",
    "name": {
     "id": "Red Gingham Espresso Machine",
-    "en": "Red Gingham"
+    "en": "Red Gingham Espresso Machine"
    },
    "category": {
     "key": "set_red",
@@ -18585,7 +18585,7 @@
    "id": "set_sky_gelato_freezer",
    "name": {
     "id": "Sky Blue Gelato Freezer",
-    "en": "Sky Blue"
+    "en": "Sky Blue Gelato Freezer"
    },
    "category": {
     "key": "set_sky",
@@ -18657,7 +18657,7 @@
    "id": "set_mint_gelato_freezer",
    "name": {
     "id": "Mint Gelato Freezer",
-    "en": "Mint"
+    "en": "Mint Gelato Freezer"
    },
    "category": {
     "key": "set_mint",
@@ -18729,7 +18729,7 @@
    "id": "set_lilac_gelato_freezer",
    "name": {
     "id": "Lilac Gelato Freezer",
-    "en": "Lilac"
+    "en": "Lilac Gelato Freezer"
    },
    "category": {
     "key": "set_lilac",
@@ -18801,7 +18801,7 @@
    "id": "set_butter_gelato_freezer",
    "name": {
     "id": "Butter Yellow Gelato Freezer",
-    "en": "Butter Yellow"
+    "en": "Butter Yellow Gelato Freezer"
    },
    "category": {
     "key": "set_butter",
@@ -18873,7 +18873,7 @@
    "id": "set_red_gelato_freezer",
    "name": {
     "id": "Red Gingham Gelato Freezer",
-    "en": "Red Gingham"
+    "en": "Red Gingham Gelato Freezer"
    },
    "category": {
     "key": "set_red",
@@ -18997,7 +18997,7 @@
    "id": "set_sky_tiered_stand",
    "name": {
     "id": "Sky Blue Tiered Stand",
-    "en": "Sky Blue"
+    "en": "Sky Blue Tiered Stand"
    },
    "category": {
     "key": "set_sky",
@@ -19069,7 +19069,7 @@
    "id": "set_mint_tiered_stand",
    "name": {
     "id": "Mint Tiered Stand",
-    "en": "Mint"
+    "en": "Mint Tiered Stand"
    },
    "category": {
     "key": "set_mint",
@@ -19141,7 +19141,7 @@
    "id": "set_lilac_tiered_stand",
    "name": {
     "id": "Lilac Tiered Stand",
-    "en": "Lilac"
+    "en": "Lilac Tiered Stand"
    },
    "category": {
     "key": "set_lilac",
@@ -19213,7 +19213,7 @@
    "id": "set_butter_tiered_stand",
    "name": {
     "id": "Butter Yellow Tiered Stand",
-    "en": "Butter Yellow"
+    "en": "Butter Yellow Tiered Stand"
    },
    "category": {
     "key": "set_butter",
@@ -19285,7 +19285,7 @@
    "id": "set_red_tiered_stand",
    "name": {
     "id": "Red Gingham Tiered Stand",
-    "en": "Red Gingham"
+    "en": "Red Gingham Tiered Stand"
    },
    "category": {
     "key": "set_red",
@@ -19409,7 +19409,7 @@
    "id": "set_sky_drink_cooler",
    "name": {
     "id": "Sky Blue Drink Cooler",
-    "en": "Sky Blue"
+    "en": "Sky Blue Drink Cooler"
    },
    "category": {
     "key": "set_sky",
@@ -19481,7 +19481,7 @@
    "id": "set_pink_drink_cooler",
    "name": {
     "id": "Sakura Pink Drink Cooler",
-    "en": "Sakura Pink"
+    "en": "Sakura Pink Drink Cooler"
    },
    "category": {
     "key": "set_pink",
@@ -19553,7 +19553,7 @@
    "id": "set_lilac_drink_cooler",
    "name": {
     "id": "Lilac Drink Cooler",
-    "en": "Lilac"
+    "en": "Lilac Drink Cooler"
    },
    "category": {
     "key": "set_lilac",
@@ -19625,7 +19625,7 @@
    "id": "set_butter_drink_cooler",
    "name": {
     "id": "Butter Yellow Drink Cooler",
-    "en": "Butter Yellow"
+    "en": "Butter Yellow Drink Cooler"
    },
    "category": {
     "key": "set_butter",
@@ -19697,7 +19697,7 @@
    "id": "set_red_drink_cooler",
    "name": {
     "id": "Red Gingham Drink Cooler",
-    "en": "Red Gingham"
+    "en": "Red Gingham Drink Cooler"
    },
    "category": {
     "key": "set_red",
@@ -19835,7 +19835,7 @@
    "id": "set_sky_kitchen_cabinet",
    "name": {
     "id": "Sky Blue Base Cabinet",
-    "en": "Sky Blue"
+    "en": "Sky Blue Base Cabinet"
    },
    "category": {
     "key": "set_sky",
@@ -19921,7 +19921,7 @@
    "id": "set_pink_kitchen_cabinet",
    "name": {
     "id": "Sakura Pink Base Cabinet",
-    "en": "Sakura Pink"
+    "en": "Sakura Pink Base Cabinet"
    },
    "category": {
     "key": "set_pink",
@@ -20007,7 +20007,7 @@
    "id": "set_lilac_kitchen_cabinet",
    "name": {
     "id": "Lilac Base Cabinet",
-    "en": "Lilac"
+    "en": "Lilac Base Cabinet"
    },
    "category": {
     "key": "set_lilac",
@@ -20093,7 +20093,7 @@
    "id": "set_butter_kitchen_cabinet",
    "name": {
     "id": "Butter Yellow Base Cabinet",
-    "en": "Butter Yellow"
+    "en": "Butter Yellow Base Cabinet"
    },
    "category": {
     "key": "set_butter",
@@ -20179,7 +20179,7 @@
    "id": "set_red_kitchen_cabinet",
    "name": {
     "id": "Red Gingham Base Cabinet",
-    "en": "Red Gingham"
+    "en": "Red Gingham Base Cabinet"
    },
    "category": {
     "key": "set_red",
