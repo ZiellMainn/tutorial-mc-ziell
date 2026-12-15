@@ -7812,8 +7812,8 @@
   {
    "id": "crate_tree",
    "name": {
-    "id": "Little Tree in a Crate",
-    "en": "Little Tree in a Crate"
+    "id": "Little Orange Tree",
+    "en": "Little Orange Tree"
    },
    "category": {
     "key": "flower_shop",
@@ -7836,7 +7836,7 @@
     {
      "id": "crate_tree",
      "color": "default",
-     "name": "Little Tree in a Crate"
+     "name": "Little Orange Tree"
     }
    ],
    "assets": {
@@ -7856,8 +7856,8 @@
   {
    "id": "bath_caddy",
    "name": {
-    "id": "Bathroom Basket Rack",
-    "en": "Bathroom Basket Rack"
+    "id": "Bamboo Bathroom Rack",
+    "en": "Bamboo Bathroom Rack"
    },
    "category": {
     "key": "flower_shop",
@@ -7880,7 +7880,7 @@
     {
      "id": "bath_caddy",
      "color": "default",
-     "name": "Bathroom Basket Rack"
+     "name": "Bamboo Bathroom Rack"
     }
    ],
    "assets": {
@@ -16361,8 +16361,8 @@
   {
    "id": "winter_kitchen_range",
    "name": {
-    "id": "Winter Iron Range",
-    "en": "Winter Iron Range"
+    "id": "Crimson Iron Range",
+    "en": "Crimson Iron Range"
    },
    "category": {
     "key": "winter_kitchen",
@@ -16385,7 +16385,7 @@
     {
      "id": "winter_kitchen_range",
      "color": "default",
-     "name": "Winter Iron Range"
+     "name": "Crimson Iron Range"
     }
    ],
    "assets": {
@@ -16901,8 +16901,8 @@
   {
    "id": "tavern_bar_counter",
    "name": {
-    "id": "Oak Bar Counter",
-    "en": "Oak Bar Counter"
+    "id": "Walnut Bar Counter",
+    "en": "Walnut Bar Counter"
    },
    "category": {
     "key": "tavern_bar",
@@ -16925,7 +16925,7 @@
     {
      "id": "tavern_bar_counter",
      "color": "default",
-     "name": "Oak Bar Counter"
+     "name": "Walnut Bar Counter"
     }
    ],
    "assets": {
@@ -17631,8 +17631,8 @@
   {
    "id": "country_fruit_crate",
    "name": {
-    "id": "Fresh Fruit Crate",
-    "en": "Fresh Fruit Crate"
+    "id": "Harvest Fruit Basket",
+    "en": "Harvest Fruit Basket"
    },
    "category": {
     "key": "country_kitchen",
@@ -17655,7 +17655,7 @@
     {
      "id": "country_fruit_crate",
      "color": "default",
-     "name": "Fresh Fruit Crate"
+     "name": "Harvest Fruit Basket"
     }
    ],
    "assets": {
