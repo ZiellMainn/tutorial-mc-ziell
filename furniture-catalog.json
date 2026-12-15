@@ -3653,8 +3653,8 @@
   {
    "id": "garlic_braid",
    "name": {
-    "id": "Garlic & Chili Braid",
-    "en": "Garlic & Chili Braid"
+    "id": "Hanging Harvest Baskets",
+    "en": "Hanging Harvest Baskets"
    },
    "category": {
     "key": "kitchen",
@@ -3677,7 +3677,7 @@
     {
      "id": "garlic_braid",
      "color": "default",
-     "name": "Garlic & Chili Braid"
+     "name": "Hanging Harvest Baskets"
     }
    ],
    "assets": {
@@ -3749,8 +3749,8 @@
   {
    "id": "towel_hooks",
    "name": {
-    "id": "Gingham Towel Hooks",
-    "en": "Gingham Towel Hooks"
+    "id": "Kitchen Towel Hooks",
+    "en": "Kitchen Towel Hooks"
    },
    "category": {
     "key": "kitchen",
@@ -3773,7 +3773,7 @@
     {
      "id": "towel_hooks",
      "color": "default",
-     "name": "Gingham Towel Hooks"
+     "name": "Kitchen Towel Hooks"
     }
    ],
    "assets": {
@@ -3897,8 +3897,8 @@
   {
    "id": "bread_bin",
    "name": {
-    "id": "Butter Bread Bin",
-    "en": "Butter Bread Bin"
+    "id": "Cream Bread Bin",
+    "en": "Cream Bread Bin"
    },
    "category": {
     "key": "kitchen",
@@ -3921,7 +3921,7 @@
     {
      "id": "bread_bin",
      "color": "default",
-     "name": "Butter Bread Bin"
+     "name": "Cream Bread Bin"
     }
    ],
    "assets": {
@@ -3993,8 +3993,8 @@
   {
    "id": "enamel_kettle",
    "name": {
-    "id": "Mint Enamel Kettle",
-    "en": "Mint Enamel Kettle"
+    "id": "Floral Enamel Kettle",
+    "en": "Floral Enamel Kettle"
    },
    "category": {
     "key": "kitchen",
@@ -4017,7 +4017,7 @@
     {
      "id": "enamel_kettle",
      "color": "default",
-     "name": "Mint Enamel Kettle"
+     "name": "Floral Enamel Kettle"
     }
    ],
    "assets": {
@@ -4166,8 +4166,8 @@
   {
    "id": "star_lamp",
    "name": {
-    "id": "Paper Star Lamp",
-    "en": "Paper Star Lamp"
+    "id": "Rattan Drum Pendant",
+    "en": "Rattan Drum Pendant"
    },
    "category": {
     "key": "living",
@@ -4190,7 +4190,7 @@
     {
      "id": "star_lamp",
      "color": "default",
-     "name": "Paper Star Lamp"
+     "name": "Rattan Drum Pendant"
     }
    ],
    "assets": {
@@ -4366,8 +4366,8 @@
   {
    "id": "sunburst_mirror",
    "name": {
-    "id": "Sunburst Mirror",
-    "en": "Sunburst Mirror"
+    "id": "Arched Brass Mirror",
+    "en": "Arched Brass Mirror"
    },
    "category": {
     "key": "living",
@@ -4390,7 +4390,7 @@
     {
      "id": "sunburst_mirror",
      "color": "default",
-     "name": "Sunburst Mirror"
+     "name": "Arched Brass Mirror"
     }
    ],
    "assets": {
@@ -4610,8 +4610,8 @@
   {
    "id": "clawfoot_tub",
    "name": {
-    "id": "Copper Clawfoot Tub",
-    "en": "Copper Clawfoot Tub"
+    "id": "White Clawfoot Tub",
+    "en": "White Clawfoot Tub"
    },
    "category": {
     "key": "living",
@@ -4634,7 +4634,7 @@
     {
      "id": "clawfoot_tub",
      "color": "default",
-     "name": "Copper Clawfoot Tub"
+     "name": "White Clawfoot Tub"
     }
    ],
    "assets": {
@@ -5150,8 +5150,8 @@
   {
    "id": "wooden_stool",
    "name": {
-    "id": "Little Wooden Stool",
-    "en": "Little Wooden Stool"
+    "id": "Rose Step Stool",
+    "en": "Rose Step Stool"
    },
    "category": {
     "key": "living",
@@ -5174,7 +5174,7 @@
     {
      "id": "wooden_stool",
      "color": "default",
-     "name": "Little Wooden Stool"
+     "name": "Rose Step Stool"
     }
    ],
    "assets": {
@@ -5202,8 +5202,8 @@
   {
    "id": "teflon_pan",
    "name": {
-    "id": "Mint Frying Pan",
-    "en": "Mint Frying Pan"
+    "id": "White Granite Pan",
+    "en": "White Granite Pan"
    },
    "category": {
     "key": "kitchen",
@@ -5226,7 +5226,7 @@
     {
      "id": "teflon_pan",
      "color": "default",
-     "name": "Mint Frying Pan"
+     "name": "White Granite Pan"
     }
    ],
    "assets": {
@@ -5254,8 +5254,8 @@
   {
    "id": "cooking_pot",
    "name": {
-    "id": "Copper Soup Pot",
-    "en": "Copper Soup Pot"
+    "id": "Cream Enamel Pot",
+    "en": "Cream Enamel Pot"
    },
    "category": {
     "key": "kitchen",
@@ -5278,7 +5278,7 @@
     {
      "id": "cooking_pot",
      "color": "default",
-     "name": "Copper Soup Pot"
+     "name": "Cream Enamel Pot"
     }
    ],
    "assets": {
@@ -8532,8 +8532,8 @@
   {
    "id": "cutting_board",
    "name": {
-    "id": "Wooden Cutting Board",
-    "en": "Wooden Cutting Board"
+    "id": "Bamboo Cutting Board",
+    "en": "Bamboo Cutting Board"
    },
    "category": {
     "key": "kitchen",
@@ -8556,7 +8556,7 @@
     {
      "id": "cutting_board",
      "color": "default",
-     "name": "Wooden Cutting Board"
+     "name": "Bamboo Cutting Board"
     }
    ],
    "assets": {
