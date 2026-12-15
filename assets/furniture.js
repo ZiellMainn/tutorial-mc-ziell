@@ -40,17 +40,26 @@
                "kitchen", "country_kitchen", "tavern_bar", "flower_shop", "secret_garden",
                "set_pink", "set_lilac", "set_mint", "set_sky", "set_butter", "set_red",
                "winter", "winter_kitchen",
-               "hs_walls", "hs_windows", "hs_frames", "hs_doors", "hs_stairs"];
+               "hs_walls", "hs_stickers", "hs_floors", "hs_garden", "hs_windows", "hs_frames", "hs_doors", "hs_stairs"];
 
   /* blok bangunan House Shop (house_blocks.blocks di JSON) dikelompokkan per jenis */
+  /* entri boleh punya "group" sendiri (hs_floors, hs_garden, hs_stickers, hs_frames); sisanya ikut jenisnya */
   var HS_GROUP = { full: "hs_walls", window: "hs_windows", arch: "hs_windows", jamb: "hs_frames",
                    beam: "hs_frames", door: "hs_doors", trapdoor: "hs_doors",
-                   stairs: "hs_stairs", slab: "hs_stairs", railing: "hs_stairs" };
-  var HS_NAME = { hs_walls: "Walls & Floors", hs_windows: "Windows", hs_frames: "Window Frames",
+                   stairs: "hs_stairs", slab: "hs_stairs", railing: "hs_stairs",
+                   fence: "hs_garden", gate: "hs_garden", sticker: "hs_stickers" };
+  var HS_NAME = { hs_walls: "Walls", hs_stickers: "Wallpaper, Mouldings & Vines", hs_floors: "Floors",
+                  hs_garden: "Paths & Garden", hs_windows: "Windows", hs_frames: "Trim & Window Frames",
                   hs_doors: "Doors & Shutters", hs_stairs: "Roofs, Stairs & Railing" };
   var HS_KIND = { full: "Full block", window: "Window", arch: "Arched window", jamb: "Window jamb",
                   beam: "Window lintel", door: "Door (2 blocks tall)", trapdoor: "Shutter",
-                  stairs: "Stairs", slab: "Slab", railing: "Railing" };
+                  stairs: "Stairs", slab: "Slab", railing: "Railing",
+                  fence: "Picket fence", gate: "Garden gate", sticker: "Wall sticker" };
+  var HS_HOW = { sticker: "Right-click a wall to stick it on that side only. Sneak + right-click fills the wall or row. Left-click with a sticker or shears to peel it off.",
+                 arch: "One click places both halves of the arch. Sneak + right-click with an empty hand turns it.",
+                 window: "Lines up with the window next to it. Sneak + right-click with an empty hand turns it.",
+                 jamb: "Sneak + right-click with an empty hand turns it.", beam: "Sneak + right-click with an empty hand turns it.",
+                 fence: "Sneak + right-click with an empty hand turns it." };
   var HS_TOOL = { axe: "Axe", pickaxe: "Pickaxe", shovel: "Shovel" };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -142,7 +151,7 @@
       head.appendChild(el("p", "fc-kick", CATGROUP[c] === "hs" ? "House Shop · building blocks" : "Furniture"));
       var h = el("h2", "fc-h2");
       h.appendChild(el("span", null, CATNAME[c]));
-      var unit = CATGROUP[c] === "hs" ? ["block", "blocks"] : ["piece", "pieces"];
+      var unit = c === "hs_stickers" ? ["sticker", "stickers"] : CATGROUP[c] === "hs" ? ["block", "blocks"] : ["piece", "pieces"];
       h.appendChild(el("small", "fc-n", items.length + " " + unit[items.length === 1 ? 0 : 1]));
       head.appendChild(h);
       sec.appendChild(head);
@@ -226,15 +235,15 @@
     $("fcDName").textContent = noBrand(en(f.name));
     $("fcDId").textContent = f.id;
     var how = t ? en(f.interaction.how) || t.d[2]
-      : f._block ? "A building block. Place and break it like any vanilla block."
+      : f._block ? HS_HOW[f.kind] || "A building block. Place and break it like any vanilla block."
       : "Decoration only. Place it and enjoy the look.";
     $("fcDHow").textContent = how;
     var dl = $("fcDL"); dl.innerHTML = "";
     row(dl, "Collection", (f._block ? "House Shop · " : "") + CATNAME[f._cat]);
     if (f._block) {
       row(dl, "Type", HS_KIND[f.kind] || f.kind);
-      row(dl, "Price", f.rex + " Rex for " + f.count + (f.count === 1 ? " block" : " blocks"));
-      row(dl, "Break with", HS_TOOL[f.tool] || f.tool);
+      row(dl, "Price", f.rex + " Rex for " + f.count + (f.count === 1 ? (f.kind === "sticker" ? " sticker" : " block") : (f.kind === "sticker" ? " stickers" : " blocks")));
+      if (f.tool) row(dl, "Break with", HS_TOOL[f.tool] || f.tool);
       row(dl, "How to get", f._get);
     } else {
     row(dl, "Rarity", f.stars ? f.stars + "★" : "");
@@ -279,14 +288,15 @@
     (hs.blocks || []).forEach(function(b){
       var f = Object.create(b);
       f._block = true;
-      f._cat = HS_GROUP[b.kind] || "hs_walls";
+      f._cat = b.group || HS_GROUP[b.kind] || "hs_walls";
       f._get = hsGet;
-      var m = /^(house_[a-z]+)_(black|butter|cottage|lilac|mint|pink|sky|walnut|white)$/.exec(b.id);
+      var m = /^(house_(?:door_french|[a-z]+)|sticker_[a-z]+)_(black|butter|cottage|lilac|mint|pink|sage|sky|walnut|white)$/.exec(b.id);
       f.family = m ? m[1] : b.id;
-      if (b.kind === "door" || b.kind === "trapdoor") {
+      if (b.kind === "door" || b.kind === "trapdoor" || b.kind === "gate") {
         f.interactive = true;
         f.interaction = { type: "door", how: b.kind === "door"
-          ? "Right-click to open or close. Doors side by side open together."
+          ? "Right-click to open or close. In a doorway 2 blocks wide, one click places both doors and they open together."
+          : b.kind === "gate" ? "Right-click to open or close. Two gates side by side open together."
           : "Right-click to open or close the shutter." };
       }
       ALL.push(f);

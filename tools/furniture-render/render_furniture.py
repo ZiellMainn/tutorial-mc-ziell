@@ -172,6 +172,7 @@ def _tx(top, bottom, side):
 VANILLA = {
     'block/cube_all': lambda: [_box([0, 0, 0], [16, 16, 16], _tx('#all', '#all', '#all'))],
     'block/cube_column': lambda: [_box([0, 0, 0], [16, 16, 16], _tx('#end', '#end', '#side'))],
+    'block/cube_bottom_top': lambda: [_box([0, 0, 0], [16, 16, 16], _tx('#top', '#bottom', '#side'))],
     'block/slab': lambda: [_box([0, 0, 0], [16, 8, 16], _tx('#top', '#bottom', '#side'))],
     'block/stairs': lambda: [_box([0, 0, 0], [16, 8, 16], _tx('#top', '#bottom', '#side')),
                              _box([8, 8, 0], [16, 16, 16], _tx('#top', '#bottom', '#side'))],
@@ -225,19 +226,68 @@ def main_furniture():
             fails.append((f['id'], repr(ex)))
     print('rendered', len(F) - len(fails) if not ONLY else len(ONLY) - len(fails), 'fails', fails)
 
+# jendela, pintu, pagar baru: model 3D dari blok yang terpasang (ikon 16 px-nya kurang jelas di web)
+MODEL3D = ('house_slimwin_', 'house_fanwin_', 'house_picwin_', 'house_picket_', 'house_gate_', 'house_door_french_')
+
+def placed_model(i):
+    def mdl(suf):
+        return load_model('ziellskills:block/house/' + i + suf)
+    if i.startswith('house_gate_'):
+        return mdl('_l')
+    if not i.startswith('house_door_'):
+        return mdl('')
+    m, top = mdl('_bottom_left'), mdl('_top_left')
+    up = [{**e, 'from': [e['from'][0], e['from'][1] + 16, e['from'][2]], 'to': [e['to'][0], e['to'][1] + 16, e['to'][2]],
+           'faces': {n: {**f, 'uv': f.get('uv') or default_uv(e['from'], e['to'], n)} for n, f in e['faces'].items()}} for e in top['elements']]
+    return {**m, 'elements': m['elements'] + up}
+
+def render_placed(i):
+    global YAW, PITCH
+    old = YAW, PITCH
+    if i.startswith('house_fanwin_'):      # lengkungannya paling jelas dari depan
+        YAW, PITCH = math.radians(180), 0.0
+    try:
+        return render(placed_model(i))
+    finally:
+        YAW, PITCH = old
+
+def tex_path(sid):
+    m = json.load(open(os.path.join(NS, 'models', 'item', 'sticker', sid + '.json')))
+    ref = next(v for k, v in m['textures'].items() if k != 'particle')
+    return (ref.split(':')[-1] + '.png').split('/')
+
 def main_house():
     ids = sorted(n[:-5] for n in os.listdir(os.path.join(NS, 'items'))
-                 if n.startswith('house_') and n.endswith('.json'))
+                 if n.startswith('house_') and n.endswith('.json') and not n.startswith('house_wallpaper_'))
     done, fails = 0, []
     for i in ids:
         if ONLY and i not in ONLY:
             continue
         try:
-            render_item(os.path.join(NS, 'items', i + '.json')).save(
+            (render_placed(i) if i.startswith(MODEL3D) else render_item(os.path.join(NS, 'items', i + '.json'))).save(
                 os.path.join(OUT, i + '.webp'), 'WEBP', quality=88, method=6)
             done += 1
         except Exception as ex:
             fails.append((i, repr(ex)))
+    # stiker dinding (wallpaper, panel, lis, tanaman rambat): wallpaper = motif penuh 2x2, lainnya = ikon item
+    for s in json.load(open(os.path.join(ROOT, 'data', 'ziellskills', 'stickers.json'), encoding='utf-8')):
+        i = 'sticker_' + s['id']
+        if ONLY and i not in ONLY:
+            continue
+        if s['group'] == 'paper':
+            t = Image.open(os.path.join(NS, 'textures', *tex_path(s['id']))).convert('RGBA')
+            two = Image.new('RGBA', (t.width * 2, t.width * 2))
+            for a in (0, t.width):
+                for b in (0, t.width):
+                    two.paste(t.crop((0, 0, t.width, t.width)), (a, b))
+            k = max(1, 208 // two.width)
+            two = two.resize((two.width * k, two.width * k), Image.NEAREST)
+            im = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+            im.paste(two, ((SIZE - two.width) // 2, (SIZE - two.height) // 2))
+        else:
+            im = flat_icon('ziellskills:item/sticker/' + s['id'])
+        im.save(os.path.join(OUT, i + '.webp'), 'WEBP', quality=88, method=6)
+        done += 1
     print('rendered', done, 'fails', fails)
 
 if HOUSE:

@@ -52,9 +52,9 @@ Halaman `furniture.html` (script `assets/furniture.js`) membaca `furniture-catal
    (cara lengkap ada di atas file script). Tanpa gambar, kartu tetap tampil dengan tanda "?".
 3. Commit & push. Tidak perlu ubah HTML/JS.
 
-**Blok bangunan House Shop** tampil di bawah furnitur, dikelompokkan per `kind` (Walls & Floors,
-Windows, Window Frames, Doors & Shutters, Roofs, Stairs & Railing). Datanya di `house_blocks.blocks`
-di JSON (`id`, `name.en`, `kind`, `tool`, `count`, `rex`, `image`). Pintu dan shutter otomatis dapat tag OPEN.
+**Blok bangunan House Shop** tampil di bawah furnitur, dikelompokkan per `kind` (Walls, Wallpaper,
+Floors, Paths & Garden, Windows, Trim & Window Frames, Doors & Shutters, Roofs, Stairs & Railing), atau per `group` kalau diisi. Datanya di `house_blocks.blocks`
+di JSON (`id`, `name.en`, `kind`, `tool`, `count`, `rex`, `image`, `group`). Pintu dan shutter otomatis dapat tag OPEN.
 Blok baru: tambah entri di `house_blocks.blocks`, lalu render gambarnya:
 `python tools/furniture-render/render_furniture.py --house <folder_jar> <tekstur_vanilla> img/house <id>`.
 
