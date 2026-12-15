@@ -76,9 +76,9 @@
     { k: ["cara masuk", "join", "ip", "alamat", "address", "install", "pasang", "mod", "versi", "version", "curseforge", "fabric", "masuk server", "main"], chip: { id: "Cara masuk server", ms: "Cara masuk server", en: "How to join" },
       a: { id: "Panduan lengkap pasang mod dan masuk server ada di [[tutorial.html|Cara masuk]].", ms: "Panduan penuh pasang mod dan masuk server ada di [[tutorial.html|Cara masuk]].", en: "The full guide to installing the mod and joining is at [[tutorial.html|How to join]]." } },
     { k: ["starfall", "star fall", "daily pass", "rex harian", "150 rex"], chip: null,
-      a: { id: "Starfall (harganya sama dengan Battle Pass): setelah pembayaran dikonfirmasi kamu langsung dapat 1.000 Rex, lalu 150 Rex tiap hari kamu login selama 30 hari (sekali sehari, ganti hari jam 00:00 WIB). Total 5.500 Rex kalau login tiap hari. Hari yang nggak login nggak diganti. Beli di [[topup.html|Top up]].",
-        ms: "Starfall (harga sama dengan Battle Pass): selepas bayaran disahkan kamu terus dapat 1.000 Rex, kemudian 150 Rex setiap hari kamu log masuk selama 30 hari (sekali sehari, hari bertukar 00:00 WIB). Jumlah 5.500 Rex kalau log masuk setiap hari. Hari yang tidak log masuk tidak diganti. Beli di [[topup.html|Top up]].",
-        en: "Starfall (same price as the Battle Pass): once your payment is confirmed you get 1,000 Rex right away, then 150 Rex every day you log in for 30 days (once a day, the day resets at 00:00 WIB). 5,500 Rex in total if you log in daily. Missed days aren't made up. Buy it at [[topup.html|Top up]]." } },
+      a: { id: "Starfall (Rp110.000 / ≈RM25): setelah pembayaran dikonfirmasi kamu langsung dapat 1.000 Rex, lalu 150 Rex tiap hari kamu login selama 30 hari (sekali sehari, ganti hari jam 00:00 WIB). Total 5.500 Rex kalau login tiap hari. Hari yang nggak login nggak diganti. Beli di [[topup.html|Top up]].",
+        ms: "Starfall (Rp110.000 / ≈RM25): selepas bayaran disahkan kamu terus dapat 1.000 Rex, kemudian 150 Rex setiap hari kamu log masuk selama 30 hari (sekali sehari, hari bertukar 00:00 WIB). Jumlah 5.500 Rex kalau log masuk setiap hari. Hari yang tidak log masuk tidak diganti. Beli di [[topup.html|Top up]].",
+        en: "Starfall (Rp110,000 / ≈RM25): once your payment is confirmed you get 1,000 Rex right away, then 150 Rex every day you log in for 30 days (once a day, the day resets at 00:00 WIB). 5,500 Rex in total if you log in daily. Missed days aren't made up. Buy it at [[topup.html|Top up]]." } },
     { k: ["leaderboard", "ranking", "peringkat", "top spender", "papan"], chip: null,
       a: { id: "Leaderboard top up bulan ini ada di [[topup.html#leaderboard|Top up]], dihitung dari pesanan yang sudah dikonfirmasi per nama Minecraft dan mulai dari nol tiap tanggal 1.",
         ms: "Leaderboard top up bulan ini ada di [[topup.html#leaderboard|Top up]], dikira daripada pesanan yang sudah disahkan ikut nama Minecraft dan bermula semula setiap 1 haribulan.",
@@ -251,7 +251,7 @@
     unread = 0; pillTxt(); pill.hidden = true;
     panel = document.createElement("section");
     panel.className = "evc"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", L(T.title));
-    panel.innerHTML = '<header><img src="' + ROOT + 'assets/logo.svg" alt=""><div><b>' + esc(L(T.title)) + '</b><small>' + esc(L(T.sub)) + '</small></div>' +
+    panel.innerHTML = '<header><img src="' + ROOT + 'assets/logo.svg?v=1215a" alt=""><div><b>' + esc(L(T.title)) + '</b><small>' + esc(L(T.sub)) + '</small></div>' +
       '<button type="button" class="x" aria-label="Tutup">×</button></header><div class="msgs" aria-live="polite"></div><div class="chips"></div><form></form>';
     document.body.appendChild(panel);
     panel.querySelector(".x").onclick = closePanel;

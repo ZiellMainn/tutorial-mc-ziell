@@ -1,6 +1,6 @@
 # Starfall · spek sambungan website ↔ server ↔ mod
 
-Starfall = daily pass 30 hari, harga sama dengan Battle Pass Premium (Rp79.000 / ≈RM17,90).
+Starfall = daily pass 30 hari, harga Rp110.000 / ≈RM25 (sejak 15 Des 2026; sebelumnya Rp79.000 / RM17,90).
 Per pembelian pemain dapat **1.000 Rex langsung** + **150 Rex per hari login selama 30 hari**
 (maks 4.500), total 5.500 Rex kalau login tiap hari.
 

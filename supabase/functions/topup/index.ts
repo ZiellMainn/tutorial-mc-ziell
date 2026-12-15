@@ -24,7 +24,7 @@ const CATALOG: Record<string, { mod: string; nama: string; harga: number; rm: nu
   "bundle-start": { mod: "starter", nama: "Starter Bundle",      harga: 99000,  rm: 22.5 },
   // Starfall: mod "starfall" tidak dikirim langsung. Tiap Starfall jadi 2 unit `rex500`
   // (1.000 Rex langsung) + hak harian 30 hari di tabel starfall_passes → file starfall.json.
-  "starfall":     { mod: "starfall", nama: "Starfall",           harga: 79000,  rm: 17.9, maxQty: 3 },
+  "starfall":     { mod: "starfall", nama: "Starfall",           harga: 110000, rm: 25,   maxQty: 3 },
 };
 const SF = { days: 30, first: 1000, daily: 150, file: "/world/ziellskills/starfall.json" };
 const ORIGINS = ["https://evanthe.my.id", "https://www.evanthe.my.id", "https://ziellmainn.github.io",

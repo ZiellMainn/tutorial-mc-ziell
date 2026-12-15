@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evanthe Admin</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fffaf2">
+<meta name="theme-color" content="#fffafd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Evanthe">
@@ -17,96 +17,143 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Tiny5&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fffaf2;--sand:#fbefdc;--ink:#2b1a10;--ink2:#6e5444;--line:#ecdcc4;--pumpkin:#f26a1b;--rust:#d8432a;
-  --mustard:#f6b52e;--moss:#6f9a3c;--berry:#b8324f;--bark:#5a3420;--sky:#ffe7c7;--pixel:"Tiny5",monospace}
+:root{--cream:#fffafd;--sand:#fdeef6;--ink:#3b2444;--ink2:#7b5e86;--line:#f4d8e8;--pink:#f07fb2;--pink2:#e0679b;
+  --berry:#c44d8a;--lav:#b99cf0;--moss:#3f9e7a;--mossbg:#e4f5ec;--amber:#8a5a00;--amberbg:#fff1cc;--red:#b3364f;--redbg:#fde6ea;
+  --pixel:"Tiny5","Pixelify Sans",monospace;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Roboto Flex",system-ui,-apple-system,sans-serif}
 button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
-.top{position:sticky;top:0;z-index:5;background:rgba(255,250,253,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,250,253,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:calc(env(safe-area-inset-top) + 10px) 0 0;border-bottom:1px solid var(--line)}
+.top .in{max-width:680px;margin:0 auto;padding:0 16px}
 .top .row{display:flex;align-items:center;gap:10px}
-.brand{font:400 22px/1 var(--pixel);letter-spacing:.04em;flex:1}
-.brand span{color:var(--pumpkin)}
-.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;display:grid;place-items:center;font-size:18px;color:var(--ink)}
-.tabs{display:flex;gap:6px;margin-top:10px}
-.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 10px;font-weight:650;color:var(--ink2)}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.tabs .n{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--pumpkin);color:#fff;font-size:12px;margin-left:4px}
-main{padding:14px 14px calc(env(safe-area-inset-bottom) + 30px);max-width:640px;margin:0 auto}
-.banner{border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:14.5px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{width:36px;height:36px;flex:none}
+.brand b{display:block;font:400 20px/1 var(--pixel);letter-spacing:.05em}
+.brand small{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;height:40px;padding:0 12px;display:flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:600;color:var(--ink)}
+.icon-btn span{font-size:17px;line-height:1}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;background:none;padding:10px 12px 11px;font-weight:650;font-size:15px;color:var(--ink2);
+  border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.tabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;margin-left:5px;text-align:center}
+main{padding:14px 16px calc(env(safe-area-inset-bottom) + 30px);max-width:680px;margin:0 auto}
+.hint{margin:0 0 14px;color:var(--ink2);font-size:14px}
+/* ---------- banner & menu ---------- */
+.banner{border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;border:1px solid transparent}
 .banner b{display:block;margin-bottom:2px}
-.b-warn{background:#fde8e4;color:#8a2a1a}
-.b-info{background:#fff4e0;color:var(--bark)}
-.b-ok{background:#eef5e4;color:#3d5a1e}
-.banner .act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;background:var(--ink);color:var(--cream)}
-.btn.sm{padding:8px 14px;font-size:14px}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b-warn{background:var(--redbg);color:#7d2236;border-color:#f6c9d3}
+.b-info{background:#f4efff;color:#4a3a6e;border-color:#e3d9fb}
+.b-ok{background:#fff;color:var(--ink);border-color:var(--line)}
+.banner .act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+/* ---------- tombol ---------- */
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--ink);color:#fff;font-size:15px}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.go{background:var(--moss);color:#fff}
-.btn.no{background:#fff;color:var(--rust);box-shadow:inset 0 0 0 1.5px var(--rust)}
-.btn.sure{background:var(--pumpkin);color:#fff}
+.btn.no{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #f1bfca}
+.btn.sure{background:var(--berry);color:#fff}
 .btn:disabled{opacity:.55}
-.card{background:#fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 0 0 1px var(--line);scroll-margin-top:130px}
-.card.flash{box-shadow:0 0 0 3px var(--mustard)}
-.card .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.oid{font:400 15px/1 var(--pixel);letter-spacing:.06em;background:var(--sky);color:var(--bark);padding:6px 8px 5px;border-radius:8px}
+/* ---------- ringkasan ---------- */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 10px}
+.sum b{display:block;font-size:20px;line-height:1.1}
+.sum span{font-size:12px;color:var(--ink2)}
+/* ---------- kartu order ---------- */
+.card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:14px;border:1px solid var(--line);scroll-margin-top:140px;
+  box-shadow:0 1px 0 rgba(59,36,68,.03)}
+.card.need{border-color:#f5c6dc;box-shadow:0 0 0 3px #fdeef6}
+.card.flash{box-shadow:0 0 0 3px var(--lav)}
+.card .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .time{font-size:13px;color:var(--ink2);flex:1;text-align:right}
-.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
-.s-pending{background:#fff1cc;color:#8a5a00}.s-waiting_proof{background:#eee;color:#666}
-.s-sent{background:#e2f0d4;color:#3d5a1e}.s-rejected{background:#fde8e4;color:#8a2a1a}.s-failed{background:#fde8e4;color:#8a2a1a}
-.amt{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--rust);line-height:1.1}
-.amt small{font-size:14px;color:var(--ink2);font-weight:500;margin-left:6px}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px;margin:8px 0}
-.meta span{color:var(--ink2)}
-.meta b{word-break:break-all}
-.proof{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--sand);border-radius:14px;margin:6px 0}
-.noproof{background:var(--sand);border-radius:14px;padding:16px;text-align:center;color:var(--ink2);font-size:14px;margin:6px 0}
-.acts{display:flex;gap:8px;margin-top:10px}
-.acts .btn{flex:1}
-.res{font-size:14px;margin-top:8px;border-radius:12px;padding:9px 11px;background:var(--sand);word-break:break-word}
-.res code{font-size:16px;font-weight:700}
-.man{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;color:var(--ink2)}
-.man input{width:18px;height:18px}
-.manf{display:grid;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-pending{background:var(--amberbg);color:var(--amber)}.s-waiting_proof{background:#f1edf3;color:#776a7d}
+.s-sent{background:var(--mossbg);color:#25704f}.s-rejected,.s-failed{background:var(--redbg);color:var(--red)}
+.who{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.who small{display:block;font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.nick{font-size:19px;font-weight:750;word-break:break-all}
+.tot{text-align:right}
+.amt{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--berry)}
+.tot em{font-style:normal;font-size:13px;color:var(--ink2)}
+.items{list-style:none;margin:12px 0;padding:0;border-top:1px dashed var(--line)}
+.items li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.items li b{color:var(--ink2);font-weight:600;white-space:nowrap}
+.plabel{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin:4px 0 6px}
+.proof{display:block;width:100%;max-height:280px;object-fit:contain;background:var(--sand);border-radius:14px;cursor:zoom-in}
+.noproof{background:var(--sand);border-radius:14px;padding:18px;text-align:center;color:var(--ink2);font-size:14px}
+.check{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff8e6;color:#6b4a00;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts .btn.go,.acts .btn.sure{flex:2}
+.acts .btn.no{flex:1}
+.manual{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--cream)}
+.man{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer}
+.man input{width:20px;height:20px;accent-color:var(--berry);flex:none}
+.man small{display:block;color:var(--ink2);font-size:12.5px}
+.manf{display:grid;gap:8px;margin-top:10px}
 .manf[hidden]{display:none}
-.manf input{font:inherit;font-size:15px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line)}
-.cmd{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);margin-top:6px;word-break:break-all}
+.manf input{font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.res{font-size:14px;margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--sand);word-break:break-word}
+.res.ok{background:var(--mossbg);color:#1f5a40}.res.bad{background:var(--redbg);color:#7d2236}
+.res code{font-size:16px;font-weight:700}
+.foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.foot .oid{font:400 14px/1 var(--pixel);letter-spacing:.06em;color:var(--ink)}
+.foot summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary:after{content:"Lihat command ▾";color:var(--berry);font-weight:600}
+.foot details[open] summary:after{content:"Tutup ▴"}
+.cmd{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink);margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sand);word-break:break-all;line-height:1.6}
 .empty{text-align:center;color:var(--ink2);padding:50px 10px}
-.empty b{display:block;font:400 30px/1.2 var(--pixel);color:var(--ink);margin-bottom:6px}
-.login{min-height:100dvh;display:grid;place-items:center;padding:24px}
-.login form{width:100%;max-width:360px;display:grid;gap:12px;background:#fff;border-radius:26px;padding:24px;box-shadow:0 0 0 2px var(--ink),6px 6px 0 2px var(--mustard)}
-.login h1{font:400 30px/1 var(--pixel);margin:0 0 4px}
-.login h1 span{color:var(--pumpkin)}
-.login input{font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--cream)}
-.login .err{color:var(--rust);font-size:14px;min-height:1em}
-.viewer{position:fixed;inset:0;background:rgba(20,12,6,.92);z-index:20;display:grid;place-items:center;padding:20px}
+.empty b{display:block;font:400 28px/1.2 var(--pixel);color:var(--ink);margin-bottom:6px}
+/* ---------- Starfall ---------- */
+.sfhead{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#f4efff,#fdeef6);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.sfhead .big{font:400 40px/1 var(--pixel);color:var(--berry);min-width:56px;text-align:center}
+.sfhead p{margin:2px 0 10px;font-size:13.5px;color:var(--ink2)}
+.sfrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.sfrow .nm{flex:1;min-width:0}
+.sfrow .nm b{display:block;word-break:break-all}
+.sfrow .nm small{color:var(--ink2);font-size:13px}
+/* ---------- login ---------- */
+.login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#fde3f0,transparent 50%),var(--cream)}
+.login form{width:100%;max-width:360px;display:grid;gap:12px;background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(196,77,138,.12)}
+.login img{width:56px;height:56px}
+.login h1{font:400 28px/1 var(--pixel);margin:6px 0 0;letter-spacing:.04em}
+.login input{font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream)}
+.login .err{color:var(--red);font-size:14px;min-height:1em}
+.viewer{position:fixed;inset:0;background:rgba(30,14,34,.92);z-index:20;display:grid;place-items:center;padding:20px;cursor:zoom-out}
 .viewer img{max-width:100%;max-height:100%;border-radius:10px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--cream);
-  padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw}
-.items{margin:4px 0 8px;padding:8px 10px;background:var(--sand);border-radius:12px;font-size:15px}
-.items div{display:flex;justify-content:space-between}
-.chat-row{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line);color:var(--ink)}
-.chat-row.unread{box-shadow:0 0 0 2px var(--pumpkin)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:14px;font-size:14px;z-index:30;max-width:90vw;box-shadow:0 8px 24px rgba(59,36,68,.25)}
+/* ---------- chat ---------- */
+.chat-row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--ink)}
+.chat-row.unread{border-color:var(--pink);box-shadow:0 0 0 2px #fde3f0}
 .chat-row .t{display:flex;gap:8px;align-items:center}.chat-row .t b{flex:1}
 .chat-row p{margin:4px 0 0;color:var(--ink2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thread{display:flex;flex-direction:column;gap:8px;padding-bottom:150px}
 .bub{max-width:85%;padding:9px 12px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
-.bub.user{background:#fff;box-shadow:0 0 0 1px var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.user{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
 .bub.bot{background:var(--sand);color:var(--ink2);align-self:flex-start;font-size:13.5px;border-bottom-left-radius:6px}
-.bub.admin{background:var(--ink);color:var(--cream);align-self:flex-end;border-bottom-right-radius:6px}
+.bub.admin{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
 .bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}
 .reply{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:6}
 .reply textarea{margin:0;flex:1;min-height:44px;max-height:140px}
-textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;resize:vertical}
+textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:12px;resize:vertical}
+@media (max-width:420px){.sum{grid-template-columns:repeat(2,1fr)}.icon-btn em{display:none}}
 </style>
 </head>
 <body>
 
 <div class="login" id="vLogin" hidden>
   <form id="fLogin">
-    <h1>EVANTH<span>E</span></h1>
-    <div style="color:var(--ink2);margin-bottom:6px">Admin Top up</div>
+    <img src="icon-192.png" alt="" style="border-radius:14px">
+    <h1>EVANTHE</h1>
+    <div style="color:var(--ink2);margin-bottom:6px">Admin Top up · masuk pakai password admin</div>
     <input type="password" id="pass" placeholder="Password admin" autocomplete="current-password" required>
     <button class="btn" type="submit" id="bLogin">Masuk</button>
     <div class="err" id="lErr"></div>
@@ -114,21 +161,22 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
 </div>
 
 <div id="vApp" hidden>
-  <header class="top">
+  <header class="top"><div class="in">
     <div class="row">
-      <div class="brand">EVANTH<span>E</span> · ADMIN</div>
-      <button class="icon-btn" id="bRefresh" aria-label="Muat ulang">↻</button>
-      <button class="icon-btn" id="bMenu" aria-label="Menu">⋯</button>
+      <div class="brand"><img src="../assets/logo.svg?v=1215a" alt=""><div><b>EVANTHE</b><small>Admin Top up</small></div></div>
+      <button class="icon-btn" id="bRefresh" aria-label="Muat ulang"><span>↻</span><em style="font-style:normal">Muat ulang</em></button>
+      <button class="icon-btn" id="bMenu" aria-label="Menu"><span>☰</span><em style="font-style:normal">Menu</em></button>
     </div>
-    <div class="tabs">
+    <nav class="tabs">
       <button type="button" data-f="open" aria-pressed="true">Perlu dicek <span class="n" id="nOpen" hidden></span></button>
-      <button type="button" data-f="all" aria-pressed="false">Semua</button>
+      <button type="button" data-f="all" aria-pressed="false">Semua order</button>
       <button type="button" data-f="chat" aria-pressed="false">Chat <span class="n" id="nChat" hidden></span></button>
-      <button type="button" data-f="starfall" aria-pressed="false">Starfall</button>
-    </div>
-  </header>
+      <button type="button" data-f="starfall" aria-pressed="false">✦ Starfall</button>
+    </nav>
+  </div></header>
   <main>
     <div id="banners"></div>
+    <p class="hint" id="hint"></p>
     <div id="list"></div>
   </main>
 </div>
@@ -228,43 +276,60 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
 
   /* ---------- daftar ---------- */
   var LABEL = { pending: "Perlu dicek", waiting_proof: "Belum ada bukti", sent: "Terkirim", rejected: "Ditolak", failed: "Gagal kirim" };
+  var HINT = {
+    open: "Order yang buktinya udah masuk. Cocokkan nominal di bukti bayar dengan Total, lalu tekan Acc.",
+    all: "100 order terakhir, yang terbaru di atas.",
+    chat: "Pesan dari pengunjung web. Titik pink = ada pesan baru.",
+    starfall: "Pemain yang punya Starfall dan sisa harinya."
+  };
   function card(o){
-    var h = '<article class="card" id="' + esc(o.id) + '"><div class="hd"><span class="oid">' + esc(o.id) + '</span>' +
-      '<span class="chip s-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span><span class="time">' + esc(ago(o.submitted_at || o.created_at)) + '</span></div>' +
-      '<div class="amt">' + rp(o.amount) + (o.cur === "rm" && o.amount_rm ? '<small>≈ RM' + Number(o.amount_rm).toFixed(2) + '</small>' : '') + '</div>' +
-      '<div class="meta"><span>Paket</span><b>' + esc(o.item_name) + '</b><span>Pemain</span><b>' + esc(o.nick) + '</b></div>' +
-      (o.items && (o.items.length > 1 || o.items[0].qty > 1) ? '<div class="items">' + o.items.map(function(x){ return '<div><span>' + esc(x.nama) + '</span><b>× ' + esc(x.qty) + '</b></div>'; }).join("") + '</div>' : '');
-    h += o.proof ? '<img class="proof" loading="lazy" src="' + esc(o.proof) + '" data-full="' + esc(o.proof) + '" alt="Bukti bayar">' : '<div class="noproof">Belum ada bukti bayar</div>';
-    if (o.status === "pending" || o.status === "failed" || o.status === "waiting_proof") {
+    var todo = o.status === "pending" || o.status === "failed" || o.status === "waiting_proof";
+    var its = o.items && o.items.length ? o.items : [{ nama: o.item_name, qty: 1 }];
+    var h = '<article class="card' + (o.status === "pending" || o.status === "failed" ? " need" : "") + '" id="' + esc(o.id) + '">' +
+      '<div class="hd"><span class="chip s-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span>' +
+      '<span class="time">' + esc(ago(o.submitted_at || o.created_at)) + '</span></div>' +
+      '<div class="who"><div><small>Pemain</small><div class="nick">' + esc(o.nick) + '</div></div>' +
+      '<div class="tot"><small>Total</small><b class="amt">' + rp(o.amount) + '</b>' +
+      (o.cur === "rm" && o.amount_rm ? '<em>pembeli lihat ≈ RM' + Number(o.amount_rm).toFixed(2) + '</em>' : '') + '</div></div>' +
+      '<ul class="items">' + its.map(function(x){ return '<li><span>' + esc(x.nama) + '</span><b>× ' + esc(x.qty) + '</b></li>'; }).join("") + '</ul>';
+    if (o.status !== "sent" && o.status !== "rejected" || o.proof) {
+      h += '<div class="plabel">Bukti bayar</div>' + (o.proof ? '<img class="proof" loading="lazy" src="' + esc(o.proof) + '" data-full="' + esc(o.proof) + '" alt="Bukti bayar, tap untuk perbesar">' :
+        '<div class="noproof">Pembeli belum upload bukti bayar.</div>');
+    }
+    if (todo) {
+      if (o.status === "pending") h += '<div class="check">Cek: nominal di bukti harus <b>' + rp(o.amount) + '</b>. Tap gambar buat perbesar.</div>';
       h += '<div class="acts"><button class="btn no" data-rej="' + esc(o.id) + '">Tolak</button>' +
         '<button class="btn go" data-acc="' + esc(o.id) + '">' + (o.status === "failed" ? "Coba lagi" : "Acc & kirim otomatis") + '</button></div>' +
-        '<label class="man"><input type="checkbox" data-man="' + esc(o.id) + '"> Udah dikirim manual lewat command Minecraft</label>' +
+        '<div class="manual"><label class="man"><input type="checkbox" data-man="' + esc(o.id) + '"><span>Udah dikirim manual lewat command Minecraft' +
+        '<small>Centang kalau item udah kamu kirim sendiri. Order ditandai selesai tanpa kirim lagi ke server.</small></span></label>' +
         '<div class="manf" hidden><input class="manby" maxlength="40" placeholder="Nama staff" value="' + esc(staffName) + '">' +
         '<input class="mannote" maxlength="200" placeholder="Catatan (opsional, mis. command yang dipakai)">' +
-        '<button class="btn sm" data-mand="' + esc(o.id) + '">Tandai selesai (tanpa kirim ke server)</button></div>';
+        '<button class="btn sm" data-mand="' + esc(o.id) + '">Tandai selesai (tanpa kirim ke server)</button></div></div>';
     }
-    if (o.status === "failed" && o.panel_result) h += '<div class="res">Terakhir: ' + esc(o.panel_result) + '</div>';
-    if (o.status === "sent" && o.fulfilled_manually) h += '<div class="res">✓ Dikirim manual oleh <b>' + esc(o.fulfilled_by) + '</b> · ' + esc(ago(o.fulfilled_at)) + (o.panel_result ? '<br>' + esc(o.panel_result) : '') + '</div>';
-    else if (o.status === "sent") h += '<div class="res">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
-    if (o.status === "rejected" && o.note) h += '<div class="res">Catatan: ' + esc(o.note) + '</div>';
+    if (o.status === "failed" && o.panel_result) h += '<div class="res bad">Percobaan terakhir: ' + esc(o.panel_result) + '</div>';
+    if (o.status === "sent" && o.fulfilled_manually) h += '<div class="res ok">✓ Dikirim manual oleh <b>' + esc(o.fulfilled_by) + '</b> · ' + esc(ago(o.fulfilled_at)) + (o.panel_result ? '<br>' + esc(o.panel_result) : '') + '</div>';
+    else if (o.status === "sent") h += '<div class="res ok">✓ Terkirim ke ' + esc(o.nick) + (o.pass_code ? '<br>Kode Pass pengganti: <code>' + esc(o.pass_code) + '</code>' : '') + '</div>';
+    if (o.status === "rejected" && o.note) h += '<div class="res bad">Alasan ditolak: ' + esc(o.note) + '</div>';
     var us = o.units || [{ sub: o.id, mod: o.product }];
-    h += '<div class="cmd">' + us.map(function(u){ return (u.sent ? "✓ " : "") + 'topup kirim ' + esc(o.nick) + ' ' + esc(u.mod) + ' ' + esc(u.sub); }).join("<br>") + '</div></article>';
+    h += '<div class="foot"><details><summary><span>No. order <span class="oid">' + esc(o.id) + '</span></span></summary>' +
+      '<div class="cmd">' + us.map(function(u){ return (u.sent ? "✓ " : "") + 'topup kirim ' + esc(o.nick) + ' ' + esc(u.mod) + ' ' + esc(u.sub); }).join("<br>") + '</div></details></div></article>';
     return h;
   }
   /* ---------- chat ---------- */
   var chats = [], chatOpen = null, chatMsgs = [], chatUnread = 0;
   function renderChatList(){
+    $("hint").textContent = HINT.chat;
     $("list").innerHTML = chats.length ? chats.map(function(c){
       var last = c.last ? (c.last.sender === "admin" ? "Kamu: " : "") + c.last.body : "";
       return '<button class="chat-row' + (c.admin_unread ? " unread" : "") + '" data-chat="' + esc(c.id) + '"><div class="t"><b>' + esc(c.nick || "Pengunjung") + '</b>' +
-        (c.admin_unread ? '<span class="chip s-pending">' + c.admin_unread + ' baru</span>' : (c.closed ? '<span class="chip s-waiting_proof">selesai</span>' : '')) +
+        (c.admin_unread ? '<span class="chip s-pending">' + c.admin_unread + ' baru</span>' : (c.closed ? '<span class="chip s-waiting_proof">Selesai</span>' : '')) +
         '<span class="time" style="flex:0">' + esc(ago(c.last_at)) + '</span></div><p>' + esc(last) + '</p></button>';
     }).join("") : '<div class="empty"><b>Sepi ✽</b>Belum ada chat dari pengunjung.</div>';
   }
   function renderThread(){
-    var c = chatOpen;
+    var c = chatOpen; $("hint").textContent = "";
     $("list").innerHTML = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><button class="btn sm ghost" id="cBack">← Semua chat</button>' +
-      '<b style="flex:1">' + esc(c.nick || "Pengunjung") + '</b><button class="btn sm no" id="cClose">Selesai</button></div><div class="thread">' +
+      '<b style="flex:1">' + esc(c.nick || "Pengunjung") + '</b><button class="btn sm ghost" id="cClose">Tandai selesai</button></div><div class="thread">' +
       chatMsgs.map(function(m){
         return '<div class="bub ' + esc(m.sender) + '">' + (m.sender === "bot" ? "🤖 " : "") + esc(m.body) + '<small>' + esc(ago(m.at)) + '</small></div>';
       }).join("") + '</div><form class="reply" id="cForm"><textarea id="cText" rows="1" placeholder="Balas…" required></textarea><button class="btn go" type="submit">Kirim</button></form>';
@@ -293,14 +358,14 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
   function renderStarfall(){
     if (!sf) { $("list").innerHTML = '<div class="empty">Memuat…</div>'; return; }
     var act = sf.passes.filter(function(p){ return p.end_date >= sf.today; });
-    $("list").innerHTML = '<div class="banner b-info"><b>Starfall aktif: ' + act.length + '</b>' +
-      'Tiap Acc Starfall: 1.000 Rex langsung (2× rex500) dan hak 150 Rex/hari 30 hari ditulis ke server (starfall.json). ' +
-      'Sinkron menambal hak yang belum tercatat lalu menulis ulang file itu.<div class="act"><button class="btn sm" id="bSfSync">Sinkron Starfall ke server</button></div></div>' +
+    $("list").innerHTML = '<div class="sfhead"><div class="big">' + act.length + '</div><div><b>Starfall aktif</b>' +
+      '<p>Tiap Acc Starfall: 1.000 Rex langsung dan hak 150 Rex/hari selama 30 hari ditulis ke server. Kalau server sempat mati waktu Acc, tekan Sinkron.</p>' +
+      '<button class="btn sm" id="bSfSync">Sinkron Starfall ke server</button></div></div>' +
       (sf.passes.length ? sf.passes.map(function(p){
         var left = Math.round((new Date(p.end_date) - new Date(sf.today)) / 864e5) + 1;
         var st = p.start_date > sf.today ? "mulai " + p.start_date : (left > 0 ? "sisa " + left + " hari" : "selesai");
-        return '<article class="card"><div class="hd"><span class="oid">' + esc(p.nick) + '</span><span class="chip ' + (left > 0 ? "s-sent" : "s-waiting_proof") + '">' + esc(st) + '</span></div>' +
-          '<div class="meta"><span>Masa</span><b>' + esc(p.start_date) + ' s/d ' + esc(p.end_date) + '</b><span>Order</span><b>' + esc(p.order_id) + '</b></div></article>';
+        return '<div class="sfrow"><div class="nm"><b>' + esc(p.nick) + '</b><small>' + esc(p.start_date) + ' s/d ' + esc(p.end_date) + ' · ' + esc(p.order_id) + '</small></div>' +
+          '<span class="chip ' + (left > 0 ? "s-sent" : "s-waiting_proof") + '">' + esc(st) + '</span></div>';
       }).join("") : '<div class="empty"><b>Belum ada</b>Belum ada pemain Starfall.</div>');
     $("bSfSync").onclick = function(){
       var b = this; b.disabled = true; b.textContent = "Menulis ke server…";
@@ -312,13 +377,17 @@ textarea{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);bor
     call("starfall_list").then(function(j){ sf = j; if (filter === "starfall") renderStarfall(); }).catch(function(e){ toast(msg(e)); });
   }
   function render(){
+    $("hint").textContent = chatOpen && filter === "chat" ? "" : (HINT[filter] || "");
     if (filter === "chat") { if (chatOpen) renderThread(); else renderChatList(); return; }
     if (filter === "starfall") return renderStarfall();
     var open = orders.filter(function(o){ return o.status === "pending" || o.status === "failed"; });
     var show = filter === "open" ? open : orders;
     $("nOpen").hidden = !open.length; $("nOpen").textContent = open.length;
-    $("list").innerHTML = show.length ? show.map(card).join("") :
-      '<div class="empty"><b>' + (filter === "open" ? "Beres ✽" : "Kosong") + '</b>' + (filter === "open" ? "Belum ada bukti bayar baru." : "Belum ada pesanan.") + '</div>';
+    var cnt = function(k){ return orders.filter(function(o){ return k.indexOf(o.status) >= 0; }).length; };
+    var sum = filter === "all" && orders.length ? '<div class="sum"><div><b>' + open.length + '</b><span>Perlu dicek</span></div><div><b>' + cnt(["sent"]) +
+      '</b><span>Terkirim</span></div><div><b>' + cnt(["waiting_proof"]) + '</b><span>Belum ada bukti</span></div><div><b>' + cnt(["rejected"]) + '</b><span>Ditolak</span></div></div>' : "";
+    $("list").innerHTML = sum + (show.length ? show.map(card).join("") :
+      '<div class="empty"><b>' + (filter === "open" ? "Beres ✽" : "Kosong") + '</b>' + (filter === "open" ? "Belum ada bukti bayar baru." : "Belum ada pesanan.") + '</div>');
     if (location.hash.length > 1) {
       var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); history.replaceState(null, "", location.pathname); }
