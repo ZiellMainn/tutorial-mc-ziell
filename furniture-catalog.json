@@ -1097,8 +1097,8 @@
   {
    "id": "tall_stool",
    "name": {
-    "id": "Tall Mint Stool",
-    "en": "Tall Mint Stool"
+    "id": "Fluffy Bar Stool",
+    "en": "Fluffy Bar Stool"
    },
    "category": {
     "key": "classic_small",
@@ -1121,7 +1121,7 @@
     {
      "id": "tall_stool",
      "color": "default",
-     "name": "Tall Mint Stool"
+     "name": "Fluffy Bar Stool"
     }
    ],
    "assets": {
@@ -1965,8 +1965,8 @@
   {
    "id": "gramophone",
    "name": {
-    "id": "Little Gramophone",
-    "en": "Little Gramophone"
+    "id": "Little Record Player",
+    "en": "Little Record Player"
    },
    "category": {
     "key": "classic_small",
@@ -1989,7 +1989,7 @@
     {
      "id": "gramophone",
      "color": "default",
-     "name": "Little Gramophone"
+     "name": "Little Record Player"
     }
    ],
    "assets": {
@@ -2611,8 +2611,8 @@
   {
    "id": "round_rug_lilac",
    "name": {
-    "id": "Round Lilac Rug",
-    "en": "Round Lilac Rug"
+    "id": "Lilac Vine Rug",
+    "en": "Lilac Vine Rug"
    },
    "category": {
     "key": "classic_small",
@@ -2635,7 +2635,7 @@
     {
      "id": "round_rug_lilac",
      "color": "default",
-     "name": "Round Lilac Rug"
+     "name": "Lilac Vine Rug"
     }
    ],
    "assets": {
@@ -9214,8 +9214,8 @@
   {
    "id": "set_sky_rug",
    "name": {
-    "id": "Sky Blue Round Rug",
-    "en": "Sky Blue Round Rug"
+    "id": "Sky Blue Rug",
+    "en": "Sky Blue Rug"
    },
    "category": {
     "key": "set_sky",
@@ -9238,32 +9238,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
@@ -10059,8 +10059,8 @@
   {
    "id": "set_pink_rug",
    "name": {
-    "id": "Sakura Pink Round Rug",
-    "en": "Sakura Pink Round Rug"
+    "id": "Sakura Pink Rug",
+    "en": "Sakura Pink Rug"
    },
    "category": {
     "key": "set_pink",
@@ -10083,32 +10083,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
@@ -10904,8 +10904,8 @@
   {
    "id": "set_mint_rug",
    "name": {
-    "id": "Mint Round Rug",
-    "en": "Mint Round Rug"
+    "id": "Mint Rug",
+    "en": "Mint Rug"
    },
    "category": {
     "key": "set_mint",
@@ -10928,32 +10928,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
@@ -11749,8 +11749,8 @@
   {
    "id": "set_lilac_rug",
    "name": {
-    "id": "Lilac Round Rug",
-    "en": "Lilac Round Rug"
+    "id": "Lilac Rug",
+    "en": "Lilac Rug"
    },
    "category": {
     "key": "set_lilac",
@@ -11773,32 +11773,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
@@ -12594,8 +12594,8 @@
   {
    "id": "set_butter_rug",
    "name": {
-    "id": "Butter Yellow Round Rug",
-    "en": "Butter Yellow Round Rug"
+    "id": "Butter Yellow Rug",
+    "en": "Butter Yellow Rug"
    },
    "category": {
     "key": "set_butter",
@@ -12618,32 +12618,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
@@ -13439,8 +13439,8 @@
   {
    "id": "set_red_rug",
    "name": {
-    "id": "Red Gingham Round Rug",
-    "en": "Red Gingham Round Rug"
+    "id": "Red Gingham Rug",
+    "en": "Red Gingham Rug"
    },
    "category": {
     "key": "set_red",
@@ -13463,32 +13463,32 @@
     {
      "id": "set_sky_rug",
      "color": "Sky Blue",
-     "name": "Sky Blue Round Rug"
+     "name": "Sky Blue Rug"
     },
     {
      "id": "set_pink_rug",
      "color": "Sakura Pink",
-     "name": "Sakura Pink Round Rug"
+     "name": "Sakura Pink Rug"
     },
     {
      "id": "set_mint_rug",
      "color": "Mint",
-     "name": "Mint Round Rug"
+     "name": "Mint Rug"
     },
     {
      "id": "set_lilac_rug",
      "color": "Lilac",
-     "name": "Lilac Round Rug"
+     "name": "Lilac Rug"
     },
     {
      "id": "set_butter_rug",
      "color": "Butter Yellow",
-     "name": "Butter Yellow Round Rug"
+     "name": "Butter Yellow Rug"
     },
     {
      "id": "set_red_rug",
      "color": "Red Gingham",
-     "name": "Red Gingham Round Rug"
+     "name": "Red Gingham Rug"
     }
    ],
    "assets": {
