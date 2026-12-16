@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evanthe · Server Minecraft Java & Bedrock</title>
-<meta name="description" content="Evanthe: server Minecraft survival dengan skill Lv 100, Guild, gacha skin, Battle Pass, Weekly Boss, dan hamster. Java & Bedrock.">
+<meta name="description" content="Evanthe: server Minecraft survival cozy dengan 8 biome buatan sendiri, 350+ furnitur, skill Lv 100, quest harian, dan Weekly Boss. Java & Bedrock.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Evanthe">
 <meta property="og:title" content="Evanthe · Minecraft server">
-<meta property="og:description" content="Survival + skill Lv 100, Guild, Starfall Wish, Battle Pass, Weekly Boss, hamster. Java & Bedrock · irminsul.arqonara.com">
+<meta property="og:description" content="Survival cozy dengan 8 biome baru, 350+ furnitur, skill Lv 100, dan quest harian. Java & Bedrock · irminsul.arqonara.com">
 <meta property="og:url" content="https://evanthe.my.id/">
-<meta property="og:image" content="https://evanthe.my.id/img/og.png">
+<meta property="og:image" content="https://evanthe.my.id/img/og-1216.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://evanthe.my.id/img/og.png">
+<meta name="twitter:image" content="https://evanthe.my.id/img/og-1216.png">
 <meta name="theme-color" content="#fffafd">
 <link rel="icon" href="favicon.ico?v=1215a" sizes="any">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1215a">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1216a">
+<link rel="stylesheet" href="assets/site.css?v=1216b">
 <script>
 /* link lama (#files, #update, #changelog) sekarang ada di tutorial.html */
 if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.replace("tutorial.html" + location.hash);
@@ -59,8 +59,8 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
     <div class="fl" data-depth="2" style="top:6%;right:7%"><img class="shotf" src="img/shots/gacha-sm.webp" width="230" height="129" alt=""></div>
     <div class="fl hide-sm" data-depth="1" style="top:44%;left:3%"><span class="chip" style="background:var(--berry)">★5</span></div>
     <div class="fl hide-sm" data-depth="1.4" style="top:40%;right:4%"><span class="chip" style="background:var(--mustard);color:var(--ink)">+100 Rex</span></div>
-    <div class="fl hide-sm" data-depth="3" style="bottom:8%;left:12%"><img class="shotf" src="img/shots/pass-sm.webp" width="210" height="118" alt=""></div>
-    <div class="fl hide-sm" data-depth="1.6" style="bottom:10%;right:14%"><img class="shotf" src="img/shots/skills-sm.webp" width="200" height="113" alt=""></div>
+    <div class="fl hide-sm" data-depth="3" style="bottom:8%;left:12%"><img class="shotf" src="img/biome/jamur.webp" width="210" height="118" alt=""></div>
+    <div class="fl hide-sm" data-depth="1.6" style="bottom:10%;right:14%"><img class="shotf" src="img/biome/lavender.webp" width="200" height="113" alt=""></div>
   </div>
   <div class="copy">
     <span class="eyebrow"><i></i><span data-t="eyebrow">Server Minecraft · Java & Bedrock</span></span>
@@ -71,12 +71,33 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
       <a class="btn-ev hot" href="tutorial.html"><span data-t="ctaJoin" data-ls>Cara masuk</span><span class="arr">→</span></a>
       <a class="btn-ev ghost" href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
     </div>
-    <div class="addr-chip"><span>Java</span><code translate="no">irminsul.arqonara.com:25229</code><button type="button" data-copytext="irminsul.arqonara.com:25229" data-t="copy">Salin</button></div>
+    <div class="addrs">
+      <div class="addr-chip"><span>Java</span><code translate="no">irminsul.arqonara.com:25229</code><button type="button" data-copytext="irminsul.arqonara.com:25229" data-t="copy">Salin</button></div>
+      <div class="addr-chip"><span>Bedrock</span><code translate="no">irminsul.arqonara.com · port 25367</code><button type="button" data-copytext="irminsul.arqonara.com" data-t="copy">Salin</button></div>
+    </div>
   </div>
   <div class="scroll-hint" aria-hidden="true" data-t="scroll">Skrol ↓</div>
 </header>
 
 <div class="elastic" aria-hidden="true"><svg><path/></svg></div>
+
+<!-- ================= BARU DI 1.1.24 ================= -->
+<section class="sec wrap" id="baru" aria-labelledby="h-new">
+  <div class="kicker" data-t="newK">Baru di Evanthe</div>
+  <h2 class="h-big" id="h-new" data-t="newH"></h2>
+  <p class="new-p" data-t="newP"></p>
+  <div class="biomes">
+    <figure class="big" data-reveal="0"><img src="img/biome/puncak.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_puncak"></b><span data-t="b_puncakd"></span></figcaption></figure>
+    <figure data-reveal="1"><img src="img/biome/jamur.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_jamur"></b><span data-t="b_jamurd"></span></figcaption></figure>
+    <figure data-reveal="2"><img src="img/biome/salju.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_salju"></b><span data-t="b_saljud"></span></figcaption></figure>
+    <figure data-reveal="3"><img src="img/biome/lavender.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_lavender"></b><span data-t="b_lavenderd"></span></figcaption></figure>
+    <figure data-reveal="0"><img src="img/biome/pantai.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_pantai"></b><span data-t="b_pantaid"></span></figcaption></figure>
+    <figure data-reveal="1"><img src="img/biome/rawa.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_rawa"></b><span data-t="b_rawad"></span></figcaption></figure>
+    <figure data-reveal="2"><img src="img/biome/danau.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_danau"></b><span data-t="b_danaud"></span></figcaption></figure>
+    <figure class="wide" data-reveal="3"><img src="img/biome/onsen.webp" width="854" height="480" alt="" loading="lazy" decoding="async" data-zoom><figcaption><b data-t="b_onsen"></b><span data-t="b_onsend"></span></figcaption></figure>
+  </div>
+  <p class="new-note" data-t="newNote"></p>
+</section>
 
 <!-- ================= INTRO ================= -->
 <section class="sec wrap" aria-labelledby="h-intro">
@@ -158,6 +179,7 @@ if (/^#(files|update|changelog|p-bed|p-java)$/.test(location.hash)) location.rep
     <li><span data-t="m5" data-vf data-stagger="last"></span><small data-t="m5d"></small></li>
     <li><span data-t="m6" data-vf data-stagger="center"></span><small data-t="m6d"></small></li>
     <li><span data-t="m7" data-vf></span><small data-t="m7d"></small></li>
+    <li><span data-t="m9" data-vf></span><small data-t="m9d"></small></li>
     <li><span data-t="m8" data-vf data-stagger="last"></span><small data-t="m8d"></small></li>
   </ul></div>
 </section>
@@ -209,7 +231,19 @@ ms: {
   eyebrow:"Server Minecraft · Java & Bedrock",
   rotPre:"Survival yang",
   rot:["seronok ✽","santai","penuh skill","bersama kawan","bukan pay-to-win"],
-  lead:"Survival biasa, tapi dengan banyak bonus: skill sampai Lv 100, quest Guild, gacha skin, Battle Pass, Weekly Boss dan hamster peliharaan. Semuanya dari satu mod, dan mod itu dikemas kini sendiri.",
+  lead:"Jelajah 8 biome buatan sendiri, bina rumah dengan 350+ perabot, naikkan skill sampai Lv 100, dan selesaikan quest harian bersama kawan. Java dan Bedrock boleh main sama-sama.",
+  newK:"Baru di Evanthe ✽", newH:"8 biome baru untuk <em>diterokai</em>.",
+  newP:"Setiap biome ada haiwan dengan warna sendiri dan seorang penduduk yang tinggal di rumahnya. Klik kanan penduduk itu untuk berdagang guna emerald.",
+  b_puncak:"Puncak Lengkung", b_puncakd:"Gunung tinggi dan gerbang batu, rumah Rowan si pendaki",
+  b_jamur:"Hutan Cendawan Ajaib", b_jamurd:"Cendawan gergasi dan katak pastel, rumah Mimi",
+  b_salju:"Salju Kristal", b_saljud:"Pokok biru dan serigala ais, rumah Neve",
+  b_lavender:"Padang Lavender", b_lavenderd:"Lembu dan ayam ungu, rumah Lila",
+  b_pantai:"Pantai Tropika", b_pantaid:"Petik kelapa, kucing krim, gerai Koko",
+  b_rawa:"Paya Jingga", b_rawad:"Katak dan lembu jingga, rumah Ember",
+  b_danau:"Danau Pelangi", b_danaud:"Ayam pelbagai warna, rumah Old Finn",
+  b_onsen:"Mata Air Panas", b_onsend:"Kolam panas di tengah hutan, rumah Yuna",
+  newNote:"Biome baharu muncul di kawasan yang belum pernah diterokai. Guna /rtp untuk pergi jauh. Foto diambil di Java; di Bedrock, haiwannya kelihatan dengan warna biasa.",
+  m9:"350+ perabot", m9d:"Boleh duduk, tidur dan memasak, untuk setiap gaya rumah",
   ctaJoin:"Cara masuk", scroll:"Skrol ↓",
   introK:"Apa itu Evanthe",
   introP:"Main, naik level, kumpul Rex dan Astral, lepas tu tayang skin baharu. Semua yang dijual hanyalah <b>rupa atau mata wang</b>, tidak pernah kuasa tambahan.",
@@ -236,7 +270,19 @@ id: {
   eyebrow:"Server Minecraft · Java & Bedrock",
   rotPre:"Survival yang",
   rot:["seru ✽","santai","penuh skill","bareng teman","bukan pay-to-win"],
-  lead:"Survival biasa, tapi dengan banyak bonus: skill sampai Lv 100, quest Guild, gacha skin, Battle Pass, Weekly Boss, sampai hamster peliharaan. Semuanya dari satu mod, dan mod-nya update sendiri.",
+  lead:"Jelajahi 8 biome buatan sendiri, bangun rumah dengan 350+ furnitur, naikin skill sampai Lv 100, dan selesaikan quest harian bareng teman. Java dan Bedrock bisa main bareng.",
+  newK:"Baru di Evanthe ✽", newH:"8 biome baru buat <em>dijelajahi</em>.",
+  newP:"Tiap biome punya hewan dengan warna sendiri dan satu penduduk yang tinggal di rumahnya. Klik kanan penduduk itu buat berdagang pakai emerald.",
+  b_puncak:"Puncak Lengkung", b_puncakd:"Gunung tinggi dan gapura batu, rumah Rowan si pendaki",
+  b_jamur:"Hutan Jamur Ajaib", b_jamurd:"Jamur raksasa dan katak pastel, rumah Mimi",
+  b_salju:"Salju Kristal", b_saljud:"Pohon biru dan serigala es, rumah Neve",
+  b_lavender:"Padang Lavender", b_lavenderd:"Sapi dan ayam ungu, rumah Lila",
+  b_pantai:"Pantai Tropis", b_pantaid:"Petik kelapa, kucing krem, warung Koko",
+  b_rawa:"Rawa Jingga", b_rawad:"Katak dan sapi jingga, rumah Ember",
+  b_danau:"Danau Pelangi", b_danaud:"Ayam warna-warni, rumah Old Finn",
+  b_onsen:"Mata Air Panas", b_onsend:"Kolam hangat di tengah hutan, rumah Yuna",
+  newNote:"Biome baru muncul di wilayah yang belum pernah dijelajahi. Pakai /rtp buat pergi jauh. Foto diambil di Java; di Bedrock, hewannya tampil dengan warna biasa.",
+  m9:"350+ furnitur", m9d:"Bisa diduduki, ditiduri, dan dipakai masak, buat tiap gaya rumah",
   ctaJoin:"Cara masuk", scroll:"Scroll ↓",
   introK:"Apa itu Evanthe",
   introP:"Main, naik level, kumpulin Rex dan Astral, terus pamerin skin baru. Semua yang dijual cuma <b>tampilan atau mata uang</b>, nggak pernah nambah kekuatan.",
@@ -263,7 +309,19 @@ en: {
   eyebrow:"Minecraft server · Java & Bedrock",
   rotPre:"Survival that's",
   rot:["fun ✽","chill","full of skills","better with friends","never pay-to-win"],
-  lead:"Plain survival with lots of extras: skills up to Lv 100, Guild quests, skin gacha, a Battle Pass, a Weekly Boss and pet hamsters. It all comes from one mod, and that mod updates itself.",
+  lead:"Explore 8 handmade biomes, build a home with 350+ pieces of furniture, level skills to Lv 100 and finish daily quests with friends. Java and Bedrock play together.",
+  newK:"New on Evanthe ✽", newH:"8 new biomes to <em>explore</em>.",
+  newP:"Each biome has animals in their own colours and one villager living in a house there. Right-click the villager to trade with emeralds.",
+  b_puncak:"Arched Peaks", b_puncakd:"Tall mountains and stone arches, home of Rowan the climber",
+  b_jamur:"Magic Mushroom Forest", b_jamurd:"Giant mushrooms and pastel frogs, home of Mimi",
+  b_salju:"Crystal Snow", b_saljud:"Blue trees and ice wolves, home of Neve",
+  b_lavender:"Lavender Fields", b_lavenderd:"Purple cows and chickens, home of Lila",
+  b_pantai:"Tropical Beach", b_pantaid:"Coconuts to pick, cream cats, Koko's stall",
+  b_rawa:"Amber Marsh", b_rawad:"Orange frogs and cows, home of Ember",
+  b_danau:"Rainbow Lake", b_danaud:"Chickens in many colours, home of Old Finn",
+  b_onsen:"Hot Springs", b_onsend:"Warm pools deep in the forest, home of Yuna",
+  newNote:"New biomes appear in areas nobody has explored yet. Use /rtp to travel far. Photos are from Java; on Bedrock the animals show in their usual colours.",
+  m9:"350+ furniture", m9d:"Sit, sleep and cook on it, for every style of home",
   ctaJoin:"How to join", scroll:"Scroll ↓",
   introK:"What is Evanthe",
   introP:"Play, level up, collect Rex and Astral, then show off a new skin. Everything for sale is <b>a look or a currency</b>, never extra power.",
