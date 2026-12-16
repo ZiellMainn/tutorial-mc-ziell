@@ -166,11 +166,14 @@ tr:last-child td{border-bottom:0}
 .tblwrap{overflow-x:auto}
 .dl{display:inline-block;text-decoration:none;background:var(--sun);color:#1b2230;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:4px 14px;font-weight:800;white-space:nowrap}
 .dl.off{background:var(--panel);color:var(--muted);box-shadow:none;border-style:dashed;pointer-events:none}
+#changelog{scroll-margin-top:120px}
 .cl{margin:12px 0}
 .cl h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cl .tag{font:800 12px "Nunito",sans-serif;border:2px solid var(--line);padding:0 7px;background:var(--sun);color:#1b2230}
 .cl .tag.srv{background:var(--leaf);color:#fff}
 .cl time{color:var(--muted);font-size:14px}
+.cl-img{display:grid;gap:12px;margin:14px 0 6px}
+.cl-img img{display:block;width:100%;height:auto;border-radius:14px}
 details{background:var(--panel);border:3px solid var(--line);margin:10px 0;padding:10px 16px}
 summary{cursor:pointer;font-weight:800}
 footer{color:var(--muted);font-size:14px;margin-top:40px}
@@ -675,8 +678,33 @@ var FILES = [
    CHANGELOG  (versi baharu di PALING ATAS)
    - "jenis": "klien" atau "server".
    - "perkara": senarai ayat, atau { ms:[...], id:[...], en:[...] }.
+   - "gambar" (pilihan): [[nama di img/changelog tanpa .webp, alt, lebar, tinggi], ...].
    ===================================================================== */
 var CHANGELOG = [
+  { versi: "1.1.24", tarikh: "2026-12-16", jenis: "server",
+    gambar: [["1124-tur","8 new biomes",720,405],["1124-biome","8 new biomes",1916,778],["1124-villager","Villagers",1916,778],["1124-item","New items",1916,1248]],
+    perkara: {
+      ms: ["8 biome baharu: Arched Peaks, Magic Mushroom Forest, Crystal Snow, Lavender Fields, Tropical Beach, Amber Marsh, Rainbow Lake dan Hot Springs.",
+           "Biome baharu hanya muncul di kawasan yang belum pernah diterokai. Taip /rtp untuk pergi jauh.",
+           "8 penduduk baharu, seorang di setiap biome, lengkap dengan rumahnya. Klik kanan untuk berdagang guna emerald; stok diisi semula setiap hari.",
+           "Haiwan dengan warna sendiri: lembu ungu, serigala ais, katak pastel, ayam pelbagai warna dan lain-lain.",
+           "Item baharu: Coconut (petik dari pokoknya, boleh dimakan), 4 Mushroom Cap dan 6 daun berwarna.",
+           "Ahli Starfall: armor Mage dalam 7 warna, staff dan scythe, serta warna baharu untuk senjata dan set haiwan. Pilih di Wardrobe, tab VIP, atau taip /starfall sets.",
+           "Bedrock: haiwan kelihatan dengan warna biasa."],
+      id: ["8 biome baru: Arched Peaks, Magic Mushroom Forest, Crystal Snow, Lavender Fields, Tropical Beach, Amber Marsh, Rainbow Lake, dan Hot Springs.",
+           "Biome baru cuma muncul di wilayah yang belum pernah dijelajahi. Ketik /rtp buat pergi jauh.",
+           "8 penduduk baru, satu di tiap biome, lengkap dengan rumahnya. Klik kanan buat berdagang pakai emerald; stoknya terisi lagi tiap hari.",
+           "Hewan dengan warna sendiri: sapi ungu, serigala es, katak pastel, ayam warna-warni, dan lainnya.",
+           "Item baru: Coconut (petik dari pohonnya, bisa dimakan), 4 Mushroom Cap, dan 6 daun warna-warni.",
+           "Member Starfall: armor Mage 7 warna, staff dan scythe, serta warna baru buat senjata dan set hewan. Pilih di Wardrobe, tab VIP, atau ketik /starfall sets.",
+           "Bedrock: hewannya tampil dengan warna biasa."],
+      en: ["8 new biomes: Arched Peaks, Magic Mushroom Forest, Crystal Snow, Lavender Fields, Tropical Beach, Amber Marsh, Rainbow Lake and Hot Springs.",
+           "New biomes only appear in areas nobody has explored yet. Type /rtp to travel far.",
+           "8 new villagers, one in each biome, each with their own house. Right-click to trade with emeralds; stock refills every day.",
+           "Animals in their own colours: purple cows, ice wolves, pastel frogs, colourful chickens and more.",
+           "New items: Coconut (pick it from the tree, you can eat it), 4 Mushroom Caps and 6 coloured leaves.",
+           "Starfall members: Mage armor in 7 colours, a staff and scythe, plus new colours for weapons and animal sets. Choose in the Wardrobe, VIP tab, or type /starfall sets.",
+           "Bedrock: animals show in their usual colours."] } },
   { versi: "1.0.53", tarikh: "2026-11-29", jenis: "server", perkara: {
       ms: ["Duduk di tangga atau slab bawah: klik kanan dengan tangan kosong, tekan Shift untuk berdiri. /sit untuk duduk di tempat. Ciri ini di server, jadi pemain v1.0.51 pun boleh duduk.",
            "Pilihan (klien): theme tidak lagi bertukar sendiri.",
@@ -1119,7 +1147,18 @@ en: {
       box.appendChild(h);
       var ul=document.createElement('ul');
       (pick(c.perkara,lang)||[]).forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
-      box.appendChild(ul);cl.appendChild(box);
+      box.appendChild(ul);
+      if(c.gambar){
+        var g=document.createElement('div');g.className='cl-img';
+        c.gambar.forEach(function(x){
+          var a=document.createElement('a'),im=document.createElement('img');
+          a.href=im.src='img/changelog/'+x[0]+'.webp';a.target='_blank';a.rel='noopener';
+          im.alt=x[1];im.width=x[2];im.height=x[3];
+          a.appendChild(im);g.appendChild(a);
+        });
+        box.appendChild(g);
+      }
+      cl.appendChild(box);
     });
   }
 
