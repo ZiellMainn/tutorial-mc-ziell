@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1213a">
+<link rel="stylesheet" href="assets/site.css?v=1216a">
 </head>
 <body class="ev">
 
@@ -31,6 +31,7 @@
       <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
       <a href="topup.html" aria-current="page"><span data-t="shop" data-ls>Top up</span></a>
       <a href="furniture.html"><span data-t="furn" data-ls>Furniture</span></a>
+      <a href="skins.html"><span data-t="skin" data-ls>Skin</span></a>
       <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
     </div>
     <div class="langs" role="group" aria-label="Language">
@@ -97,6 +98,7 @@
       <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
       <li><a href="topup.html" data-t="shop">Top up</a></li>
       <li><a href="furniture.html" data-t="furn">Furniture</a></li>
+      <li><a href="skins.html" data-t="skin">Skin</a></li>
       <li><a href="recipes.html" data-t="rec">Recipes</a></li>
       <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
     </ul>
@@ -192,7 +194,7 @@ ms:{
   s2h:"Bayar", s2p:"Imbas QRIS dengan e-wallet atau m-banking apa saja, bayar tepat jumlahnya.",
   s3h:"Hantar bukti", s3p:"Muat naik tangkapan skrin bukti bayar terus di halaman ini. Selepas disemak, hadiah dihantar ke akaun Minecraft kamu paling lambat 1 × 24 jam. Battle Pass Premium boleh juga ditebus dengan <code>/pass redeem &lt;kod&gt;</code>.",
   offline:"<b>Bayaran disemak oleh admin.</b> Tekan Beli, imbas QRIS, kemudian muat naik bukti bayar di sini. Pesanan dihantar dalam 1 × 24 jam.",
-  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
+  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catSeries:"Siri Skin", seeSkins:"Lihat semua warna", catBundle:"Bundle", buy:"Beli",
   coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal",
   orderTxt:"Top up Evanthe\nNo. order: {order}\nPakej: {nama}\nNominal: {harga}\nNama Minecraft: {user}",
   faqK:"Soalan", faqH:"Soalan <em>lazim</em>",
@@ -213,7 +215,7 @@ id:{
   s2h:"Bayar", s2p:"Scan QRIS pakai e-wallet atau m-banking apa aja, bayar pas sesuai nominal.",
   s3h:"Kirim bukti", s3p:"Upload screenshot bukti bayar langsung di halaman ini. Setelah dicek, hadiah dikirim ke akun Minecraft-mu paling lambat 1 × 24 jam. Battle Pass Premium juga bisa ditukar pakai <code>/pass redeem &lt;kode&gt;</code>.",
   offline:"<b>Pembayaran dicek admin.</b> Tekan Beli, scan QRIS, lalu upload bukti bayar di sini. Pesanan dikirim dalam 1 × 24 jam.",
-  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundle", buy:"Beli",
+  catAll:"Semua", catRex:"Rex", catPass:"Battle Pass", catSeries:"Skin Series", seeSkins:"Lihat semua warna", catBundle:"Bundle", buy:"Beli",
   coH:"Beli", coName:"Nama Minecraft (ign)", cancel:"Batal",
   orderTxt:"Top up Evanthe\nNo. order: {order}\nPaket: {nama}\nNominal: {harga}\nNama Minecraft: {user}",
   faqK:"Pertanyaan", faqH:"Yang sering <em>ditanya</em>",
@@ -234,7 +236,7 @@ en:{
   s2h:"Pay", s2p:"Scan the QRIS with any Indonesian e-wallet or mobile banking app and pay the exact amount.",
   s3h:"Send proof", s3p:"Upload a screenshot of the payment right on this page. Once checked, your reward is sent to your Minecraft account within 1 × 24 hours. The Premium Battle Pass can also be redeemed with <code>/pass redeem &lt;code&gt;</code>.",
   offline:"<b>Payments are checked by the admin.</b> Press Buy, scan the QRIS, then upload your payment proof here. Orders arrive within 1 × 24 hours.",
-  catAll:"All", catRex:"Rex", catPass:"Battle Pass", catBundle:"Bundles", buy:"Buy",
+  catAll:"All", catRex:"Rex", catPass:"Battle Pass", catSeries:"Skin Series", seeSkins:"See every colour", catBundle:"Bundles", buy:"Buy",
   coH:"Buy", coName:"Minecraft name (ign)", cancel:"Cancel",
   orderTxt:"Evanthe top up\nOrder no.: {order}\nPack: {nama}\nAmount: {harga}\nMinecraft name: {user}",
   faqK:"Questions", faqH:"Frequently <em>asked</em>",
@@ -251,7 +253,7 @@ en:{
 };
 </script>
 <script src="assets/kontak.js?v=1212b"></script>
-<script src="assets/fx.js?v=1214a"></script>
+<script src="assets/fx.js?v=1216a"></script>
 <script>
 (function(){
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
@@ -274,7 +276,7 @@ en:{
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function pick(v){ return typeof v === "object" ? (v[EV.lang()] || v.id || "") : v; }
   function renderCats(){
-    var list = [["all","catAll"],["rex","catRex"],["starfall","catStarfall"],["pass","catPass"],["bundle","catBundle"]];
+    var list = [["all","catAll"],["rex","catRex"],["starfall","catStarfall"],["pass","catPass"],["series","catSeries"],["bundle","catBundle"]];
     cats.innerHTML = "";
     list.forEach(function(c){
       if (c[0] !== "all" && !CATALOG.some(function(x){ return x.kategori === c[0]; })) return;
@@ -289,8 +291,8 @@ en:{
     CATALOG.filter(function(x){ return cat === "all" || x.kategori === cat; }).forEach(function(x, i){
       var el = document.createElement("article"); el.className = "item";
       el.innerHTML = (x.label ? '<span class="badge-ev">'+esc(x.label)+'</span>' : '') +
-        '<div class="art" style="background:'+esc(x.warna)+'">'+esc(x.ikon)+'<small>'+esc(x.kategori)+'</small></div>' +
-        '<h3>'+esc(x.nama)+'</h3><p>'+esc(pick(x.isi))+'</p>' +
+        '<div class="art" style="background:'+esc(x.warna)+'">'+(x.gambar ? '<img src="'+esc(x.gambar)+'" alt="">' : esc(x.ikon))+'<small>'+esc(x.kategori)+'</small></div>' +
+        '<h3>'+esc(x.nama)+'</h3><p>'+esc(pick(x.isi))+(x.kategori === "series" ? ' <a href="skins.html#'+esc(x.id.slice(7))+'">'+esc(EV.t("seeSkins"))+'</a>' : '')+'</p>' +
         '<div class="row"><span class="price">'+(coret(x) ? '<s>'+coret(x)+'</s>' : '')+main(x)+(alt(x) ? '<small class="alt">≈ '+alt(x)+'</small>' : '')+'</span>' +
         '<span class="buys"><button type="button" class="add-cart" aria-label="'+esc(EV.t("addCart"))+'" title="'+esc(EV.t("addCart"))+'">🛒<b>+</b></button>' +
         '<button type="button" class="btn-ev"><span>'+esc(EV.t("buy"))+'</span></button></span></div>';

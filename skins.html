@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin Catalog · Evanthe</title>
+<meta name="description" content="Every skin on the Evanthe Minecraft server in every colour: gacha, Battle Pass and VIP series.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evanthe">
+<meta property="og:title" content="Skin Catalog · Evanthe">
+<meta property="og:description" content="Every skin on the Evanthe Minecraft server in every colour: gacha, Battle Pass and VIP series.">
+<meta property="og:url" content="https://evanthe.my.id/skins.html">
+<meta property="og:image" content="https://evanthe.my.id/img/og.png">
+<meta name="theme-color" content="#fffafd">
+<link rel="icon" href="favicon.ico?v=1215c" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=1215c">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png?v=1215c">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=1215c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1216a">
+</head>
+<body class="ev">
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <a class="logo" href="./"><img src="assets/logo.svg?v=1215c" alt="">Evanthe</a>
+    <div class="links">
+      <a href="./"><span data-t="home" data-ls>Utama</span></a>
+      <a href="tutorial.html"><span data-t="tut" data-ls>Cara masuk</span></a>
+      <a href="topup.html"><span data-t="shop" data-ls>Top up</span></a>
+      <a href="furniture.html"><span data-t="furn" data-ls>Furniture</span></a>
+      <a href="skins.html" aria-current="page"><span data-t="skin" data-ls>Skin</span></a>
+      <a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener"><span data-t="dc" data-ls>Discord</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ms">BM</button><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+<header class="doc-hero wrap">
+  <div class="kicker" data-t="skin">Skin</div>
+  <h1 class="h-big" data-t="h1">Katalog <em>Skin</em></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="stats fc-stats">
+    <div class="stat"><b id="skN">…</b><span data-t="nSkins"></span></div>
+    <div class="stat"><b id="skD">…</b><span data-t="nDesigns"></span></div>
+  </div>
+</header>
+<div class="elastic" aria-hidden="true"><svg><path/></svg></div>
+
+<main class="wrap fc">
+  <div class="fc-bar">
+    <label class="fc-search"><span class="sr" data-t="q"></span><input type="search" id="skQ" autocomplete="off"></label>
+  </div>
+  <div class="fc-row">
+    <span class="fc-lbl" data-t="from"></span>
+    <div class="cats fc-cats" role="group" id="skFrom"></div>
+  </div>
+  <div class="fc-row">
+    <span class="fc-lbl" data-t="series"></span>
+    <div class="cats fc-cats" role="group" id="skSeries"></div>
+  </div>
+  <p class="fc-note" data-t="note"></p>
+  <p class="fc-count" id="skCount" aria-live="polite"></p>
+  <div id="skList"></div>
+</main>
+
+</div><!-- /page -->
+
+<dialog class="co fc-dlg" id="skDlg" aria-labelledby="skName">
+  <div class="fc-dbox">
+    <button type="button" class="fc-x" id="skX" aria-label="Close">×</button>
+    <div class="fc-dart"><div class="fc-dimg"><img id="skImg" alt="" width="440" height="440"></div></div>
+    <div class="fc-dbody">
+      <div class="fc-dtop"><span class="fc-tag" id="skTag"></span><span class="fc-dstars" id="skStars"></span></div>
+      <h3 id="skName"></h3>
+      <p class="sk-col" id="skCol"></p>
+      <p class="fc-dhow" id="skHow"></p>
+      <div class="fc-vars"><p class="fc-vlbl" id="skVl"></p><div class="fc-vgrid" id="skVars"></div></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+window.PAGE_T = {
+  ms:{h1:"Katalog <em>Skin</em>", lead:"Semua skin di Evanthe dalam setiap warna. Pemain Bedrock boleh tengok rupanya di sini sebelum gacha.", nSkins:"skin", nDesigns:"reka bentuk",
+      q:"Cari, contoh: scythe, sayap, sapphire", from:"Cara dapat", series:"Siri", note:"Skin hanya rupa, tiada bonus damage atau stat. Tekan kad untuk lihat semua warna.",
+      all:"Semua", gacha:"Gacha", pass:"Battle Pass", vip:"Siri VIP", colors:"{n} warna", color1:"1 warna", shown:"{n} reka bentuk", none:"Tiada yang sepadan. Cuba perkataan lain.", err:"Gagal memuatkan skin. Muat semula halaman."},
+  id:{h1:"Katalog <em>Skin</em>", lead:"Semua skin di Evanthe dalam semua warna. Pemain Bedrock bisa lihat bentuknya di sini sebelum gacha.", nSkins:"skin", nDesigns:"desain",
+      q:"Cari, misalnya: scythe, sayap, sapphire", from:"Cara dapat", series:"Series", note:"Skin cuma tampilan, nggak ada bonus damage atau stat. Klik kartu buat lihat semua warnanya.",
+      all:"Semua", gacha:"Gacha", pass:"Battle Pass", vip:"Series VIP", colors:"{n} warna", color1:"1 warna", shown:"{n} desain", none:"Nggak ada yang cocok. Coba kata lain.", err:"Gagal memuat skin. Muat ulang halamannya."},
+  en:{h1:"Skin <em>Catalog</em>", lead:"Every skin on Evanthe in every colour. Bedrock players can see how they look here before wishing.", nSkins:"skins", nDesigns:"designs",
+      q:"Search, e.g. scythe, wings, sapphire", from:"How to get", series:"Series", note:"Skins are looks only, with no damage or stat bonus. Tap a card to see every colour.",
+      all:"All", gacha:"Gacha", pass:"Battle Pass", vip:"VIP series", colors:"{n} colours", color1:"1 colour", shown:"{n} designs", none:"Nothing matches. Try another word.", err:"Could not load the skins. Reload the page."}
+};
+</script>
+<footer class="foot">
+  <p class="note-s" data-t="fnote"></p>
+  <div class="in">
+    <ul>
+      <li><a href="./" data-t="home">Utama</a></li>
+      <li><a href="tutorial.html" data-t="tut">Cara masuk</a></li>
+      <li><a href="topup.html" data-t="shop">Top up</a></li>
+      <li><a href="furniture.html" data-t="furn">Furniture</a></li>
+      <li><a href="skins.html" data-t="skin">Skin</a></li>
+      <li><a href="recipes.html" data-t="rec">Recipes</a></li>
+      <li><a href="https://discord.gg/GD69PUf7f" target="_blank" rel="noopener" data-t="dc">Discord</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html" data-t="faq">FAQ</a></li>
+      <li><a href="kontak.html" data-t="kontak">Kontak</a></li>
+      <li><a href="syarat.html" data-t="syarat">Syarat &amp; Ketentuan</a></li>
+      <li><a href="refund.html" data-t="refund">Kebijakan Refund</a></li>
+      <li><a href="admin/" rel="nofollow">Admin</a></li>
+    </ul>
+    <ul>
+      <li><a href="tutorial.html#files" data-t="files">Fail mod</a></li>
+      <li><a href="tutorial.html#changelog" data-t="log">Changelog</a></li>
+    </ul>
+  </div>
+  <div class="big" aria-hidden="true">evanthe</div>
+</footer>
+
+<script src="assets/fx.js?v=1216a"></script>
+<script src="assets/skins.js?v=1216a"></script>
+<script src="assets/chat.js?v=1215c"></script>
+</body>
+</html>

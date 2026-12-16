@@ -596,3 +596,10 @@ button.rc-ing:hover{border-color:var(--pumpkin)}
 .rc-txt{font-size:13.5px;font-variation-settings:"wght" 560}
 .rc-furn{margin:22px 0 0}
 .rc-furn a{color:var(--berry);font-variation-settings:"wght" 640}
+
+/* ---------- Katalog Skin (skins.html) ---------- */
+.sk-dots{display:flex;flex-wrap:wrap;gap:4px;padding:2px}
+.sk-dots i{width:13px;height:13px;border-radius:50%;background:var(--c);border:1px solid rgba(59,36,68,.22)}
+.sk-col{margin:0;color:var(--ink2);font-variation-settings:"wght" 600}
+#skDlg .fc-v{width:60px;height:60px}
+.item .art img{width:100%;height:100%;object-fit:contain}

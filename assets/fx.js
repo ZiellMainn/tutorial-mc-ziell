@@ -14,13 +14,13 @@
 
   /* ---------- teks nav & footer (sama di semua halaman) ---------- */
   var NAV = {
-    ms:{dc:"Discord",dcJoin:"Sertai Discord",home:"Utama",tut:"Cara masuk",shop:"Top up",furn:"Perabot",rec:"Resipi",log:"Changelog",files:"Fail mod",copy:"Salin",copied:"Disalin ✓",
+    ms:{dc:"Discord",dcJoin:"Sertai Discord",home:"Utama",tut:"Cara masuk",shop:"Top up",furn:"Perabot",skin:"Skin",rec:"Resipi",log:"Changelog",files:"Fail mod",copy:"Salin",copied:"Disalin ✓",
         fnote:"Evanthe ialah server Minecraft komuniti. Bukan produk rasmi Minecraft, tidak berkaitan dengan Mojang atau Microsoft.",
         fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server",faq:"Soalan lazim",kontak:"Hubungi kami",syarat:"Terma & syarat",refund:"Polisi refund"},
-    id:{dc:"Discord",dcJoin:"Gabung Discord",home:"Beranda",tut:"Cara masuk",shop:"Top up",furn:"Furnitur",rec:"Resep",log:"Changelog",files:"File mod",copy:"Salin",copied:"Tersalin ✓",
+    id:{dc:"Discord",dcJoin:"Gabung Discord",home:"Beranda",tut:"Cara masuk",shop:"Top up",furn:"Furnitur",skin:"Skin",rec:"Resep",log:"Changelog",files:"File mod",copy:"Salin",copied:"Tersalin ✓",
         fnote:"Evanthe adalah server Minecraft komunitas. Bukan produk resmi Minecraft, tidak berafiliasi dengan Mojang atau Microsoft.",
         fserver:"Server",fhelp:"Bantuan",ask:"Tanya di Discord server",faq:"FAQ",kontak:"Kontak",syarat:"Syarat & Ketentuan",refund:"Kebijakan Refund"},
-    en:{dc:"Discord",dcJoin:"Join Discord",home:"Home",tut:"How to join",shop:"Top up",furn:"Furniture",rec:"Recipes",log:"Changelog",files:"Mod files",copy:"Copy",copied:"Copied ✓",
+    en:{dc:"Discord",dcJoin:"Join Discord",home:"Home",tut:"How to join",shop:"Top up",furn:"Furniture",skin:"Skins",rec:"Recipes",log:"Changelog",files:"Mod files",copy:"Copy",copied:"Copied ✓",
         fnote:"Evanthe is a community Minecraft server. Not an official Minecraft product, not affiliated with Mojang or Microsoft.",
         fserver:"Server",fhelp:"Help",ask:"Ask in the server's Discord",faq:"FAQ",kontak:"Contact",syarat:"Terms & Conditions",refund:"Refund Policy"}
   };
