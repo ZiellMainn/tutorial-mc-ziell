@@ -37,12 +37,7 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
-  try { apply(JSON.parse(localStorage.getItem("evServer") || "null")); } catch (e) {}
   fetch(URL, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      if (!d) return;
-      try { localStorage.setItem("evServer", JSON.stringify(d)); } catch (e) {}
-      if (!now) apply(d);
-    }).catch(function(){});
+    .then(apply).catch(function(){});
 })();
