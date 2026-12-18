@@ -90,7 +90,7 @@
   function all(){ $("skQ").placeholder = t("q"); chips(); render(); if (open) show(open[0], open[1], open[2]); }
   EV.onLang(all);
 
-  fetch("skins.json?v=1216a").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+  fetch("skins.json?v=1218a").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
     G = d.groups;
     var items = [].concat.apply([], G.map(function(g){ return g.items; }));
     $("skD").textContent = items.length;
