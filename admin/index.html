@@ -119,6 +119,16 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 30px);max-width:680px;
 .sfrow .nm{flex:1;min-width:0}
 .sfrow .nm b{display:block;word-break:break-all}
 .sfrow .nm small{color:var(--ink2);font-size:13px}
+.prow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.prow.chg{border-color:#f5c6dc;box-shadow:0 0 0 3px #fdeef6}
+.prow .ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.prow .ph b{flex:1}
+.prow .ph small{color:var(--ink2);font-size:12.5px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.pgrid label{display:grid;gap:3px;font-size:12.5px;color:var(--ink2);font-weight:650}
+.pgrid input{font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);width:100%;box-sizing:border-box}
+.pgrid input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.prow .pa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 /* ---------- login ---------- */
 .login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#fde3f0,transparent 50%),var(--cream)}
 .login form{width:100%;max-width:360px;display:grid;gap:12px;background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(196,77,138,.12)}
@@ -172,6 +182,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
       <button type="button" data-f="all" aria-pressed="false">Semua order</button>
       <button type="button" data-f="chat" aria-pressed="false">Chat <span class="n" id="nChat" hidden></span></button>
       <button type="button" data-f="starfall" aria-pressed="false">✦ Starfall</button>
+      <button type="button" data-f="prices" aria-pressed="false">💰 Harga</button>
     </nav>
   </div></header>
   <main>
@@ -214,7 +225,9 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
     admin_pass_missing: "Password admin belum diatur di Supabase (ADMIN_PASS).",
     starfall_file: "Hak Starfall tercatat, tapi file starfall.json gagal ditulis ke server. Coba lagi nanti.",
     need_name: "Isi nama staff dulu.",
-    closed: "Order ini udah ditutup."
+    closed: "Order ini udah ditutup.",
+    bad_price: "Harga nggak valid. Rupiah minimal 1.000, RM lebih dari 0.",
+    bad_coret: "Harga coret harus lebih besar dari harga jual (atau kosongkan)."
   };
   function msg(e){ return ERR[e.message] || ("Gagal: " + e.message); }
 
@@ -280,7 +293,8 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
     open: "Order yang buktinya udah masuk. Cocokkan nominal di bukti bayar dengan Total, lalu tekan Acc.",
     all: "100 order terakhir, yang terbaru di atas.",
     chat: "Pesan dari pengunjung web. Kotak bergaris pink = ada pesan baru.",
-    starfall: "Pemain yang punya Starfall dan sisa harinya."
+    starfall: "Pemain yang punya Starfall dan sisa harinya.",
+    prices: "Ubah harga paket. Harga baru langsung dipakai di halaman Top up dan saat pemain bayar. Order yang sudah dibuat tetap pakai harga lama."
   };
   function card(o){
     var todo = o.status === "pending" || o.status === "failed" || o.status === "waiting_proof";
@@ -376,10 +390,55 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
   function loadStarfall(){
     call("starfall_list").then(function(j){ sf = j; if (filter === "starfall") renderStarfall(); }).catch(function(e){ toast(msg(e)); });
   }
+  /* ---------- harga ---------- */
+  var pr = null, KURS = 4400;
+  function rpf(n){ return "Rp" + Number(n).toLocaleString("id-ID"); }
+  function renderPrices(){
+    if (!pr) { $("list").innerHTML = '<div class="empty">Memuat…</div>'; return; }
+    $("list").innerHTML = pr.map(function(x, i){
+      var n = x.now || {}, chg = !!x.now;
+      var v = function(k, d){ return n[k] != null ? n[k] : (d == null ? "" : d); };
+      return '<div class="prow' + (chg ? " chg" : "") + '" data-i="' + i + '"><div class="ph"><b>' + esc(x.nama) + '</b>' +
+        '<small>' + (chg ? "diubah · bawaan " + rpf(x.base.harga) + " / RM" + x.base.rm : "harga bawaan") + '</small></div>' +
+        '<div class="pgrid">' +
+        '<label>Harga (Rp)<input inputmode="numeric" data-k="harga" value="' + esc(v("harga", x.base.harga)) + '"></label>' +
+        '<label>Harga (RM)<input inputmode="decimal" data-k="rm" value="' + esc(v("rm", x.base.rm)) + '"></label>' +
+        '<label>Harga coret Rp (opsional)<input inputmode="numeric" data-k="harga_coret" placeholder="kosong = tanpa coret" value="' + esc(v("harga_coret")) + '"></label>' +
+        '<label>Harga coret RM (opsional)<input inputmode="decimal" data-k="rm_coret" placeholder="kosong = tanpa coret" value="' + esc(v("rm_coret")) + '"></label>' +
+        '</div><div class="pa"><button class="btn sm" data-a="save">Simpan</button>' +
+        '<button class="btn sm ghost" data-a="kurs">RM dari kurs ' + KURS.toLocaleString("id-ID") + '</button>' +
+        (chg ? '<button class="btn sm no" data-a="reset">Balik ke harga bawaan</button>' : "") + '</div></div>';
+    }).join("");
+    [].forEach.call($("list").querySelectorAll(".prow"), function(row){
+      var x = pr[+row.dataset.i], get = function(k){ return row.querySelector('[data-k="' + k + '"]').value.trim().replace(/\./g, k.indexOf("rm") === 0 ? "." : "").replace(",", "."); };
+      row.querySelector('[data-a="kurs"]').onclick = function(){
+        var h = Number(get("harga")); if (h) row.querySelector('[data-k="rm"]').value = (Math.round(h / KURS * 10) / 10).toFixed(2);
+        var c = Number(get("harga_coret")); if (c) row.querySelector('[data-k="rm_coret"]').value = (Math.round(c / KURS * 10) / 10).toFixed(2);
+      };
+      row.querySelector('[data-a="save"]').onclick = function(){
+        var b = this, body = { item: x.id, harga: get("harga"), rm: get("rm"), harga_coret: get("harga_coret"), rm_coret: get("rm_coret") };
+        if (!confirm("Ubah harga " + x.nama + " jadi " + rpf(Number(body.harga) || 0) + " / RM" + body.rm + "?\nLangsung berlaku di halaman Top up.")) return;
+        b.disabled = true;
+        call("prices_set", body).then(function(){ toast("Harga " + x.nama + " tersimpan ✓"); loadPrices(); })
+          .catch(function(e){ toast(msg(e)); b.disabled = false; });
+      };
+      var r = row.querySelector('[data-a="reset"]');
+      if (r) r.onclick = function(){
+        if (!confirm("Balikkan " + x.nama + " ke harga bawaan " + rpf(x.base.harga) + "?")) return;
+        r.disabled = true;
+        call("prices_set", { item: x.id, reset: true }).then(function(){ toast("Balik ke harga bawaan ✓"); loadPrices(); })
+          .catch(function(e){ toast(msg(e)); r.disabled = false; });
+      };
+    });
+  }
+  function loadPrices(){
+    call("prices_admin").then(function(j){ pr = j.items || []; if (filter === "prices") renderPrices(); }).catch(function(e){ toast(msg(e)); });
+  }
   function render(){
     $("hint").textContent = chatOpen && filter === "chat" ? "" : (HINT[filter] || "");
     if (filter === "chat") { if (chatOpen) renderThread(); else renderChatList(); return; }
     if (filter === "starfall") return renderStarfall();
+    if (filter === "prices") return renderPrices();
     var open = orders.filter(function(o){ return o.status === "pending" || o.status === "failed"; });
     var show = filter === "open" ? open : orders;
     $("nOpen").hidden = !open.length; $("nOpen").textContent = open.length;
@@ -400,7 +459,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
       orders = j.orders || []; var p = j.panel !== false;
       if (p !== panelOk) { panelOk = p; renderBanners(); }
       if (typeof j.chat_unread === "number") { chatUnread = j.chat_unread; badge(); }
-      if (filter !== "chat") render();
+      if (filter !== "chat" && filter !== "prices") render();
       else if (!chatOpen) loadChats();
     }).catch(function(e){ if (!quiet && e.status !== 401) toast(msg(e)); }).then(function(){ loading = false; });
   }
@@ -456,6 +515,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);b
       filter = b.dataset.f; chatOpen = null;
       if (filter === "chat") { $("list").innerHTML = '<div class="empty">Memuat…</div>'; loadChats(); }
       if (filter === "starfall") { sf = null; loadStarfall(); }
+      if (filter === "prices") { pr = null; loadPrices(); }
       [].forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b); });
       render();
     };

@@ -116,9 +116,9 @@
   /* ---------- tampilan ---------- */
   var css = document.createElement("style");
   css.textContent =
-  ".evc-pill{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:990;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;" +
-  "padding:12px 18px 12px 14px;background:#fff;color:#3b2444;font:600 15px/1 'Roboto Flex',system-ui,sans-serif;box-shadow:0 0 0 2px #3b2444,0 12px 30px rgba(59,36,68,.22);cursor:pointer;transition:transform .2s}" +
-  ".evc-pill:hover{transform:translateY(-2px)}.evc-pill i{width:26px;height:26px;border-radius:50%;background:#f07fb2;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}" +
+  ".evc-pill{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 30px);z-index:990;display:grid;place-items:center;width:58px;height:58px;border:0;border-radius:50%;" +
+  "padding:0;background:#f07fb2;color:#fff;font:600 15px/1 'Roboto Flex',system-ui,sans-serif;box-shadow:0 10px 24px rgba(240,127,178,.45),inset 0 -3px 0 rgba(0,0,0,.08);cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}" +
+  ".evc-pill:hover{transform:translateY(-3px) scale(1.05)}.evc-pill:active{transform:scale(.92)}.evc-pill i{display:grid;place-items:center;font-style:normal}.evc-pill i svg{width:27px;height:27px}.evc-pill .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}" +
   ".evc-pill .dot{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0679b;color:#fff;font-size:12px;display:grid;place-items:center}" +
   ".evc{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:1000;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 40px);" +
   "background:#fffafd;border-radius:26px;box-shadow:0 0 0 2px #3b2444,8px 8px 0 2px #b99cf0,0 20px 50px rgba(59,36,68,.3);display:flex;flex-direction:column;overflow:hidden;" +
@@ -152,9 +152,9 @@
 
   var pill = document.createElement("button");
   pill.type = "button"; pill.className = "evc-pill"; pill.setAttribute("aria-haspopup", "dialog");
-  pill.innerHTML = '<i aria-hidden="true">💬</i><span></span><span class="dot" hidden></span>';
+  pill.innerHTML = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></i><span class="lbl"></span><span class="dot" hidden></span>';
   document.body.appendChild(pill);
-  function pillTxt(){ pill.querySelector("span").textContent = L(T.pill); var d = pill.querySelector(".dot"); d.hidden = !unread; d.textContent = unread; }
+  function pillTxt(){ pill.querySelector("span").textContent = L(T.pill); pill.setAttribute("aria-label", L(T.pill)); pill.title = L(T.pill); var d = pill.querySelector(".dot"); d.hidden = !unread; d.textContent = unread; }
   pillTxt();
   pill.onclick = openPanel;
 

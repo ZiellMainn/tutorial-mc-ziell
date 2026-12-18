@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,100..1000&family=Tiny5&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1216b">
+<link rel="stylesheet" href="assets/site.css?v=1218u">
 </head>
 <body class="ev">
 
@@ -160,7 +160,7 @@
 
 <button type="button" class="cart-fab" id="cartFab" hidden><span class="ico" aria-hidden="true">🛒</span><span data-t="cart"></span><b id="cartN">0</b></button>
 
-<script src="assets/catalog.js?v=1215a"></script>
+<script src="assets/catalog.js?v=1218a"></script>
 <script src="assets/qris.js?v=1212b"></script>
 <script src="assets/vendor/qrcode.js?v=1212b"></script>
 <script src="assets/supa.js?v=1216a"></script>
@@ -254,6 +254,7 @@ en:{
 </script>
 <script src="assets/kontak.js?v=1212b"></script>
 <script src="assets/fx.js?v=1216a"></script>
+<script src="assets/motion.js?v=1218u" defer></script>
 <script>
 (function(){
   var cat = "all", grid = document.getElementById("grid"), cats = document.getElementById("cats");
@@ -583,9 +584,20 @@ en:{
   EV.onLang(function(){ if (!pay.hidden && order) render(); });
   EV.onLang(function(){ renderCats(); renderGrid(); renderCur(); if (basket && pay.hidden && dlg.open) renderLines(); });
   renderCats(); renderGrid(); renderCur(); renderFab();
+  // harga yang diubah admin (tabel topup_prices) menimpa harga di catalog.js
+  if (window.SUPA) SUPA.call("prices", {}, 8000).then(function(j){
+    var m = (j && j.items) || {}, changed = false;
+    CATALOG.forEach(function(x){
+      var o = m[x.id]; if (!o) return;
+      x.harga = o.harga; x.rm = o.rm; x.hargaCoret = o.harga_coret; x.rmCoret = o.rm_coret; changed = true;
+    });
+    if (!changed) return;
+    renderGrid(); renderFab();
+    if (basket && pay.hidden && dlg.open) renderLines();
+  }).catch(function(){});
   window.addEventListener("storage", function(e){ if (e.key === "evCart") { cart = loadCart(); renderFab(); } });
 })();
 </script>
-<script src="assets/chat.js?v=1215a"></script>
+<script src="assets/chat.js?v=1218p"></script>
 </body>
 </html>

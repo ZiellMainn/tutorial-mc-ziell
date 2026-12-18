@@ -1,10 +1,11 @@
 // Edge function "topup" — pesanan Top up Evanthe (QRIS + bukti bayar + Acc admin)
 // ---------------------------------------------------------------------------
-// Aksi publik  : create, upload_url, submit, status, players, lookup,
+// Aksi publik  : create, upload_url, submit, status, players, lookup, prices,
 //                chat_start, chat_send, chat_poll, leaderboard
 // Aksi admin   : login, list, approve, fulfill_manual, reject, vapid, push_sub, push_test,
 //                chat_list, chat_get, chat_reply, chat_close,
-//                starfall_list, starfall_sync
+//                starfall_list, starfall_sync, prices_admin, prices_set
+// Harga        : bawaan di CATALOG; yang diubah admin disimpan di tabel topup_prices.
 // Starfall (daily pass 30 hari): lihat STARFALL.md di root repo.
 // Secrets (isi di dashboard Supabase → Edge Functions → Secrets):
 //   ADMIN_PASS   password halaman admin
@@ -25,6 +26,13 @@ const CATALOG: Record<string, { mod: string; nama: string; harga: number; rm: nu
   // Starfall: mod "starfall" tidak dikirim langsung. Tiap Starfall jadi 2 unit `rex500`
   // (1.000 Rex langsung) + hak harian 30 hari di tabel starfall_passes → file starfall.json.
   "starfall":     { mod: "starfall", nama: "Starfall",           harga: 110000, rm: 25,   maxQty: 3 },
+  // Skin Series: semua warna satu series, permanen (mod: /topup kirim <nick> series_<nama> <order>)
+  "series-ruby": { mod: "series_ruby", nama: "Ruby Skin Series", harga: 199000, rm: 45, maxQty: 1 },
+  "series-purple": { mod: "series_purple", nama: "Purple World Skin Series", harga: 199000, rm: 45, maxQty: 1 },
+  "series-medieval": { mod: "series_medieval", nama: "Medieval Skin Series", harga: 199000, rm: 45, maxQty: 1 },
+  "series-valentine": { mod: "series_valentine", nama: "Valentine Skin Series", harga: 199000, rm: 45, maxQty: 1 },
+  "series-mage": { mod: "series_mage", nama: "Mage Skin Series", harga: 199000, rm: 45, maxQty: 1 },
+  "series-feral": { mod: "series_feral", nama: "Feral Fantasy Skin Series", harga: 199000, rm: 45, maxQty: 1 },
 };
 const SF = { days: 30, first: 1000, daily: 150, file: "/world/ziellskills/starfall.json" };
 const ORIGINS = ["https://evanthe.my.id", "https://www.evanthe.my.id", "https://ziellmainn.github.io",
@@ -309,6 +317,23 @@ async function leaderboard(month: string) {
   return v;
 }
 
+/* ---------------- harga (bisa diubah admin) ---------------- */
+type PriceRow = { item_id: string; harga: number; rm: number; harga_coret: number | null; rm_coret: number | null; updated_at: string };
+async function priceRows(): Promise<Map<string, PriceRow>> {
+  const { data, error } = await db.from("topup_prices").select("*");
+  if (error) throw new Fail(500, "db");
+  return new Map((data || []).map((r) => [r.item_id, { ...r, rm: Number(r.rm), rm_coret: r.rm_coret == null ? null : Number(r.rm_coret) }]));
+}
+async function catalogNow(): Promise<typeof CATALOG> {
+  const m = await priceRows();
+  const c: typeof CATALOG = {};
+  for (const [k, v] of Object.entries(CATALOG)) {
+    const o = m.get(k);
+    c[k] = o ? { ...v, harga: o.harga, rm: o.rm } : v;
+  }
+  return c;
+}
+
 /* ---------------- aksi ---------------- */
 async function handle(a: string, b: Record<string, any>, ip: string) {
   switch (a) {
@@ -317,24 +342,25 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       const nick = String(b.nick || "").trim();
       if (!/^[A-Za-z0-9_.]{3,16}$/.test(nick)) throw new Fail(400, "bad_nick");
       // keranjang: items [{item, qty}] (lama: satu item)
+      const CAT = await catalogNow();
       const raw: { item: string; qty: number }[] = Array.isArray(b.items) ? b.items : [{ item: b.item, qty: 1 }];
       const merged = new Map<string, number>();
       for (const r of raw) {
         const q = Math.floor(Number(r?.qty) || 0);
-        if (!CATALOG[r?.item] || q < 1) throw new Fail(400, "bad_item");
+        if (!CAT[r?.item] || q < 1) throw new Fail(400, "bad_item");
         merged.set(r.item, (merged.get(r.item) || 0) + q);
       }
       if (!merged.size || merged.size > 6) throw new Fail(400, "bad_item");
       const items = [...merged].map(([item, qty]) => {
-        if (qty > (CATALOG[item].maxQty ?? MAX_QTY)) throw new Fail(400, "too_many_qty");
-        return { item, nama: CATALOG[item].nama, qty, harga: CATALOG[item].harga };
+        if (qty > (CAT[item].maxQty ?? MAX_QTY)) throw new Fail(400, "too_many_qty");
+        return { item, nama: CAT[item].nama, qty, harga: CAT[item].harga };
       });
-      const nUnits = items.reduce((a, x) => a + x.qty * (CATALOG[x.item].mod === "starfall" ? 2 : 1), 0);
+      const nUnits = items.reduce((a, x) => a + x.qty * (CAT[x.item].mod === "starfall" ? 2 : 1), 0);
       if (nUnits > MAX_UNITS) throw new Fail(400, "too_many_qty");
       const total = items.reduce((a, x) => a + x.qty * x.harga, 0);
-      const totalRm = Math.round(items.reduce((a, x) => a + x.qty * CATALOG[x.item].rm, 0) * 100) / 100;
+      const totalRm = Math.round(items.reduce((a, x) => a + x.qty * CAT[x.item].rm, 0) * 100) / 100;
       const single = items.length === 1 && items[0].qty === 1;
-      const it = single ? CATALOG[items[0].item]
+      const it = single ? CAT[items[0].item]
         : { mod: "multi", nama: items.map((x) => x.nama + (x.qty > 1 ? " ×" + x.qty : "")).join(" + "), harga: total, rm: totalRm };
       const since = new Date(Date.now() - 3 * 864e5).toISOString();
       const { data: used } = await db.from("orders").select("amount")
@@ -352,11 +378,11 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         const units: Unit[] = [];
         const sub = () => units.length ? "EV-" + code(6) : id;
         for (const x of items) for (let k = 0; k < x.qty; k++) {
-          if (CATALOG[x.item].mod === "starfall") {
+          if (CAT[x.item].mod === "starfall") {
             // 1.000 Rex = 2 × rex500 (produk yang sudah ada di mod); unit pertama juga kunci hak 30 hari
             units.push({ sub: sub(), mod: "rex500", nama: "Starfall · 1.000 Rex (1/2)", sent: false, pass_code: null, sf: "first" });
             units.push({ sub: sub(), mod: "rex500", nama: "Starfall · 1.000 Rex (2/2)", sent: false, pass_code: null, sf: "part" });
-          } else units.push({ sub: sub(), mod: CATALOG[x.item].mod, nama: x.nama, sent: false, pass_code: null });
+          } else units.push({ sub: sub(), mod: CAT[x.item].mod, nama: x.nama, sent: false, pass_code: null });
         }
         const { error } = await db.from("orders").insert({
           id, claim_hash: await sha256(claim), item_id: single ? items[0].item : "multi", product: it.mod, item_name: it.nama, nick,
@@ -614,6 +640,37 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       const w = await writeStarfallFile();
       if (!w.ok) throw new Fail(502, "starfall_file");
       return { ok: true, added, written: w.count };
+    }
+    case "prices": {
+      const m = await priceRows();
+      const items: Record<string, { harga: number; rm: number; harga_coret: number | null; rm_coret: number | null }> = {};
+      for (const [k, o] of m) if (CATALOG[k]) items[k] = { harga: o.harga, rm: o.rm, harga_coret: o.harga_coret, rm_coret: o.rm_coret };
+      return { items };
+    }
+    case "prices_admin": {
+      await checkAdmin(b.token);
+      const m = await priceRows();
+      return { items: Object.entries(CATALOG).map(([id, v]) => ({ id, nama: v.nama, base: { harga: v.harga, rm: v.rm }, now: m.get(id) || null })) };
+    }
+    case "prices_set": {
+      await checkAdmin(b.token);
+      const id = String(b.item || "");
+      if (!CATALOG[id]) throw new Fail(400, "bad_item");
+      if (b.reset) {
+        const { error } = await db.from("topup_prices").delete().eq("item_id", id);
+        if (error) throw new Fail(500, "db");
+        return { ok: true, reset: true };
+      }
+      const int = (v: unknown) => v === null || v === "" || v === undefined ? null : Math.round(Number(v));
+      const dec = (v: unknown) => v === null || v === "" || v === undefined ? null : Math.round(Number(v) * 100) / 100;
+      const row = { item_id: id, harga: int(b.harga), rm: dec(b.rm), harga_coret: int(b.harga_coret), rm_coret: dec(b.rm_coret), updated_at: new Date().toISOString() };
+      if (!row.harga || !Number.isFinite(row.harga) || row.harga < 1000 || row.harga > 10000000) throw new Fail(400, "bad_price");
+      if (!row.rm || !Number.isFinite(row.rm) || row.rm <= 0 || row.rm > 5000) throw new Fail(400, "bad_price");
+      if (row.harga_coret !== null && !(row.harga_coret > row.harga)) throw new Fail(400, "bad_coret");
+      if (row.rm_coret !== null && !(row.rm_coret > row.rm)) throw new Fail(400, "bad_coret");
+      const { error } = await db.from("topup_prices").upsert(row);
+      if (error) throw new Fail(500, "db");
+      return { ok: true };
     }
     case "leaderboard": {
       await limit(ip, "leaderboard", 60, 10);
