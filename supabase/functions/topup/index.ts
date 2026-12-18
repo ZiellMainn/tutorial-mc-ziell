@@ -10,7 +10,7 @@
 //   ADMIN_PASS   password halaman admin
 //   PANEL_KEY    API key client Pterodactyl (ptlc_...)
 //   PANEL_URL    opsional, default https://panel.arqonara.com
-//   PANEL_SERVER opsional, default 6a929837
+//   PANEL_SERVER opsional, default 855c7dc0
 // SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY otomatis tersedia.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
@@ -86,7 +86,7 @@ function panel(path: string, init: RequestInit = {}) {
   const key = Deno.env.get("PANEL_KEY");
   if (!key) throw new Fail(500, "panel_key_missing");
   const base = (Deno.env.get("PANEL_URL") || "https://panel.arqonara.com").replace(/\/$/, "");
-  const sid = Deno.env.get("PANEL_SERVER") || "6a929837";
+  const sid = Deno.env.get("PANEL_SERVER") || "855c7dc0";
   return fetch(`${base}/api/client/servers/${sid}${path}`, {
     ...init,
     headers: { "Authorization": `Bearer ${key}`, "Accept": "application/json", "Content-Type": "application/json", ...(init.headers || {}) },
@@ -159,6 +159,37 @@ async function pushAll(msg: Record<string, unknown>) {
     }
   }));
   return ok;
+}
+
+/* ---------------- log top up ke Discord (#topup-log, khusus admin) ---------------- */
+// Webhook diambil dari tabel discord_channels (slug "topup-log", dibuat lewat Evanthe Panel).
+// Tanpa IP, kode klaim, atau foto bukti. Kalau gagal, order tetap jalan.
+const LOG = {
+  new:    { t: "🧾 Bukti bayar masuk", c: 0xF2C14E },
+  sent:   { t: "✅ Terkirim",          c: 0x5BC08A },
+  manual: { t: "🛠️ Dikirim manual",    c: 0x6FA8DC },
+  reject: { t: "❌ Ditolak",           c: 0xE06666 },
+  failed: { t: "⚠️ Gagal kirim",       c: 0xE69138 },
+} as const;
+async function topupLog(kind: keyof typeof LOG, o: Record<string, any>, extra?: string) {
+  try {
+    const { data } = await db.from("discord_channels").select("webhook_url").eq("slug", "topup-log").maybeSingle();
+    if (!data?.webhook_url) return;
+    const harga = "Rp" + Number(o.amount).toLocaleString("id-ID") + (o.amount_rm ? ` · RM${o.amount_rm}` : "");
+    const items = itemsOf(o).map((x) => `${x.nama}${x.qty > 1 ? " ×" + x.qty : ""}`).join(", ");
+    const fields = [
+      { name: "Order", value: "`" + o.id + "`", inline: true },
+      { name: "Nick", value: "`" + o.nick + "`", inline: true },
+      { name: "Harga", value: harga, inline: true },
+      { name: "Item", value: items.slice(0, 1000) || "-", inline: false },
+    ];
+    if (extra) fields.push({ name: "Catatan", value: extra.slice(0, 1000), inline: false });
+    await fetch(data.webhook_url + "?wait=false", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: "Evanthe Top Up", allowed_mentions: { parse: [] },
+        embeds: [{ title: LOG[kind].t, color: LOG[kind].c, fields, timestamp: new Date().toISOString() }] }),
+    });
+  } catch (e) { console.error("topupLog", e); }
 }
 
 /* ---------------- helpers ---------------- */
@@ -359,6 +390,7 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         const rp = "Rp" + o.amount.toLocaleString("id-ID");
         pushAll({ title: `Order baru ${o.id}`, body: `${o.item_name} · ${rp} · ${o.nick}`, tag: o.id, url: "./#" + o.id })
           .catch((e) => console.error(e));
+        await topupLog("new", o);
       }
       return { ok: true };
     }
@@ -452,6 +484,7 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         if (r.status !== 204) {
           const t = (await r.text()).slice(0, 300);
           await save({ status: "failed", panel_result: `HTTP ${r.status} ${t}` });
+          await topupLog("failed", o, `Server tidak menerima command (HTTP ${r.status})`);
           throw new Fail(502, r.status === 502 || r.status === 409 ? "server_offline" : "panel_" + r.status);
         }
         if (todo.length > 1) await new Promise((res) => setTimeout(res, 250));
@@ -466,6 +499,7 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
       if (left) {
         await save({ status: "failed", panel_result: `Server menerima command, tapi mod belum mencatat ${left} dari ${units.length} item. ` +
           "Pastikan mod 1.1.4 terpasang, lalu tekan Coba lagi (item yang sudah masuk tidak dikirim dua kali)." });
+        await topupLog("failed", o, `Mod belum mencatat ${left} dari ${units.length} item`);
         throw new Fail(502, "not_confirmed");
       }
       const pass_code = units.map((u) => u.pass_code).filter(Boolean).join(", ") || null;
@@ -484,6 +518,7 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         }
       }
       await save({ status: "sent", decided_at: new Date().toISOString(), pass_code, panel_result: res });
+      await topupLog("sent", o, starfall ? res : undefined);
       return { ok: true, pass_code, units: units.length, starfall };
     }
     case "fulfill_manual": {
@@ -519,12 +554,15 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
         fulfilled_manually: true, fulfilled_by: by, fulfilled_at: now,
       }).eq("id", o.id).in("status", ["waiting_proof", "pending", "failed"]).select("id");
       if (!upd?.length) return { ok: true, already: true };
+      await topupLog("manual", o, res);
       return { ok: true, starfall };
     }
     case "reject": {
       await checkAdmin(b.token);
-      await db.from("orders").update({ status: "rejected", note: String(b.note || "").slice(0, 200), decided_at: new Date().toISOString() })
-        .eq("id", b.order);
+      const note = String(b.note || "").slice(0, 200);
+      const { data: rj } = await db.from("orders").update({ status: "rejected", note, decided_at: new Date().toISOString() })
+        .eq("id", b.order).select("*");
+      if (rj?.[0]) await topupLog("reject", rj[0], note || undefined);
       return { ok: true };
     }
     case "chat_list": {
