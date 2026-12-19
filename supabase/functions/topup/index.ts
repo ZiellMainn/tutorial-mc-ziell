@@ -93,7 +93,8 @@ async function checkAdmin(token: string | undefined) {
 function panel(path: string, init: RequestInit = {}) {
   const key = Deno.env.get("PANEL_KEY");
   if (!key) throw new Fail(500, "panel_key_missing");
-  const base = (Deno.env.get("PANEL_URL") || "https://panel.arqonara.com").replace(/\/$/, "");
+  let base = (Deno.env.get("PANEL_URL") || "https://panel.arqonara.com").trim().replace(/\/+$/, "");
+  if (!/^https?:\/\//i.test(base)) base = "https://" + base;   // secret kadang diisi tanpa https://
   const sid = Deno.env.get("PANEL_SERVER") || "855c7dc0";
   return fetch(`${base}/api/client/servers/${sid}${path}`, {
     ...init,
