@@ -524,7 +524,7 @@ footer{border-top:1px solid var(--line)}
   <ul>
     <li><b>Fabric API</b>: <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">modrinth.com/mod/fabric-api</a></li>
     <li><b>Simple Voice Chat</b>: <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">modrinth.com/plugin/simple-voice-chat</a></li>
-    <li><b>Evanthe Skills</b>: <a data-file-link="ziellskills" href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.4/ziellskills-1.1.4.jar" download data-i="fromHere"></a></li>
+    <li><b>Evanthe Skills</b>: <a data-file-link="ziellskills" href="https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.30/ziellskills-1.1.30.jar" download data-i="fromHere"></a></li>
     <li><b>Farmer's Delight</b>: <a data-file-link="farmersdelight" href="files/farmersdelight.jar" download data-i="fromHere"></a></li>
   </ul>
   <div class="note" data-i="m4n"></div>
@@ -656,7 +656,7 @@ var FILES = [
     untuk: "keduanya",
     versi: "1.1.4",
     // diambil dari GitHub Releases; saat halaman dibuka, link & versi otomatis diganti ke rilis terbaru
-    url: "https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.4/ziellskills-1.1.4.jar",
+    url: "https://github.com/ZiellMainn/tutorial-mc-ziell/releases/download/v1.1.30/ziellskills-1.1.30.jar",
     latest: "ZiellMainn/tutorial-mc-ziell"
   },
   {
@@ -681,6 +681,41 @@ var FILES = [
    - "gambar" (pilihan): [[nama di img/changelog tanpa .webp, alt, lebar, tinggi], ...].
    ===================================================================== */
 var CHANGELOG = [
+  { versi: "1.1.30", tarikh: "2026-12-19", jenis: "server",
+    perkara: {
+      ms: ["<b>Emote baharu!</b> 126 emote dalam 8 kategori: Sapa, Rasa, Pose, Aksi, Joget, Lucu, Trend dan Duo. Siku dan lutut boleh bengkok, jadi gerakannya lembut.",
+           "<b>Java (mod terkini):</b> tekan <b>V</b> untuk buka menu emote di sebelah kanan skrin. Letak tetikus di atas emote untuk tengok, klik untuk main. Butang Stop atau <b>/emote stop</b> untuk berhenti.",
+           "<b>Dance berdua:</b> pilih emote dalam tab Duo dekat kawan. Kawan akan dapat butang <b>[Accept]</b> dalam chat, dan kamu berdua menari bersama.",
+           "<b>Dance Party:</b> taip <b>/emote party invite &lt;nama&gt;</b>, kawan klik <b>[Join]</b>. Bila seorang buat emote, semua ahli ikut. Keluar dengan <b>/emote party leave</b>.",
+           "<b>Bedrock dan versi lama:</b> taip <b>/emote list</b> untuk senarai, kemudian <b>/emote &lt;nama&gt;</b>, contoh <b>/emote dance</b> atau <b>/emote wave</b>. Dance berdua: <b>/emote duo_twins &lt;nama kawan&gt;</b>. Animasi penuh hanya nampak pada pemain Java dengan mod terkini.",
+           "<b>House Shop:</b> 6 lantai baharu, 12 wallpaper (6 bercorak, 6 polos) dan list panel dalam 6 warna dan 6 gaya yang bersambung sendiri. Tekan Shift sambil klik kanan untuk tampal wallpaper sekali gus (sehingga 64 blok).",
+           "Bab baharu <b>Decorate your home</b> dalam Guide (Java: menu Guide, Bedrock: borang Guide) menerangkan cara hias rumah langkah demi langkah.",
+           "<b>9 anak pokok Evanthe</b> boleh ditanam: Golden, Amber, Maple, Lavender, Frost dan Fairy jatuh dari daun berwarnanya; Palm dari petik kelapa (tanam di atas pasir); semak merah jambu dari daun Fairy; cendawan gergasi dari Mushroom Cap.",
+           "Bunyi Battle Pass lebih lembut, tidak lagi mengejutkan.",
+           "Boss: buku langka baharu <b>Sharpness VIII</b>, dan Sharpness VII lebih kerap keluar.",
+           "<b>Cara kemas kini:</b> Java dengan mod, buka game dan tunggu butang hijau, kemudian buka semula. Bedrock atau tanpa mod: tiada apa perlu dipasang, terus masuk."],
+      id: ["<b>Emote baru!</b> 126 emote dalam 8 kategori: Sapa, Rasa, Pose, Aksi, Joget, Lucu, Trend, dan Duo. Siku dan lutut bisa menekuk, jadi gerakannya luwes.",
+           "<b>Java (mod terbaru):</b> tekan <b>V</b> buat buka menu emote di kanan layar. Arahkan mouse ke emote buat lihat, klik buat main. Tombol Stop atau <b>/emote stop</b> buat berhenti.",
+           "<b>Dance berdua:</b> pilih emote di tab Duo dekat temanmu. Temanmu dapat tombol <b>[Accept]</b> di chat, lalu kalian menari bareng.",
+           "<b>Dance Party:</b> ketik <b>/emote party invite &lt;nama&gt;</b>, temanmu klik <b>[Join]</b>. Kalau satu orang emote, semua anggota ikut. Keluar pakai <b>/emote party leave</b>.",
+           "<b>Bedrock dan versi lama:</b> ketik <b>/emote list</b> buat daftar, lalu <b>/emote &lt;nama&gt;</b>, contoh <b>/emote dance</b> atau <b>/emote wave</b>. Dance berdua: <b>/emote duo_twins &lt;nama teman&gt;</b>. Animasi lengkapnya cuma kelihatan oleh pemain Java dengan mod terbaru.",
+           "<b>House Shop:</b> 6 lantai baru, 12 wallpaper (6 bermotif, 6 polos), dan list panel 6 warna dan 6 gaya yang nyambung sendiri. Tekan Shift sambil klik kanan buat tempel wallpaper sekaligus (sampai 64 blok).",
+           "Bab baru <b>Decorate your home</b> di Guide (Java: menu Guide, Bedrock: form Guide) menjelaskan cara menghias rumah langkah demi langkah.",
+           "<b>9 bibit pohon Evanthe</b> bisa ditanam: Golden, Amber, Maple, Lavender, Frost, dan Fairy jatuh dari daun warnanya; Palm dari memetik kelapa (tanam di pasir); semak pink dari daun Fairy; jamur raksasa dari Mushroom Cap.",
+           "Suara Battle Pass lebih lembut, nggak bikin kaget lagi.",
+           "Boss: buku langka baru <b>Sharpness VIII</b>, dan Sharpness VII lebih sering keluar.",
+           "<b>Cara update:</b> Java dengan mod, buka game dan tunggu tombol hijau, lalu buka lagi. Bedrock atau tanpa mod: nggak perlu pasang apa-apa, langsung masuk."],
+      en: ["<b>New emotes!</b> 126 emotes in 8 categories: Greet, Feel, Pose, Action, Dance, Funny, Trend and Duo. Elbows and knees bend, so the moves look smooth.",
+           "<b>Java (latest mod):</b> press <b>V</b> to open the emote menu on the right of the screen. Hover an emote to preview it, click to play. Use Stop or <b>/emote stop</b> to end it.",
+           "<b>Duo dance:</b> pick an emote in the Duo tab near a friend. They get an <b>[Accept]</b> button in chat, then you dance together.",
+           "<b>Dance Party:</b> type <b>/emote party invite &lt;name&gt;</b>, your friend clicks <b>[Join]</b>. When one person emotes, every member joins in. Leave with <b>/emote party leave</b>.",
+           "<b>Bedrock and older versions:</b> type <b>/emote list</b> for the list, then <b>/emote &lt;name&gt;</b>, for example <b>/emote dance</b> or <b>/emote wave</b>. Duo dance: <b>/emote duo_twins &lt;friend's name&gt;</b>. The full animation is only visible to Java players with the latest mod.",
+           "<b>House Shop:</b> 6 new floors, 12 wallpapers (6 patterned, 6 plain) and wall panel trims in 6 colours and 6 styles that connect by themselves. Hold Shift and right-click to apply wallpaper in one go (up to 64 blocks).",
+           "A new <b>Decorate your home</b> chapter in the Guide (Java: Guide menu, Bedrock: Guide form) shows how to decorate step by step.",
+           "<b>9 Evanthe saplings</b> you can plant: Golden, Amber, Maple, Lavender, Frost and Fairy drop from their coloured leaves; Palm from picking coconuts (plant it on sand); a pink bush from Fairy leaves; giant mushrooms from Mushroom Caps.",
+           "Battle Pass sounds are softer and no longer startling.",
+           "Bosses: a new rare <b>Sharpness VIII</b> book, and Sharpness VII drops more often.",
+           "<b>How to update:</b> Java with the mod, open the game, wait for the green button, then open it again. Bedrock or no mod: nothing to install, just join."] } },
   { versi: "1.1.24", tarikh: "2026-12-16", jenis: "server",
     gambar: [["1124-tur","8 new biomes",720,405],["1124-biome","8 new biomes",1916,778],["1124-villager","Villagers",1916,778],["1124-item","New items",1916,1248]],
     perkara: {
