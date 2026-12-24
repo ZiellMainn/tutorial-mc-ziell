@@ -115,12 +115,13 @@ function itemsOf(o: Record<string, any>) {
     [{ item: o.item_id, nama: o.item_name, qty: 1, harga: CATALOG[o.item_id]?.harga ?? o.amount }];
 }
 
-/* daftar pemain yang pernah join (usercache.json), di-cache 10 menit */
+/* daftar pemain yang pernah join (usercache.json), di-cache 10 menit.
+   Nama lama tetap disimpan: Minecraft membuang nama dari usercache.json setelah sebulan nggak main. */
 let playerCache: { at: number; names: string[] } | null = null;
-async function players(): Promise<string[] | null> {
-  if (playerCache && Date.now() - playerCache.at < 600000) return playerCache.names;
+async function players(maxAge = 600000): Promise<string[] | null> {
+  if (playerCache && Date.now() - playerCache.at < maxAge) return playerCache.names;
   const { data } = await db.from("config").select("value, updated_at").eq("key", "players").maybeSingle();
-  if (data && Date.now() - new Date(data.updated_at).getTime() < 600000) {
+  if (data && Date.now() - new Date(data.updated_at).getTime() < maxAge) {
     playerCache = { at: new Date(data.updated_at).getTime(), names: data.value as string[] };
     return playerCache.names;
   }
@@ -129,13 +130,21 @@ async function players(): Promise<string[] | null> {
     const r = await panel("/files/contents?file=" + encodeURIComponent("/usercache.json"));
     if (!r.ok) return (data?.value as string[]) || null;
     const list = JSON.parse(await r.text()) as { name: string }[];
-    const names = [...new Set(list.map((x) => x.name).filter((n) => typeof n === "string"))].sort((a, b) => a.localeCompare(b));
+    const names = [...new Set([...((data?.value as string[]) || []), ...list.map((x) => x.name)].filter((n) => typeof n === "string"))].sort((a, b) => a.localeCompare(b));
     await db.from("config").upsert({ key: "players", value: names, updated_at: new Date().toISOString() });
     playerCache = { at: Date.now(), names };
     return names;
   } catch {
     return (data?.value as string[]) || null;
   }
+}
+
+/** Nama persis seperti di server, atau null kalau belum pernah join. Daftar nggak bisa dibaca sama sekali: nama dipercaya. */
+async function joinedName(nick: string): Promise<string | null> {
+  const find = (l: string[]) => l.find((n) => n.toLowerCase() === nick.toLowerCase()) || null;
+  const all = await players();
+  if (!all) return nick;
+  return find(all) || find(await players(20000) || []);   // mungkin baru saja join: baca ulang dari server
 }
 
 /* ---------------- web push ---------------- */
@@ -340,8 +349,10 @@ async function handle(a: string, b: Record<string, any>, ip: string) {
   switch (a) {
     case "create": {
       await limit(ip, "create", 15, 60);
-      const nick = String(b.nick || "").trim();
-      if (!/^[A-Za-z0-9_.]{3,16}$/.test(nick)) throw new Fail(400, "bad_nick");
+      const typed = String(b.nick || "").trim();
+      if (!/^[A-Za-z0-9_.]{3,16}$/.test(typed)) throw new Fail(400, "bad_nick");
+      const nick = await joinedName(typed);
+      if (!nick) throw new Fail(400, "unknown_nick");
       // keranjang: items [{item, qty}] (lama: satu item)
       const CAT = await catalogNow();
       const raw: { item: string; qty: number }[] = Array.isArray(b.items) ? b.items : [{ item: b.item, qty: 1 }];
