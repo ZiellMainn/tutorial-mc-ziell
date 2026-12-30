@@ -1,8 +1,8 @@
-/* Alamat server otomatis: halaman ditulis dengan alamat Pierro. Kalau admin mengganti
+/* Alamat server otomatis: halaman ditulis dengan alamat Zknesia. Kalau admin mengganti
    server Utama di Evanthe Panel, skrip ini menukar alamat lama → alamat Utama yang baru
    (teks, tombol Salin, dan teks tutorial setelah ganti bahasa). Kunci = kunci PUBLIK. */
 (function(){
-  var BAKED = { java: "pierro.arqonara.com:25252", host: "pierro.arqonara.com", port: "25230" };
+  var BAKED = { java: "sgp-4.zknesia.app:19145", host: "sgp-4.zknesia.app", port: "19434" };
   var URL = "https://tuttajzciaemhoiqokcz.supabase.co/rest/v1/rpc/public_server";
   var KEY = "sb_publishable_EFNgtQLO2zrEVcLwkVFKBg_MZWTHWYb";
   var now = null;
